@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="800" height="330" fill="#ffffff"/>
+<text x="400.0" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Proč je za kopií potřeba bariéra</text>
+<text x="400" y="66" font-size="13" font-weight="normal" text-anchor="middle" fill="#222" font-style="italic">bez bariéry: GPU může začít vertex shader dřív, než kopie skončí</text>
+<text x="138" y="108" font-size="13" font-weight="bold" text-anchor="end" fill="#222">kopie</text>
+<line x1="150" y1="130" x2="760" y2="130" stroke="#bbb" stroke-width="1"/>
+<rect x="150" y="80" width="275" height="40" rx="3" fill="#7fb77e" stroke="#444444" stroke-width="1"/>
+<text x="287.5" y="105" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">cmd_mem_copy</text>
+<text x="138" y="158" font-size="13" font-weight="bold" text-anchor="end" fill="#222">vertex shader</text>
+<line x1="150" y1="180" x2="760" y2="180" stroke="#bbb" stroke-width="1"/>
+<rect x="260" y="130" width="220" height="40" rx="3" fill="#f6d0ce" stroke="#d9534f" stroke-width="1"/>
+<text x="370" y="155" font-size="12" font-weight="bold" text-anchor="middle" fill="#d9534f">čte nehotová data!</text>
+<text x="400" y="210" font-size="13" font-weight="normal" text-anchor="middle" fill="#222" font-style="italic">s bariérou .Transfer → .Vertex_Shader</text>
+<text x="138" y="248" font-size="13" font-weight="bold" text-anchor="end" fill="#222">kopie</text>
+<line x1="150" y1="270" x2="760" y2="270" stroke="#bbb" stroke-width="1"/>
+<rect x="150" y="220" width="275" height="40" rx="3" fill="#7fb77e" stroke="#444444" stroke-width="1"/>
+<text x="287.5" y="245" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">cmd_mem_copy</text>
+<line x1="425" y1="214" x2="425" y2="322" stroke="#d9534f" stroke-width="2.5" stroke-dasharray="6 3"/>
+<text x="431" y="230" font-size="12" font-weight="bold" text-anchor="start" fill="#d9534f">bariéra</text>
+<text x="138" y="298" font-size="13" font-weight="bold" text-anchor="end" fill="#222">vertex shader</text>
+<line x1="150" y1="320" x2="760" y2="320" stroke="#bbb" stroke-width="1"/>
+<rect x="425" y="270" width="220" height="40" rx="3" fill="#7fb77e" stroke="#444444" stroke-width="1"/>
+<text x="535" y="295" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">čte hotová data</text>
+<line x1="150" y1="322" x2="760" y2="322" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="765" y="318" font-size="11" font-weight="normal" text-anchor="end" fill="#555">čas</text>
+</svg>
