@@ -1,2 +1,3 @@
-/build/out/
+/build/
 /examples/*/shaders/*.spv
+/third_party/no_gfx/gpu/vma/libvma_macosx_*.a
