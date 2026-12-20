@@ -11,5 +11,6 @@ Učebnice moderního grafického programování v jazyce [Odin](https://odin-lan
 Rychlý start (po instalaci):
 
 ```sh
-./build.sh run 00_smoke_test
+./build.sh
+build/00_smoke_test
 ```

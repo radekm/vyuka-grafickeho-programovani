@@ -89,19 +89,21 @@ Kompilátor shaderů i knihovna VMA jsou pro Linux už přeložené přímo v re
 Příkazy spouštějte v kořeni repozitáře:
 
 ```sh
-./build.sh                      # přeloží kompilátor shaderů, shadery a všechny příklady do build/
-./build.sh run 00_smoke_test    # přeloží vše a spustí příklad 00_smoke_test
-./build.sh clean                # smaže výsledky překladu
+./build.sh          # přeloží kompilátor shaderů, shadery a všechny příklady do build/
+./build.sh clean    # smaže výsledky překladu
 ```
 
 Při prvním překladu na macOS se navíc přeloží knihovna VMA, takže první build trvá déle.
 
+Přeložené příklady se spouštějí ručně, například `build/00_smoke_test`.
+
 ### Ověření instalace
 
-Spusťte:
+Přeložte příklady a spusťte smoke test:
 
 ```sh
-./build.sh run 00_smoke_test
+./build.sh
+build/00_smoke_test
 ```
 
 Mělo by se otevřít okno s barevným trojúhelníkem (rohy červený, zelený a modrý, barvy uvnitř plynule přecházejí)
