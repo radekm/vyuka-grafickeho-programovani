@@ -61,13 +61,12 @@ main :: proc() {
     indices.cpu[1] = 2
     indices.cpu[2] = 1
 
-    frame_arenas: [Frames_In_Flight]gpu.Arena
-    for &frame_arena in frame_arenas {
-        frame_arena = gpu.arena_create()
+    // Musí odpovídat struktuře `Data` v shaderu.
+    Vert_Data :: struct {
+        verts: rawptr,
     }
-    defer for &frame_arena in frame_arenas {
-        gpu.arena_destroy(&frame_arena)
-    }
+    vert_data := gpu.arena_alloc(&arena, Vert_Data)
+    vert_data.cpu.verts = verts.gpu.ptr
 
     frame_sem := gpu.semaphore_create(0)
     defer gpu.semaphore_destroy(frame_sem)
@@ -104,9 +103,6 @@ main :: proc() {
             continue
         }
 
-        frame_arena := &frame_arenas[next_frame % Frames_In_Flight]
-        gpu.arena_free_all(frame_arena)
-
         t := f32(sdl.GetTicks() - start_ts) / 1000
         brightness := 0.2 + 0.1 * math.sin(t * 2)
 
@@ -116,12 +112,6 @@ main :: proc() {
             {color_attachments = {{texture = swapchain, clear_color = {brightness, brightness, brightness, 1}}}},
         )
         gpu.cmd_set_shaders(cmd_buf, vert_shader, frag_shader)
-        // Musí odpovídat struktuře `Data` v shaderu.
-        Vert_Data :: struct {
-            verts: rawptr,
-        }
-        vert_data := gpu.arena_alloc(frame_arena, Vert_Data)
-        vert_data.cpu.verts = verts.gpu.ptr
         gpu.cmd_draw_indexed(cmd_buf, vert_data, {}, indices)
         gpu.cmd_end_render_pass(cmd_buf)
         gpu.cmd_add_signal_semaphore(cmd_buf, frame_sem, next_frame)
