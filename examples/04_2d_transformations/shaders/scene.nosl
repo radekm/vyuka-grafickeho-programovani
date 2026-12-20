@@ -1,0 +1,49 @@
+// Shadery ke kapitole 4. Struktury `Vertex`, `Frame_Data` a `Object_Data` musí mít v main.odin stejné položky ve
+// stejném pořadí a se stejnými velikostmi.
+
+// Jeden vrchol tvaru v souřadnicích modelu.
+Vertex :: struct
+{
+    pos: vec2,
+    brightness: float,
+}
+
+Frame_Data :: struct
+{
+    // Převod ze souřadnic světa do NDC: převrácení osy y a korekce poměru stran okna.
+    world_to_ndc: mat3,
+}
+
+Object_Data :: struct
+{
+    verts: []Vertex,
+    frame: ^Frame_Data,
+    // Převod ze souřadnic modelu do souřadnic světa.
+    model: mat3,
+    color: vec3,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    color: vec3 @io(0),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    vertex := obj.verts[vert_id];
+
+    // Bod v homogenních souřadnicích má třetí složku 1, díky tomu na něj působí i posun.
+    world_pos := obj.model * vec3(vertex.pos, 1.0);
+    ndc_pos := obj.frame.world_to_ndc * world_pos;
+
+    out: Vert_Output;
+    out.pos = vec4(ndc_pos.xy, 0.0, 1.0);
+    out.color = obj.color * vertex.brightness;
+    return out;
+}
+
+frag :: #fragment (input: Vert_Output) -> vec4 @io(0)
+{
+    return vec4(input.color, 1.0);
+}
