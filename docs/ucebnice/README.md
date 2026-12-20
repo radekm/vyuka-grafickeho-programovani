@@ -7,7 +7,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
 
 0. [Úvod](00-uvod.md): co je GPU, k čemu je grafické API, proč no_gfx, instalace
 1. [Okno a barva](01-okno-a-barva.md): okno, swapchain, smyčka snímků, render pass, semafory, snímky v letu
-2. První trojúhelník a první shadery
+2. [První trojúhelník a první shadery](02-prvni-trojuhelnik.md): shadery, jazyk NOSL, souřadnice NDC, rasterizace,
+   interpolace, data pro shadery přes ukazatel, orientace trojúhelníku
 3. Paměť GPU
 4. 2D transformace
 5. Textury
