@@ -11,7 +11,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
    interpolace, data pro shadery přes ukazatel, orientace trojúhelníku
 3. [Paměť GPU](03-pamet-gpu.md): typy paměti, kopírování na GPU, bariéry, arény a data na snímek, animace
    v čase
-4. 2D transformace
+4. [2D transformace](04-2d-transformace.md): body a vektory, souřadnicové soustavy, posun, otočení a měřítko maticí,
+   homogenní souřadnice, skládání transformací, poměr stran okna
 5. Textury
 6. Do 3D
 7. Sítě a indexy

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="arrowo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77a1e"/></marker></defs>
+<rect width="820" height="380" fill="#ffffff"/>
+<text x="410.0" y="30.0" font-size="18" font-weight="bold"  text-anchor="middle" fill="#222">Otočení: kam se posunou základní vektory</text>
+<line x1="61.0" y1="220.0" x2="425.0" y2="220.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="230.0" y1="285.0" x2="230.0" y2="44.5" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="421.0" y="236.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="238.0" y="54.5" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<circle cx="230.0" cy="220.0" r="130.0" fill="none" stroke="#dddddd" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="230.0" y1="220.0" x2="360.0" y2="220.0" stroke="#999" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="230.0" y1="220.0" x2="230.0" y2="90.0" stroke="#999" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="230.0" y1="220.0" x2="336.5" y2="145.4" stroke="#d9534f" stroke-width="2.5" marker-end="url(#arrowr)"/>
+<line x1="230.0" y1="220.0" x2="155.4" y2="113.5" stroke="#5cb85c" stroke-width="2.5" marker-end="url(#arrowg)"/>
+<text x="330.0" y="238.0" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="start" fill="#777">(1, 0)</text>
+<text x="236.0" y="84.0" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="start" fill="#777">(0, 1)</text>
+<text x="344.5" y="149.4" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="start" fill="#d9534f">(cos α, sin α)</text>
+<text x="147.4" y="107.5" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="end" fill="#5cb85c">(−sin α, cos α)</text>
+<path d="M270,220 A40,40 0 0 0 262.8,197.1" fill="none" stroke="#d9534f" stroke-width="1"/>
+<text x="276.0" y="208.0" font-size="13"  text-anchor="start" fill="#d9534f">α</text>
+<path d="M230,180 A40,40 0 0 0 207.1,187.2" fill="none" stroke="#5cb85c" stroke-width="1"/>
+<text x="208.0" y="174.0" font-size="13"  text-anchor="start" fill="#5cb85c">α</text>
+<text x="520.0" y="140.0" font-size="13"  text-anchor="start" fill="#222">Sloupce matice jsou obrazy</text>
+<text x="520.0" y="158.0" font-size="13"  text-anchor="start" fill="#222">základních vektorů:</text>
+<text x="520.0" y="200.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="start" fill="#222">R(α) =</text>
+<path d="M598,166 L590,166 L590,228 L598,228" fill="none" stroke="#444" stroke-width="1.5"/>
+<path d="M792,166 L800,166 L800,228 L792,228" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="645.0" y="190.0" font-size="14" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#d9534f">cos α</text>
+<text x="645.0" y="216.0" font-size="14" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#d9534f">sin α</text>
+<text x="742.0" y="190.0" font-size="14" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#5cb85c">−sin α</text>
+<text x="742.0" y="216.0" font-size="14" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#5cb85c">cos α</text>
+</svg>

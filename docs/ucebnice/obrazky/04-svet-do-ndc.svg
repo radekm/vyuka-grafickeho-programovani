@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="arrowo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77a1e"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" font-weight="bold"  text-anchor="middle" fill="#222">Ze světa do NDC v okně 800 × 600</text>
+<rect x="80.0" y="110.0" width="280.0" height="210.0" fill="#f4f7fb" stroke="#3d6fa8" stroke-width="1" stroke-dasharray="5,3"/>
+<line x1="52.0" y1="215.0" x2="393.2" y2="215.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="220.0" y1="346.2" x2="220.0" y2="78.5" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="389.2" y="231.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="228.0" y="88.5" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<circle cx="220.0" cy="215.0" r="105.0" fill="none" stroke="#d9534f" stroke-width="1.5"/>
+<polygon points="183.2,251.8 256.8,251.8 256.8,178.2 183.2,178.2" fill="#a9c6e8" fill-opacity="0.8" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="183.2,178.2 256.8,178.2 256.8,192.9 183.2,192.9" fill="#3d6fa8" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<text x="366.0" y="104.0" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="start" fill="#3d6fa8">(4/3, 1)</text>
+<text x="74.0" y="336.0" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="end" fill="#3d6fa8">(−4/3, −1)</text>
+<text x="220.0" y="375.0" font-size="13"  text-anchor="middle" fill="#222">svět: y nahoru, viditelná je oblast podle poměru stran</text>
+<line x1="415.0" y1="215.0" x2="485.0" y2="215.0" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="450.0" y="200.0" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">S(3/4; −1)</text>
+<rect x="540.0" y="110.0" width="280.0" height="210.0" fill="#f4f7fb" stroke="#3d6fa8" stroke-width="1" stroke-dasharray="5,3"/>
+<line x1="512.0" y1="215.0" x2="853.2" y2="215.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="680.0" y1="83.8" x2="680.0" y2="351.5" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="849.2" y="231.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="688.0" y="349.5" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<ellipse cx="680.0" cy="215.0" rx="105.0" ry="105.0" fill="none" stroke="#d9534f" stroke-width="1.5"/>
+<polygon points="643.2,251.8 716.8,251.8 716.8,178.2 643.2,178.2" fill="#a9c6e8" fill-opacity="0.8" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="643.2,178.2 716.8,178.2 716.8,192.9 643.2,192.9" fill="#3d6fa8" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<text x="826.0" y="104.0" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="start" fill="#3d6fa8">(1, −1)</text>
+<text x="534.0" y="336.0" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="end" fill="#3d6fa8">(−1, 1)</text>
+<text x="680.0" y="375.0" font-size="13"  text-anchor="middle" fill="#222">okno: NDC −1 až 1, y dolů, obraz zase kulatý</text>
+</svg>

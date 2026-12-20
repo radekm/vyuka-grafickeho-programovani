@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="arrowo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77a1e"/></marker></defs>
+<rect width="820" height="260" fill="#ffffff"/>
+<text x="410.0" y="30.0" font-size="18" font-weight="bold"  text-anchor="middle" fill="#222">Posun maticí 3×3 v homogenních souřadnicích</text>
+<text x="60.0" y="132.0" font-size="14"  text-anchor="start" fill="#222"></text>
+<path d="M68,82 L60,82 L60,170 L68,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="90.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">1</text>
+<text x="90.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="90.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="130.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="130.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">1</text>
+<text x="130.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="170.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#d9534f">t<tspan font-size="10" dy="4">x</tspan></text>
+<text x="170.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#d9534f">t<tspan font-size="10" dy="4">y</tspan></text>
+<text x="170.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">1</text>
+<path d="M182,82 L190,82 L190,170 L182,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<path d="M218,82 L210,82 L210,170 L218,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="235.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">x</text>
+<text x="235.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">y</text>
+<text x="235.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#3d6fa8">1</text>
+<path d="M252,82 L260,82 L260,170 L252,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="285.0" y="132.0" font-size="18" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">=</text>
+<path d="M313,82 L305,82 L305,170 L313,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="360.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">x + t<tspan font-size="10" dy="4">x</tspan></text>
+<text x="360.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">y + t<tspan font-size="10" dy="4">y</tspan></text>
+<text x="360.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#3d6fa8">1</text>
+<path d="M407,82 L415,82 L415,170 L407,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="240.0" y="210.0" font-size="13"  text-anchor="middle" fill="#222">bod: třetí složka 1, posun se přičte</text>
+<path d="M458,82 L450,82 L450,170 L458,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="480.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">1</text>
+<text x="480.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="480.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="520.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="520.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">1</text>
+<text x="520.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">0</text>
+<text x="560.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#d9534f">t<tspan font-size="10" dy="4">x</tspan></text>
+<text x="560.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#d9534f">t<tspan font-size="10" dy="4">y</tspan></text>
+<text x="560.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">1</text>
+<path d="M572,82 L580,82 L580,170 L572,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<path d="M608,82 L600,82 L600,170 L608,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="625.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">x</text>
+<text x="625.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">y</text>
+<text x="625.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#c77a1e">0</text>
+<path d="M642,82 L650,82 L650,170 L642,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="675.0" y="132.0" font-size="18" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">=</text>
+<path d="M703,82 L695,82 L695,170 L703,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="720.0" y="102.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">x</text>
+<text x="720.0" y="128.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">y</text>
+<text x="720.0" y="154.0" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#c77a1e">0</text>
+<path d="M737,82 L745,82 L745,170 L737,170" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="622.0" y="210.0" font-size="13"  text-anchor="middle" fill="#222">směr: třetí složka 0, posun nepůsobí</text>
+</svg>

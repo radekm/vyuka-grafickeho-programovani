@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="arrowo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77a1e"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" font-weight="bold"  text-anchor="middle" fill="#222">Tři základní transformace čtverce</text>
+<line x1="40.0" y1="300.0" x2="40.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="95.0" y1="300.0" x2="95.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="150.0" y1="300.0" x2="150.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="205.0" y1="300.0" x2="205.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="260.0" y1="300.0" x2="260.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="29.0" y1="300.0" x2="287.5" y2="300.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="29.0" y1="245.0" x2="287.5" y2="245.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="29.0" y1="190.0" x2="287.5" y2="190.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="29.0" y1="135.0" x2="287.5" y2="135.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="29.0" y1="80.0" x2="287.5" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="29.0" y1="190.0" x2="287.5" y2="190.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="150.0" y1="300.0" x2="150.0" y2="69.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="283.5" y="206.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="158.0" y="79.0" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<polygon points="106.0,234.0 194.0,234.0 194.0,146.0 106.0,146.0" fill="none" fill-opacity="1" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="84.0,223.0 216.0,223.0 216.0,157.0 84.0,157.0" fill="#a9c6e8" fill-opacity="0.8" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="84.0,157.0 216.0,157.0 216.0,170.2 84.0,170.2" fill="#3d6fa8" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<text x="150.0" y="312.0" font-size="13"  text-anchor="middle" fill="#222">měřítko S(1,5; 0,75)</text>
+<line x1="340.0" y1="300.0" x2="340.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="395.0" y1="300.0" x2="395.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="450.0" y1="300.0" x2="450.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="505.0" y1="300.0" x2="505.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="560.0" y1="300.0" x2="560.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="329.0" y1="300.0" x2="587.5" y2="300.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="329.0" y1="245.0" x2="587.5" y2="245.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="329.0" y1="190.0" x2="587.5" y2="190.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="329.0" y1="135.0" x2="587.5" y2="135.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="329.0" y1="80.0" x2="587.5" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="329.0" y1="190.0" x2="587.5" y2="190.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="450.0" y1="300.0" x2="450.0" y2="69.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="583.5" y="206.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="458.0" y="79.0" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<polygon points="406.0,234.0 494.0,234.0 494.0,146.0 406.0,146.0" fill="none" fill-opacity="1" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="433.9,250.1 510.1,206.1 466.1,129.9 389.9,173.9" fill="#a9c6e8" fill-opacity="0.8" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="389.9,173.9 466.1,129.9 474.9,145.1 398.7,189.1" fill="#3d6fa8" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<text x="450.0" y="312.0" font-size="13"  text-anchor="middle" fill="#222">otočení R(30°)</text>
+<line x1="640.0" y1="300.0" x2="640.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="695.0" y1="300.0" x2="695.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="750.0" y1="300.0" x2="750.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="805.0" y1="300.0" x2="805.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="860.0" y1="300.0" x2="860.0" y2="69.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="629.0" y1="300.0" x2="887.5" y2="300.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="629.0" y1="245.0" x2="887.5" y2="245.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="629.0" y1="190.0" x2="887.5" y2="190.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="629.0" y1="135.0" x2="887.5" y2="135.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="629.0" y1="80.0" x2="887.5" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="629.0" y1="190.0" x2="887.5" y2="190.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="750.0" y1="300.0" x2="750.0" y2="69.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="883.5" y="206.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="758.0" y="79.0" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<polygon points="706.0,234.0 794.0,234.0 794.0,146.0 706.0,146.0" fill="none" fill-opacity="1" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="761.0,206.5 849.0,206.5 849.0,118.5 761.0,118.5" fill="#a9c6e8" fill-opacity="0.8" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="761.0,118.5 849.0,118.5 849.0,136.1 761.0,136.1" fill="#3d6fa8" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<text x="750.0" y="312.0" font-size="13"  text-anchor="middle" fill="#222">posun T(1; 0,5)</text>
+</svg>
