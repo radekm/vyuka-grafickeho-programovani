@@ -1,0 +1,28 @@
+# Učebnice moderního grafického programování
+
+Učebnice grafického programování v jazyce Odin nad grafickým API [no_gfx](https://github.com/leotmp/no_gfx_api).
+Ke každé kapitole patří program v adresáři `examples/`.
+
+## Obsah
+
+0. [Úvod](00-uvod.md): co je GPU, k čemu je grafické API, proč no_gfx, instalace
+1. Okno a barva
+2. První trojúhelník a první shadery
+3. Paměť GPU
+4. 2D transformace
+5. Textury
+6. Do 3D
+7. Sítě a indexy
+8. Osvětlení
+9. Mnoho objektů
+10. Compute shadery
+11. Kreslení mimo obrazovku
+12. Stíny
+13. Průhlednost
+14. Raytracing
+
+Přílohy:
+
+- A. Referenční příručka NOSL
+- B. Tahák lineární algebry pro grafiku
+- C. Ladění
