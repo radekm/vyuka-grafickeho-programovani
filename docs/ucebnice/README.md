@@ -6,7 +6,7 @@ Ke každé kapitole patří program v adresáři `examples/`.
 ## Obsah
 
 0. [Úvod](00-uvod.md): co je GPU, k čemu je grafické API, proč no_gfx, instalace
-1. Okno a barva
+1. [Okno a barva](01-okno-a-barva.md): okno, swapchain, smyčka snímků, render pass, semafory, snímky v letu
 2. První trojúhelník a první shadery
 3. Paměť GPU
 4. 2D transformace
