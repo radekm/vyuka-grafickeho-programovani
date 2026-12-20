@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="380.0" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Orientace trojúhelníku na obrazovce</text>
+<polygon points="190.0,80.0 80.0,250.0 300.0,250.0" fill="#7fb77e" fill-opacity="0.8" stroke="#444444" stroke-width="1"/>
+<line x1="172.4" y1="127.0" x2="117.4" y2="212.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="135.0" y1="239.2" x2="245.0" y2="239.2" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="262.6" y1="212.0" x2="207.6" y2="127.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="190.0" cy="80.0" r="5" fill="#444" stroke="#444444" stroke-width="1"/>
+<text x="190" y="68" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">verts[0]</text>
+<circle cx="80.0" cy="250.0" r="5" fill="#444" stroke="#444444" stroke-width="1"/>
+<text x="80" y="272" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">verts[1]</text>
+<circle cx="300.0" cy="250.0" r="5" fill="#444" stroke="#444444" stroke-width="1"/>
+<text x="300" y="272" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">verts[2]</text>
+<text x="190" y="290" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">proti směru hodinových ručiček</text>
+<text x="190" y="310" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">přední strana: nakreslí se</text>
+<polygon points="570.0,80.0 460.0,250.0 680.0,250.0" fill="#dddddd" fill-opacity="0.8" stroke="#444444" stroke-width="1"/>
+<line x1="587.6" y1="127.0" x2="642.6" y2="212.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="625.0" y1="239.2" x2="515.0" y2="239.2" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="497.4" y1="212.0" x2="552.4" y2="127.0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="570.0" cy="80.0" r="5" fill="#444" stroke="#444444" stroke-width="1"/>
+<text x="570" y="68" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">verts[0]</text>
+<circle cx="680.0" cy="250.0" r="5" fill="#444" stroke="#444444" stroke-width="1"/>
+<text x="680" y="272" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">verts[1]</text>
+<circle cx="460.0" cy="250.0" r="5" fill="#444" stroke="#444444" stroke-width="1"/>
+<text x="460" y="272" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">verts[2]</text>
+<text x="570" y="290" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">po směru hodinových ručiček</text>
+<text x="570" y="310" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">zadní strana: GPU ji zahodí</text>
+</svg>
