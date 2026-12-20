@@ -353,10 +353,50 @@ Pak musí čekat. Proč tento limit potřebujeme a proč zrovna dva?
 - **Se dvěma** může CPU připravovat další snímek, zatímco GPU kreslí ten předchozí. Oba pracují souběžně a zpoždění je
   nejvýš jeden snímek navíc. Proto se dva nebo tři snímky v letu používají skoro všude.
 
-V naší kapitole to ještě má jeden důvod, který zatím není vidět. Od kapitoly 3 budeme každý snímek posílat GPU data
-(třeba polohu kamery). Kdyby CPU zapisovalo data snímku 5 do stejné paměti, ze které GPU ještě čte snímek 3, GPU by
-přečetlo napůl nová data. S `Frames_In_Flight` snímky v letu stačí mít `Frames_In_Flight` kopií dat a střídat je:
-když CPU začíná snímek N, víme jistě, že GPU s kopií snímku N − `Frames_In_Flight` skončilo.
+### Proč nečekáme, až se snímek zobrazí
+
+Možná vás napadne: neměli bychom počkat, až se snímek 3 objeví na obrazovce, a ne jen až ho GPU dokreslí? Nemusíme.
+Pomůže, když si uvědomíme, že snímek potřebuje dva druhy věcí a každý z nich hlídá někdo jiný.
+
+**Věci pro kreslení hlídá semafor.** Je to command buffer snímku a od kapitoly 3 i data, která GPU snímek posíláme
+(třeba poloha kamery). GPU je potřebuje jen **během kreslení**. Jakmile snímek dokreslí a nastaví semaforu jeho číslo,
+už se na ně nikdy nepodívá. Monitor je nepotřebuje vůbec, ten potřebuje jen hotový obrázek. Je tedy jedno, jestli
+obrázek snímku 3 zrovna čeká ve frontě, nebo už svítí na monitoru: věci, které GPU ke snímku 3 potřebovalo, jsou
+volné.
+
+**Obrázky swapchainu hlídá `swapchain_acquire_next`.** Ta nám dá jen obrázek, který je volný. Nikdy ne takový, který
+čeká ve frontě nebo je na obrazovce (vzpomeňte si na diagram stavů v části 1.3). Když volný obrázek není, počká.
+Snímek 5 tedy nemůže kreslit přes obrázek, který monitor právě ukazuje.
+
+| Co snímek potřebuje | Kdy se to uvolní | Kdo to hlídá |
+|---|---|---|
+| command buffer a data snímku | když GPU snímek dokreslí | `gpu.semaphore_wait` |
+| obrázek swapchainu | když ho na obrazovce vystřídá novější obrázek | `gpu.swapchain_acquire_next` |
+
+Kdybychom čekali až na zobrazení, CPU by zbytečně stálo: čekalo by na obnovení obrazovky, i když všechno, co
+k přípravě dalšího snímku potřebuje, je volné už od chvíle, kdy GPU dokreslilo.
+
+### Co přesně `Frames_In_Flight` určuje
+
+`Frames_In_Flight` neurčuje přímo počet obrázků ani počet command bufferů. Je to **limit**, který jsme si zvolili
+sami: kolik snímků smí být současně rozpracovaných, tedy odeslaných z CPU, ale ještě nedokreslených na GPU. Všechno
+ostatní se tomuto limitu přizpůsobí:
+
+- **Obrázky swapchainu.** Konstantu předáváme `gpu.swapchain_create_from_sdl` a no_gfx podle ní vytvoří **aspoň**
+  tolik obrázků. Může jich být i víc, protože některé ovladače vyžadují určité minimum, třeba tři. Aspoň tolik jich
+  být musí, protože každý rozpracovaný snímek kreslí do vlastního obrázku. Kdyby obrázků bylo méně, zastavila by CPU
+  dřív funkce `swapchain_acquire_next` než náš semafor a snímků v letu by ve skutečnosti bylo méně.
+- **Command buffery.** Ty si spravuje no_gfx. Když chceme nový, použije znovu některý, který GPU už dokončilo,
+  a když žádný takový není, vytvoří další. Je jich tedy zhruba tolik, kolik je snímků v letu.
+- **Data snímku.** Ta zatím nemáme. Od kapitoly 3 si je budeme alokovat sami, a to `Frames_In_Flight` kopií, které se
+  budou střídat: snímek N použije kopii číslo `N % Frames_In_Flight`. Když CPU začíná snímek N, semafor zaručuje, že
+  snímek N − `Frames_In_Flight`, který používal stejnou kopii, je dokreslený. Data tedy můžeme bez obav přepsat.
+
+Jeden snímek si vystačí s jedním command bufferem, jednou sadou dat a jedním obrázkem. Ale zatímco GPU kreslí
+snímek 4, CPU už připravuje snímek 5, a nesmí přitom sahat na nic, co GPU ke snímku 4 ještě používá. Snímek 5 proto
+potřebuje vlastní command buffer, vlastní data a vlastní obrázek. Při dvou snímcích v letu tak máme dvě sady a
+střídáme je: snímek 4 používá první, snímek 5 druhou, snímek 6 zase první, protože GPU mezitím snímek 4 dokreslilo.
+Semafor hlídá, abychom na první sadu nesáhli dřív.
 
 ## 1.8 Obrázek ze swapchainu a změna velikosti okna
 
@@ -461,4 +501,4 @@ Tato kostra zůstane ve všech dalších programech stejná. Měnit se bude hlav
    Použijte je třeba jako červenou a zelenou složku.
 5. Přidejte klávesy šipka nahoru a dolů (`sdl.K_UP`, `sdl.K_DOWN`), které zrychlí a zpomalí animaci.
 6. Zakomentujte čekání na semafor (`gpu.semaphore_wait`). Program poběží dál, protože ho přibrzdí
-   `swapchain_acquire_next`. Proč by to ale od kapitoly 3 nestačilo? (Nápověda: část 1.7, poslední odstavec.)
+   `swapchain_acquire_next`. Proč by to ale od kapitoly 3 nestačilo? (Nápověda: část 1.7, bod **Data snímku**.)
