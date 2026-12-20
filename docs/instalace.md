@@ -27,10 +27,9 @@ odin version
 Všechno ostatní nainstalujeme přes [Homebrew](https://brew.sh/):
 
 ```sh
-brew install bash sdl3 vulkan-tools mesa vulkan-extensionlayer
+brew install sdl3 vulkan-tools mesa vulkan-extensionlayer
 ```
 
-- `bash`: build skript potřebuje bash 4.4 nebo novější, macOS má v systému jen starý bash 3.2.
 - `sdl3`: okno a vstup z klávesnice a myši (`vendor:sdl3`).
 - `mesa`: obsahuje ovladač **KosmicKrisp**, který Vulkan překládá na Apple Metal. macOS vlastní ovladač pro Vulkan
   nemá. Jako závislost se stáhne i `glslang`, který potřebuje kompilátor shaderů NOSL.
