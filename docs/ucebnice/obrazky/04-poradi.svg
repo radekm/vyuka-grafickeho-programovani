@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="arrowo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77a1e"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" font-weight="bold"  text-anchor="middle" fill="#222">Na pořadí záleží</text>
+<line x1="115.0" y1="305.0" x2="115.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="165.0" y1="305.0" x2="165.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="215.0" y1="305.0" x2="215.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="265.0" y1="305.0" x2="265.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="315.0" y1="305.0" x2="315.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="365.0" y1="305.0" x2="365.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="90.0" y1="305.0" x2="395.0" y2="305.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="90.0" y1="255.0" x2="395.0" y2="255.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="90.0" y1="205.0" x2="395.0" y2="205.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="90.0" y1="155.0" x2="395.0" y2="155.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="90.0" y1="105.0" x2="395.0" y2="105.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="90.0" y1="255.0" x2="395.0" y2="255.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="165.0" y1="305.0" x2="165.0" y2="80.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="391.0" y="271.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="173.0" y="90.0" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<polygon points="140.0,280.0 190.0,280.0 190.0,230.0 140.0,230.0" fill="none" fill-opacity="1" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="174.2,289.2 199.2,245.8 155.8,220.8 130.8,264.2" fill="#f2c48d" fill-opacity="0.6" stroke="#c77a1e" stroke-width="1.5"/>
+<polygon points="130.8,264.2 155.8,220.8 164.5,225.8 139.5,269.2" fill="#c77a1e" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<polygon points="324.2,289.2 349.2,245.8 305.8,220.8 280.8,264.2" fill="#a9c6e8" fill-opacity="0.85" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="280.8,264.2 305.8,220.8 314.5,225.8 289.5,269.2" fill="#3d6fa8" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<line x1="202.5" y1="250.0" x2="280.0" y2="250.0" stroke="#444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="225.0" y="335.0" font-size="13"  text-anchor="middle" fill="#222">T · R: nejdřív otočit, pak posunout</text>
+<line x1="565.0" y1="305.0" x2="565.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="615.0" y1="305.0" x2="615.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="665.0" y1="305.0" x2="665.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="715.0" y1="305.0" x2="715.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="765.0" y1="305.0" x2="765.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="815.0" y1="305.0" x2="815.0" y2="80.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="540.0" y1="305.0" x2="845.0" y2="305.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="540.0" y1="255.0" x2="845.0" y2="255.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="540.0" y1="205.0" x2="845.0" y2="205.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="540.0" y1="155.0" x2="845.0" y2="155.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="540.0" y1="105.0" x2="845.0" y2="105.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="540.0" y1="255.0" x2="845.0" y2="255.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="615.0" y1="305.0" x2="615.0" y2="80.0" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="841.0" y="271.0" font-size="12" font-style="italic"  text-anchor="end" fill="#777">x</text>
+<text x="623.0" y="90.0" font-size="12" font-style="italic"  text-anchor="start" fill="#777">y</text>
+<polygon points="590.0,280.0 640.0,280.0 640.0,230.0 590.0,230.0" fill="none" fill-opacity="1" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="740.0,280.0 790.0,280.0 790.0,230.0 740.0,230.0" fill="#f2c48d" fill-opacity="0.6" stroke="#c77a1e" stroke-width="1.5"/>
+<polygon points="740.0,230.0 790.0,230.0 790.0,240.0 740.0,240.0" fill="#c77a1e" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<polygon points="699.2,159.2 724.2,115.9 680.8,90.9 655.8,134.2" fill="#a9c6e8" fill-opacity="0.85" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="655.8,134.2 680.8,90.9 689.5,95.9 664.5,139.2" fill="#3d6fa8" fill-opacity="0.55" stroke="none" stroke-width="1"/>
+<path d="M761.7,223.8 A150,150 0 0 0 707.3,136.8" fill="none" stroke="#444" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="675.0" y="335.0" font-size="13"  text-anchor="middle" fill="#222">R · T: nejdřív posunout, pak otočit kolem počátku</text>
+<text x="450.0" y="58.0" font-size="12"  text-anchor="middle" fill="#555">oranžová: po první transformaci, modrá: po obou</text>
+</svg>
