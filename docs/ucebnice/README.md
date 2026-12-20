@@ -9,7 +9,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
 1. [Okno a barva](01-okno-a-barva.md): okno, swapchain, smyčka snímků, render pass, semafory, snímky v letu
 2. [První trojúhelník a první shadery](02-prvni-trojuhelnik.md): shadery, jazyk NOSL, souřadnice NDC, rasterizace,
    interpolace, data pro shadery přes ukazatel, orientace trojúhelníku
-3. Paměť GPU
+3. [Paměť GPU](03-pamet-gpu.md): typy paměti, kopírování na GPU, bariéry, arény a data na snímek, animace
+   v čase
 4. 2D transformace
 5. Textury
 6. Do 3D

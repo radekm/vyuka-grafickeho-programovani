@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="800" height="390" fill="#ffffff"/>
+<text x="400.0" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Kde leží paměť jednotlivých typů</text>
+<text x="200" y="64" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">Samostatná grafická karta (RTX 3060)</text>
+<rect x="30" y="80" width="340" height="280" rx="3" fill="#fafafa" stroke="#999" stroke-width="1"/>
+<rect x="50" y="100" width="120" height="50" rx="3" fill="#f2c48d" stroke="#444444" stroke-width="1"/>
+<text x="110" y="130" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">CPU</text>
+<rect x="50" y="190" width="120" height="150" rx="3" fill="#a9c6e8" stroke="#444444" stroke-width="1"/>
+<text x="110" y="212" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">RAM počítače</text>
+<rect x="62" y="228" width="96" height="36" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="110" y="251" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">.Default</text>
+<rect x="62" y="280" width="96" height="36" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="110" y="303" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">.Readback</text>
+<line x1="110" y1="150" x2="110" y2="190" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="230" y="100" width="120" height="50" rx="3" fill="#7fb77e" stroke="#444444" stroke-width="1"/>
+<text x="290" y="130" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">GPU</text>
+<rect x="230" y="190" width="120" height="150" rx="3" fill="#a9c6e8" stroke="#444444" stroke-width="1"/>
+<text x="290" y="212" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">VRAM (12 GB)</text>
+<rect x="242" y="228" width="96" height="36" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="290" y="251" font-size="12" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">.GPU</text>
+<line x1="290" y1="150" x2="290" y2="190" stroke="#444" stroke-width="4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="268" y="175" font-size="11" font-weight="normal" text-anchor="end" fill="#555">velmi rychlé</text>
+<line x1="170" y1="125" x2="230" y2="125" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)" stroke-dasharray="5 3"/>
+<text x="200" y="117" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">PCIe</text>
+<text x="200" y="375" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">GPU čte .Default přes PCIe, tedy pomaleji</text>
+<text x="600" y="64" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">Sjednocená paměť (Apple M3)</text>
+<rect x="430" y="80" width="340" height="280" rx="3" fill="#fafafa" stroke="#999" stroke-width="1"/>
+<rect x="460" y="100" width="280" height="70" rx="3" fill="#f4f4f4" stroke="#999" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="600" y="116" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">jeden čip</text>
+<rect x="475" y="122" width="115" height="40" rx="3" fill="#f2c48d" stroke="#444444" stroke-width="1"/>
+<text x="532" y="147" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">CPU</text>
+<rect x="610" y="122" width="115" height="40" rx="3" fill="#7fb77e" stroke="#444444" stroke-width="1"/>
+<text x="667" y="147" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">GPU</text>
+<rect x="460" y="210" width="280" height="130" rx="3" fill="#a9c6e8" stroke="#444444" stroke-width="1"/>
+<text x="600" y="232" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">společná paměť</text>
+<rect x="472" y="260" width="76" height="36" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="510" y="283" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">.Default</text>
+<rect x="562" y="260" width="76" height="36" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="600" y="283" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">.GPU</text>
+<rect x="652" y="260" width="76" height="36" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="690" y="283" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#222">.Readback</text>
+<text x="600" y="322" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">všechny typy jsou ve stejné fyzické paměti</text>
+<line x1="532" y1="162" x2="532" y2="210" stroke="#444" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="667" y1="162" x2="667" y2="210" stroke="#444" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+</svg>
