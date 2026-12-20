@@ -230,11 +230,12 @@ Postup instalace pro macOS i Linux je v [docs/instalace.md](../instalace.md). Pr
 spusťte:
 
 ```sh
-./build.sh run 00_smoke_test
+./build.sh
+build/00_smoke_test
 ```
 
-Skript přeloží kompilátor shaderů, shadery a všechny příklady a pak spustí program `00_smoke_test`. Měli byste vidět
-tohle:
+Skript `build.sh` přeloží kompilátor shaderů, shadery a všechny příklady do adresáře `build/`. Druhý příkaz spustí
+program `00_smoke_test`. Měli byste vidět tohle:
 
 ![Okno programu 00_smoke_test](obrazky/00-smoke-test.png)
 
@@ -271,6 +272,6 @@ Program `00_smoke_test` zatím berte jako černou skříňku, která ověřuje i
    najdete rozlišení v *Nastavení systému → Displeje*. Pozor, Retina displej má víc pixelů, než udává zvolené
    rozlišení.
 3. V souboru `examples/00_smoke_test/main.odin` změňte barvy vrcholů (třetí složka `color` je modrá, každá složka
-   je od 0 do 1) a program znovu spusťte přes `./build.sh run 00_smoke_test`.
+   je od 0 do 1) a program znovu přeložte (`./build.sh`) a spusťte (`build/00_smoke_test`).
 4. Změňte polohy vrcholů (`pos`). Zkuste odhadnout, kde je bod `{0, 0, 0}` a kde jsou okraje okna. Všimněte si, že
    vrchol s `y = -0.5` je **nahoře**. Proč tomu tak je, se dozvíte v kapitole 2.

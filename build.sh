@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Build skript projektu:
 #
-#   ./build.sh                  přeloží kompilátor shaderů, všechny shadery a všechny příklady do build/
-#   ./build.sh run <příklad>    navíc spustí zadaný příklad, např. `./build.sh run 00_smoke_test`
-#   ./build.sh clean            smaže vše, co build vytvořil
+#   ./build.sh          přeloží kompilátor shaderů, všechny shadery a všechny příklady do build/
+#   ./build.sh clean    smaže vše, co build vytvořil
+#
+# Přeložený příklad se pak spouští ručně, např. `build/00_smoke_test`.
 #
 # Shadery píšeme v jazyce NOSL (soubory `examples/<příklad>/shaders/*.nosl`). Kompilátor NOSL z no_gfx z každého
 # souboru vyrobí SPIR-V soubory `*.vert.spv`, `*.frag.spv`, případně `*.comp.spv`. Ty si pak příklad vloží do svého
@@ -33,18 +34,8 @@ run() {
 }
 
 command=${1:-build}
-example_to_run=
 case $command in
     build)
-        ;;
-    run)
-        if [ $# -lt 2 ]; then
-            fail "Usage: ./build.sh run <example>"
-        fi
-        example_to_run=$2
-        if [ ! -f "examples/$example_to_run/main.odin" ]; then
-            fail "Example '$example_to_run' does not exist (examples/$example_to_run/main.odin not found)"
-        fi
         ;;
     clean)
         rm -rf "$out" "$vma_lib"
@@ -53,7 +44,7 @@ case $command in
         exit 0
         ;;
     *)
-        fail "Unknown command '$command'. Available commands: build, run <example>, clean"
+        fail "Unknown command '$command'. Available commands: build, clean"
         ;;
 esac
 
@@ -96,7 +87,3 @@ for main in examples/*/main.odin; do
 done
 
 echo "Build done."
-
-if [ -n "$example_to_run" ]; then
-    run "./$out/$example_to_run"
-fi
