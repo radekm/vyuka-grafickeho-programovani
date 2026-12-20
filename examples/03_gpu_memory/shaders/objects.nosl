@@ -1,0 +1,54 @@
+// Shadery ke kapitole 3. Struktury `Vertex`, `Frame_Data` a `Object_Data` musí mít v main.odin stejné položky ve
+// stejném pořadí a se stejnými velikostmi.
+
+// Jeden vrchol tvaru. Tvar je kolem bodu (0, 0) a má poloměr 1, polohu a velikost mu dá teprve vertex shader.
+Vertex :: struct
+{
+    pos: vec2,
+    brightness: float,
+}
+
+// Data společná pro celý snímek. Leží v paměti jen jednou, všechny objekty snímku na ně ukazují.
+Frame_Data :: struct
+{
+    // Čas animace v sekundách.
+    time: float,
+}
+
+// Data jednoho objektu. Ukazatel na ně předává program jako `vertex_data` v `gpu.cmd_draw`.
+Object_Data :: struct
+{
+    verts: []Vertex,
+    frame: ^Frame_Data,
+    // Střed objektu v souřadnicích NDC.
+    offset: vec2,
+    scale: float,
+    // Posun fáze pulzování v radiánech, aby objekty nepulzovaly všechny najednou.
+    pulse_phase: float,
+    color: vec3,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    color: vec3 @io(0),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    vertex := obj.verts[vert_id];
+
+    // Velikost kolísá mezi 75 % a 125 % s periodou 2π / 4 ≈ 1,6 sekundy.
+    pulse := 1.0 + 0.25 * sin(4.0 * obj.frame.time + obj.pulse_phase);
+
+    out: Vert_Output;
+    out.pos = vec4(vertex.pos * (obj.scale * pulse) + obj.offset, 0.0, 1.0);
+    out.color = obj.color * vertex.brightness;
+    return out;
+}
+
+// Fragment shader žádná data nepotřebuje, a proto nemá parametr s atributem `@data`.
+frag :: #fragment (input: Vert_Output) -> vec4 @io(0)
+{
+    return vec4(input.color, 1.0);
+}
