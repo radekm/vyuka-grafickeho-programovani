@@ -1,0 +1,62 @@
+// Shadery ke kapitole 2. Struktury `Vertex`, `Vert_Data` a `Frag_Data` musí mít v main.odin stejné položky ve stejném
+// pořadí a se stejnými velikostmi, jinak by shader četl data ze špatných míst.
+
+// Jeden vrchol trojúhelníku: poloha v souřadnicích NDC a barva.
+Vertex :: struct
+{
+    pos: vec2,
+    color: vec3,
+}
+
+// Data vertex shaderu. Ukazatel na ně předává program jako `vertex_data` v `gpu.cmd_draw`.
+Vert_Data :: struct
+{
+    verts: []Vertex,
+}
+
+// Výstup vertex shaderu a zároveň vstup fragment shaderu.
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    color: vec3 @io(0),
+}
+
+// Spustí se jednou pro každý vrchol. `vert_id` je číslo vrcholu: 0, 1, 2.
+vert :: #vertex (vert_id: uint @vert_id, data: ^Vert_Data @data) -> Vert_Output
+{
+    vertex := data.verts[vert_id];
+
+    out: Vert_Output;
+    out.pos = vec4(vertex.pos, 0.0, 1.0);
+    out.color = vertex.color;
+    return out;
+}
+
+// Data fragment shaderu. Ukazatel na ně předává program jako `fragment_data` v `gpu.cmd_draw`.
+Frag_Data :: struct
+{
+    // 0 = interpolované barvy, 1 = vrstevnice, 2 = jedna barva. Odpovídá enumu `Mode` v main.odin.
+    mode: uint,
+    solid_color: vec3,
+}
+
+// Spustí se jednou pro každý pixel trojúhelníku. `input.color` je barva interpolovaná z barev tří vrcholů.
+frag :: #fragment (input: Vert_Output, data: ^Frag_Data @data) -> vec4 @io(0)
+{
+    if data.mode == 1
+    {
+        // Složky barvy jsou váhy vrcholů. Kde je desetinná část desetinásobku některé váhy blízko nuly, kreslíme
+        // černou čáru. Čáry jedné váhy jsou rovnoběžné, protože se váha mění lineárně.
+        lines := fract(input.color * 10.0);
+        if lines.r < 0.08 || lines.g < 0.08 || lines.b < 0.08
+        {
+            return vec4(0.0, 0.0, 0.0, 1.0);
+        }
+    }
+    else if data.mode == 2
+    {
+        return vec4(data.solid_color, 1.0);
+    }
+
+    return vec4(input.color, 1.0);
+}
