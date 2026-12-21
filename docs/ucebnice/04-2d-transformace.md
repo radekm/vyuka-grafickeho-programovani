@@ -203,6 +203,13 @@ Násobení matic není komutativní, `A · B` je obecně něco jiného než `B �
 Vlevo `T · R`: čtverec se nejdřív otočí kolem svého středu (který je v počátku) a pak se posune. Vpravo `R · T`:
 čtverec se nejdřív posune a pak se otočí kolem **počátku**, takže opíše oblouk a skončí úplně jinde.
 
+Zkuste si to na jednom bodu. Vezměme bod `(1, 0)`, otočení R o 90° a posun T o `(2, 0)`:
+
+```
+T · R:  (1, 0)  → otočit → (0, 1)  → posunout → (2, 1)
+R · T:  (1, 0)  → posunout → (3, 0)  → otočit → (0, 3)
+```
+
 Pro umístění jednoho tělesa proto obvykle platí pořadí **`T · R · S`**: zmenšit a otočit, dokud je těleso ještě
 v počátku, a teprve pak ho posunout na místo. Proč měřítko před otočením? Kdybychom čtverec nejdřív otočili a pak
 roztáhli jen v jedné ose, roztáhl by se šikmo a vznikl by kosodélník. Přesně to vidíte v režimu 2 programu, kde
@@ -347,11 +354,12 @@ Object_Data :: struct
 V Odinu mají tyto položky typ `matrix[3, 3]f32`. Aby to fungovalo, musí obě strany matici ukládat stejně, a to
 platí: `mat3` v NOSL zabírá 9 čísel `float` po sloupcích, tedy 36 bajtů, přesně jako `matrix[3, 3]f32` v Odinu.
 Struktura `Object_Data` má na obou stranách 8 + 8 + 36 + 12 = 64 bajtů a matici můžeme přiřadit rovnou:
-`model = body.model`.
+`model = body.model`. U `mat2` a `mat4` by to tak přímočaré nebylo, protože je Odin zarovnává jinak než NOSL
+(kapitola 2, část 2.8).
 
 > V klasických API by to tak jednoduché nebylo. Ve Vulkanu i OpenGL se data pro shadery často ukládají podle pravidel
 > zvaných std140, podle kterých je každý sloupec `mat3` zarovnaný na 16 bajtů. Na CPU pak bylo nutné matici rozložit
-> do tří vektorů po čtyřech číslech. NOSL ukládá data těsně za sebou, stejně jako Odin.
+> do tří vektorů po čtyřech číslech. NOSL ukládá sloupce matice těsně za sebou, stejně jako Odin.
 
 ### Vertex shader
 
@@ -377,9 +385,8 @@ Projdeme to řádek po řádku:
 - `obj.model * ...` je součin matice a vektoru, stejně jako v Odinu. Výsledek `world_pos` je bod ve světě, typu
   `vec3`, a jeho třetí složka je zase 1.
 - `obj.frame.world_to_ndc * world_pos` převede bod ze světa do NDC.
-- `ndc_pos.xy` vybere z vektoru složky x a y. Tomu se říká **swizzle**: za tečku napíšeme jména složek v libovolném
-  pořadí a počtu, třeba `v.yx` je vektor s prohozenými složkami a `v.xxx` je `vec3` ze tří kopií x. V Odinu to funguje
-  stejně, `ndc_pos.xy` bychom mohli napsat i pro pole `[3]f32`.
+- `ndc_pos.xy` vybere z vektoru složky x a y. Swizzle známe z kapitoly 2. Funguje i v Odinu pro pole jako `[3]f32`,
+  v programu tak z výsledku násobení maticí získáme `planet_pos`.
 - `vec4(ndc_pos.xy, 0.0, 1.0)` je poloha vrcholu pro GPU, jako od kapitoly 2. Třetí a čtvrtou složku zatím
   nepotřebujeme, význam dostanou v kapitole 6.
 
@@ -451,9 +458,9 @@ Nerovnoměrné měřítko tu přichází až po otočení, přesně v pořadí, 
 ### Tvary
 
 Program potřebuje dva tvary: čtverec (dva trojúhelníky, 6 vrcholů) a prstenec pro dráhu planety. Oba mají střed
-v počátku a poloměr 1 a oba leží v jedné alokaci paměti `.GPU`, čtverec na začátku, prstenec za ním. Nahrajeme je tam
-přes staging buffer stejně jako v kapitole 3. Ukazatele na jednotlivé tvary dostaneme funkcí `gpu.subslice`, která
-z alokace vybere část prvků podobně jako `s[start:end]` u slice v Odinu:
+v počátku a sahají od −1 do 1 v obou osách. Oba leží v jedné alokaci paměti `.GPU`, čtverec na začátku, prstenec za
+ním. Nahrajeme je tam přes staging buffer stejně jako v kapitole 3. Ukazatele na jednotlivé tvary dostaneme funkcí
+`gpu.subslice`, která z alokace vybere část prvků podobně jako `s[start:end]` u slice v Odinu:
 
 ```odin
 shapes := gpu.mem_alloc(Vertex, Square_Vertex_Count + Ring_Vertex_Count, .GPU)
@@ -558,7 +565,6 @@ flowchart LR
 | matice modelu | matice, která převádí těleso ze souřadnic modelu do světa |
 | graf scény | strom těles, ve kterém každé dědí transformaci svého rodiče |
 | column-major | uložení matice v paměti po sloupcích |
-| swizzle | výběr složek vektoru podle jmen, např. `v.xy`, `v.yx` |
 | poměr stran | šířka okna dělená výškou |
 
 ## Co si vyzkoušet
@@ -572,7 +578,8 @@ flowchart LR
    měsíc obíhá vůči světu a jak vůči spojnici slunce–planeta? (Skutečný Měsíc oběhne Zemi vůči hvězdám za 27,3 dne,
    ale od úplňku do úplňku, tedy vůči Slunci, to trvá 29,5 dne. Proč?)
 4. Postavte matici měsíce z celé matice planety (včetně jejího otáčení a zmenšení) místo z `translate(planet_pos)`.
-   Kde měsíc skončí a jak rychle obíhá? Jaký poloměr dráhy byste museli zadat, aby byl zase vidět?
+   Kde měsíc skončí a jak rychle obíhá? Jaký poloměr dráhy a jakou velikost byste museli zadat, aby vypadal jako
+   předtím?
 5. V `world_to_ndc` odstraňte převrácení osy y (smažte znaménko minus). Proč všechno zmizí? Nápověda: kapitola 2,
    orientace trojúhelníků. Pak přidejte `gpu.cmd_set_raster_state(cmd_buf, {cull_mode = .None})` a podívejte se, kam
    se teď otáčí slunce.
