@@ -124,6 +124,8 @@ swapchainu. Funkce má ještě dva nepovinné parametry:
   synchronizaci** (V-Sync): obrázek se vymění jen ve chvíli, kdy monitor začíná nový snímek. Fronta pojme jen
   omezený počet obrázků, takže když program kreslí rychleji, než monitor stíhá zobrazovat, `swapchain_acquire_next`
   ho přibrzdí. Program pak běží přesně tolika snímky za sekundu, kolik zvládá monitor, a zbytečně nevytěžuje GPU.
+  Jedna výjimka: pokud to ovladač umí, zvolí `.Auto_VSync` variantu, která opožděný snímek zobrazí hned a nečeká na
+  další obnovení obrazovky. Když program nestíhá, může být vidět zlom popsaný níže. Režim `.Fifo` čeká vždy.
   Bez V-Sync (`.Auto_No_VSync`) program kreslí, jak nejrychleji umí. Může se pak stát, že se obrázek vymění uprostřed
   obnovování obrazovky a uživatel uvidí vodorovný zlom (anglicky *tearing*).
 
@@ -345,9 +347,10 @@ dva snímky, které GPU ještě nedokončilo. Takovým snímkům se říká **sn
 Diagram ukazuje situaci, kdy GPU kreslí snímek déle, než ho CPU připravuje. CPU je napřed, ale nejvýš o dva snímky.
 Pak musí čekat. Proč tento limit potřebujeme a proč zrovna dva?
 
-- **Kdyby CPU nečekalo vůbec**, utíkalo by GPU čím dál víc dopředu. Command buffery by se hromadily ve frontě
-  a obraz na monitoru by se čím dál víc zpožďoval za vstupem od uživatele: stisknete klávesu, ale reakci uvidíte až
-  za několik snímků.
+- **Kdyby CPU nečekalo vůbec**, utíkalo by GPU dopředu. Command buffery by se hromadily ve frontě a obraz na monitoru
+  by se zpožďoval za vstupem od uživatele: stisknete klávesu, ale reakci uvidíte až za několik snímků. V našem
+  programu by CPU nakonec přibrzdila funkce `swapchain_acquire_next`, protože by došly volné obrázky. Kolik jich je
+  a kdy se uvolní, ale neurčujeme my, a hlavně obrázky nic neříkají o tom, která data už GPU nepotřebuje.
 - **S jedním snímkem v letu** by se CPU a GPU střídaly: CPU připraví snímek a čeká, až ho GPU dokončí; GPU pak čeká,
   až CPU připraví další. Každý z nich by polovinu času nic nedělal.
 - **Se dvěma** může CPU připravovat další snímek, zatímco GPU kreslí ten předchozí. Oba pracují souběžně a zpoždění je
@@ -387,7 +390,8 @@ ostatní se tomuto limitu přizpůsobí:
   být musí, protože každý rozpracovaný snímek kreslí do vlastního obrázku. Kdyby obrázků bylo méně, zastavila by CPU
   dřív funkce `swapchain_acquire_next` než náš semafor a snímků v letu by ve skutečnosti bylo méně.
 - **Command buffery.** Ty si spravuje no_gfx. Když chceme nový, použije znovu některý, který GPU už dokončilo,
-  a když žádný takový není, vytvoří další. Je jich tedy zhruba tolik, kolik je snímků v letu.
+  a když žádný takový není, vytvoří další. Jejich počet tak odpovídá počtu snímků v letu. (Není to přesně jeden na
+  snímek, protože no_gfx sám odesílá malé pomocné command buffery ve `swapchain_acquire_next` a `swapchain_present`.)
 - **Data snímku.** Ta zatím nemáme. Od kapitoly 3 si je budeme alokovat sami, a to `Frames_In_Flight` kopií, které se
   budou střídat: snímek N použije kopii číslo `N % Frames_In_Flight`. Když CPU začíná snímek N, semafor zaručuje, že
   snímek N − `Frames_In_Flight`, který používal stejnou kopii, je dokreslený. Data tedy můžeme bez obav přepsat.
