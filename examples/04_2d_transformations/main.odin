@@ -282,6 +282,9 @@ main :: proc() {
             planet_frame = rotate(orbit_angle) * translate({Planet_Orbit_Radius, 0})
         }
 
+        // Střed planety ve světě: počátek soustavy planety, tedy bod (0, 0, 1) v homogenních souřadnicích.
+        planet_pos := (planet_frame * [3]f32{0, 0, 1}).xy
+
         Body :: struct {
             shape: gpu.slice_t(Vertex),
             model: matrix[3, 3]f32,
@@ -294,10 +297,11 @@ main :: proc() {
             {square, rotate(anim_time * Sun_Spin_Speed) * scale(Sun_Size), {1, 0.8, 0.2}},
             // Planeta se otáčí kolem své osy, proto k soustavě planety přidáme ještě otočení a zmenšení.
             {square, planet_frame * rotate(anim_time * Planet_Spin_Speed) * scale(Planet_Size), {0.2, 0.5, 1}},
-            // Měsíc obíhá v soustavě planety, ale její vlastní otáčení a velikost nepřebírá.
+            // Měsíc od planety převezme jen polohu, ne natočení její soustavy. Úhel jeho oběhu se tak měří od osy x
+            // světa a oběh planety kolem slunce se k němu nepřičítá.
             {
                 square,
-                planet_frame * rotate(anim_time * Moon_Orbit_Speed) * translate({Moon_Orbit_Radius, 0}) *
+                translate(planet_pos) * rotate(anim_time * Moon_Orbit_Speed) * translate({Moon_Orbit_Radius, 0}) *
                 scale(Moon_Size),
                 {0.8, 0.8, 0.8},
             },
