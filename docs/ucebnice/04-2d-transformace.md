@@ -226,29 +226,43 @@ soustavě otáčí kolem své osy a je zmenšený:
 planet_frame * rotate(anim_time * Planet_Spin_Speed) * scale(Planet_Size)
 ```
 
-Měsíc obíhá planetu stejně, jako planeta obíhá slunce, jen v soustavě planety:
+Měsíc obíhá planetu stejně, jako planeta obíhá slunce. Mohli bychom ho celý umístit do soustavy planety:
 
 ```odin
 planet_frame * rotate(anim_time * Moon_Orbit_Speed) * translate({Moon_Orbit_Radius, 0}) * scale(Moon_Size)
 ```
 
 Čteno zprava: zmenšit čtverec na měsíc, posunout ho o poloměr jeho dráhy, otočit kolem počátku (budoucího středu
-planety) a celé to přenést do soustavy planety. Tělesa tak tvoří strom, ve kterém každé těleso dědí transformaci svého
-rodiče:
+planety) a celé to přenést do soustavy planety. Jenže osy soustavy planety se otáčejí s její oběžnou dráhou. Úhel
+`anim_time * Moon_Orbit_Speed` by se tak neměřil od osy x světa, ale od spojnice slunce–planeta, která se sama
+otáčí. Vůči světu by měsíc obíhal rychlostí `Moon_Orbit_Speed + Planet_Orbit_Speed` a jeho oběh by nebyl nezávislý
+na oběhu planety.
+
+Chceme, aby měsíc od planety převzal jen **polohu**. Tu z `planet_frame` snadno vytáhneme: střed planety je počátek
+její soustavy, tedy bod `(0, 0, 1)` v homogenních souřadnicích, a vynásobením maticí dostaneme jeho polohu ve světě.
+Měsíc pak posuneme jen tam:
+
+```odin
+planet_pos := (planet_frame * [3]f32{0, 0, 1}).xy
+translate(planet_pos) * rotate(anim_time * Moon_Orbit_Speed) * translate({Moon_Orbit_Radius, 0}) * scale(Moon_Size)
+```
+
+Všimněte si, že měsíc nemá žádné vlastní otáčení kolem osy, jeho natočení určuje jen úhel oběhu. K planetě proto míří
+pořád stejnou stranou, stejně jako skutečný Měsíc k Zemi.
+
+Tělesa tak tvoří strom, ve kterém každé těleso dědí transformaci svého rodiče, buď celou, nebo jen její část:
 
 ```mermaid
 flowchart TB
     W["svět"] --> SUN["slunce: R(otáčení) · S"]
     W --> PF["soustava planety: R(oběh) · T(0,6; 0)"]
     PF --> P["planeta: R(otáčení) · S"]
-    PF --> M["měsíc: R(oběh) · T(0,2; 0) · S"]
+    PF -. "jen poloha" .-> M["měsíc: T(poloha planety) · R(oběh) · T(0,2; 0) · S"]
 ```
 
 Takové hierarchii se říká **graf scény** (*scene graph*) a stejně se staví třeba postavy z kostí: ruka je v soustavě
-předloktí, předloktí v soustavě paže a tak dále.
-
-Všimněte si, že měsíc vychází z `planet_frame`, ne z celé matice planety. Kdyby vycházel z ní, zdědil by i otáčení
-planety kolem osy a její zmenšení na 0,08. Vyzkoušíte si to ve cvičení.
+předloktí, předloktí v soustavě paže a tak dále. Dědit jen polohu se hodí často, třeba jmenovka nad postavou má jít
+s postavou, ale nemá se s ní otáčet.
 
 V režimu 3 program schválně prohodí pořadí u oběžné dráhy:
 
@@ -257,7 +271,7 @@ planet_frame = translate({Planet_Orbit_Radius, 0}) * rotate(orbit_angle)
 ```
 
 Teď se planeta nejdřív otočí kolem svého středu a pak posune na pevné místo (0,6; 0). Neobíhá, jen se točí rychleji.
-Měsíc kolem ní obíhá dál, protože je umístěný v její soustavě.
+Měsíc kolem ní obíhá dál, protože převzal její polohu.
 
 ## 4.6 Matice v Odinu
 
@@ -483,7 +497,7 @@ bodies := [?]Body {
     {square, planet_frame * rotate(anim_time * Planet_Spin_Speed) * scale(Planet_Size), {0.2, 0.5, 1}},
     {
         square,
-        planet_frame * rotate(anim_time * Moon_Orbit_Speed) * translate({Moon_Orbit_Radius, 0}) *
+        translate(planet_pos) * rotate(anim_time * Moon_Orbit_Speed) * translate({Moon_Orbit_Radius, 0}) *
         scale(Moon_Size),
         {0.8, 0.8, 0.8},
     },
@@ -521,7 +535,8 @@ flowchart LR
 - Posun, otočení i měřítko zapíšeme maticí 3×3. Posun je v posledním sloupci.
 - Transformace se skládají součinem matic, který se čte zprava doleva. Na pořadí záleží. Těleso obvykle umístíme
   maticí `T · R · S`.
-- Hierarchii těles (měsíc kolem planety kolem slunce) postavíme tak, že matici rodiče vynásobíme maticí potomka.
+- Hierarchii těles (měsíc kolem planety kolem slunce) postavíme tak, že matici potomka vynásobíme maticí rodiče,
+  případně jen posunem na polohu rodiče.
 - Odin ukládá `matrix[3, 3]f32` po sloupcích stejně jako NOSL `mat3`, takže matici můžeme rovnou předat shaderu.
 - Matice skládáme na CPU. Vertex shader jen násobí vrchol maticí modelu a pak maticí převodu do NDC.
 - Převod do NDC opraví poměr stran okna a převrátí osu y.
@@ -553,16 +568,19 @@ flowchart LR
    `model * [3]f32{1, 1, 1}` pomocí `fmt.println`. (Ve světě vyjde `(0,68; 0,08)`.)
 2. Dejte slunci nerovnoměrné měřítko `scale({1.5, 0.5})` a pak u něj prohoďte pořadí na
    `scale({1.5, 0.5}) * rotate(...)`. Co se se sluncem děje při otáčení a proč?
-3. Postavte matici měsíce z celé matice planety (včetně jejího otáčení a zmenšení) místo z `planet_frame`. Kde měsíc
-   skončí a jak rychle obíhá? Jaký poloměr dráhy byste museli zadat, aby byl zase vidět?
-4. V `world_to_ndc` odstraňte převrácení osy y (smažte znaménko minus). Proč všechno zmizí? Nápověda: kapitola 2,
+3. Umístěte měsíc do celé soustavy planety: místo `translate(planet_pos)` napište `planet_frame`. Jak rychle teď
+   měsíc obíhá vůči světu a jak vůči spojnici slunce–planeta? (Skutečný Měsíc oběhne Zemi vůči hvězdám za 27,3 dne,
+   ale od úplňku do úplňku, tedy vůči Slunci, to trvá 29,5 dne. Proč?)
+4. Postavte matici měsíce z celé matice planety (včetně jejího otáčení a zmenšení) místo z `translate(planet_pos)`.
+   Kde měsíc skončí a jak rychle obíhá? Jaký poloměr dráhy byste museli zadat, aby byl zase vidět?
+5. V `world_to_ndc` odstraňte převrácení osy y (smažte znaménko minus). Proč všechno zmizí? Nápověda: kapitola 2,
    orientace trojúhelníků. Pak přidejte `gpu.cmd_set_raster_state(cmd_buf, {cull_mode = .None})` a podívejte se, kam
    se teď otáčí slunce.
-5. Přidejte druhou planetu na vzdálenější dráze, s vlastní barvou, rychlostí a dráhou. Pro dráhu použijte stejný
+6. Přidejte druhou planetu na vzdálenější dráze, s vlastní barvou, rychlostí a dráhou. Pro dráhu použijte stejný
    prstenec s jiným měřítkem.
-6. Přidejte kameru: šipkami posouvejte bod `camera_pos` a kolečkem myši (událost `.MOUSE_WHEEL`) měňte přiblížení
+7. Přidejte kameru: šipkami posouvejte bod `camera_pos` a kolečkem myši (událost `.MOUSE_WHEEL`) měňte přiblížení
    `zoom`. Kamera, která se posune doprava, vypadá stejně, jako kdyby se celý svět posunul doleva, a proto do převodu
    do NDC přidejte **opačnou** transformaci: `world_to_ndc = scale(...) * scale(zoom) * translate(-camera_pos)`.
    Proč je posun kamery v matici se záporným znaménkem a v jakém pořadí musí být matice?
-7. Nakreslete dráhu i pro měsíc. Prstenec s poloměrem 1 zmenšený na 0,2 by byl moc tenký (proč?). Vygenerujte proto
+8. Nakreslete dráhu i pro měsíc. Prstenec s poloměrem 1 zmenšený na 0,2 by byl moc tenký (proč?). Vygenerujte proto
    do paměti `.GPU` druhý prstenec s větší relativní šířkou.
