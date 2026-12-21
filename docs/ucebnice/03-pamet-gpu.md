@@ -42,20 +42,26 @@ result := gpu.mem_alloc(u32, 100, .Readback)
 
 | Typ | Kdo zapisuje | Kdo čte | `.cpu` | Na samostatné kartě leží |
 |---|---|---|---|---|
-| `.Default` | CPU | GPU | použitelný | v paměti počítače |
+| `.Default` | CPU | GPU | použitelný | obvykle v části VRAM, kterou vidí i CPU |
 | `.GPU` | GPU | GPU | nulový ukazatel | ve VRAM |
 | `.Readback` | GPU | CPU | použitelný | v paměti počítače |
 
 ![Kde leží paměť jednotlivých typů na samostatné kartě a na Apple M3](obrazky/03-typy-pameti.svg)
 
 **`.Default`** je výchozí typ, který jsme používali v kapitole 2. CPU do něj zapisuje přes `.cpu` a GPU z něj čte.
-Na samostatné kartě leží v paměti počítače a GPU na něj sahá přes sběrnici. Hodí se pro data, která CPU připravuje
-každý snímek a GPU je přečte jednou nebo několikrát. Z této paměti bychom na CPU neměli číst. Často je totiž
-nastavená tak, že ji procesor nemá v cache. Zápisy jsou díky tomu rychlé, ale každé čtení musí až do paměti.
+Na samostatné kartě leží obvykle ve VRAM, a to v její části, do které vidí i CPU: CPU do ní zapisuje přes sběrnici
+a GPU z ní čte rychle. Jak velká tato část je, záleží na počítači. Se zapnutou funkcí *Resizable BAR* je to celá VRAM,
+bez ní často jen 256 MB. Když v ní dojde místo, no_gfx vezme paměť počítače a GPU pak čte přes sběrnici, tedy
+pomaleji. `.Default` se hodí pro data, která CPU připravuje každý snímek a GPU je přečte jednou nebo několikrát.
 
-**`.GPU`** je paměť, se kterou pracuje GPU nejrychleji. Na samostatné kartě leží ve VRAM. CPU do ní nevidí: slice
-nebo ukazatel `.cpu` má nulovou adresu, a kdybychom do něj zapsali, program spadne. Data se do ní dostanou jen tak,
-že je tam zkopíruje nebo zapíše GPU. Hodí se pro velká data, která se nemění, a pro data, která počítá samo GPU.
+Z této paměti bychom na CPU neměli číst. Často je totiž nastavená tak, že ji procesor nemá v cache. Zápisy jdou za
+sebou a procesor je spojuje do větších bloků, takže jsou rychlé, ale každé čtení musí až do paměti, na samostatné
+kartě dokonce přes sběrnici.
+
+**`.GPU`** je paměť, se kterou pracuje GPU nejrychleji, a to na každém počítači. Na samostatné kartě leží ve VRAM
+a její velikost není omezená tím, kolik z VRAM vidí CPU. CPU do ní nevidí: slice nebo ukazatel `.cpu` má nulovou
+adresu, a kdybychom do něj zapsali, program spadne. Data se do ní dostanou jen tak, že je tam zkopíruje nebo zapíše
+GPU. Hodí se pro velká data, která se nemění, a pro data, která počítá samo GPU.
 
 **`.Readback`** je pro opačný směr: GPU do ní zapíše výsledek, třeba nějakého výpočtu, a CPU si ho přečte. Procesor
 ji má v cache, takže čtení je rychlé. V této kapitole ji nepoužijeme, ale zkusíte si ji ve cvičení.
@@ -87,8 +93,9 @@ staging.cpu[2] = {pos = {0.866, 0.5}, brightness = 0.55}
 ```
 
 Trojúhelník je rovnostranný, jeho střed je v bodě (0, 0) a vrcholy mají od středu vzdálenost 1. Kdybychom ho
-nakreslili tak, jak je, byl by skoro přes celé okno. Polohu a velikost mu dá až vertex shader pro každý objekt zvlášť (část 3.7). Položka `brightness`
-je jas vrcholu: horní vrchol je světlejší než spodní, aby trojúhelníky nebyly jednobarevné.
+nakreslili tak, jak je, byl by skoro přes celé okno. Polohu a velikost mu dá až vertex shader pro každý objekt zvlášť
+(část 3.7). Položka `brightness` je jas vrcholu: horní vrchol je světlejší než spodní, aby trojúhelníky nebyly
+jednobarevné.
 
 Kopírování je příkaz pro GPU jako každý jiný, a proto ho zapíšeme do command bufferu:
 
@@ -197,8 +204,8 @@ Semafor i bariéra hlídají pořadí, ale každý jiné:
 - **bariéra** řídí pořadí mezi příkazy **na GPU**: kreslení počká na kopii,
 - **semafor** se dá použít mezi **GPU a CPU**: CPU počká, až GPU dokončí command buffer.
 
-Proto potřebujeme obojí. Semafor nezaručí, že kreslení na GPU uvidí výsledek kopie, a bariéra neřekne CPU, kdy může
-uvolnit paměť.
+Proto potřebujeme obojí. Bariéra neřekne CPU, kdy může uvolnit paměť. A když CPU počká na semafor, ví jen to, že kopie
+**skončila**. Že její výsledek vertex shader také **uvidí** a nesáhne do své cache pro stará data, zařídí až bariéra.
 
 Čekat na GPU před začátkem smyčky snímků je jednoduché a pro pár vrcholů úplně stačí. Kdybychom nahrávali stovky
 megabajtů dat, mohli bychom CPU nechat mezitím dělat jinou práci a staging buffer uvolnit později.
@@ -233,8 +240,9 @@ a tak se osm trojúhelníků nakreslí přes sebe na stejné místo.
 ![Při sdílené struktuře přečtou všechna kreslení data posledního objektu](obrazky/03-sdilena-pamet.svg)
 
 A to ještě není všechno. Kvůli snímkům v letu může GPU v době, kdy CPU strukturu přepisuje, kreslit předchozí snímek
-a číst ji. Pak by mohlo přečíst napůl stará a napůl nová data. U našich trojúhelníků by to šlo sotva poznat, ale
-v jiném programu by to vedlo k občasnému blikání, které se těžko hledá.
+a číst ji. Pak přečte data jiného objektu, nebo dokonce napůl stará a napůl nová data, a trojúhelník na okamžik
+problikne na špatném místě. V našem programu to nejspíš neuvidíte, protože GPU má tak málo práce, že předchozí snímek
+dávno dokreslilo. Ve větším programu se takové občasné blikání hledá velmi těžko.
 
 ### Správný způsob: nová paměť pro každé kreslení
 
@@ -518,7 +526,8 @@ flowchart TB
 4. Udělejte z pulzování vlnění: ve vertex shaderu přičtěte k pulzování ještě `0.3 * sin(10.0 * obj.frame.time +
    float(vert_id))`. Každý vrchol teď pulzuje jinak. Proč by tohle na CPU nešlo udělat jen s daty pro celý objekt?
 5. Smažte bariéru za kopií. Program pravděpodobně poběží dál beze změny. Proč? (Nápověda: kdy začne první snímek
-   vzhledem ke konci kopie?) Přesto je bez bariéry program chybný. Pro jistotu ji pak vraťte zpátky.
+   vzhledem ke konci kopie?) Přesto je bez bariéry program chybný. Co ze dvou věcí, které bariéra zajišťuje, teď
+   nezajišťuje nikdo? Pak ji vraťte zpátky.
 6. Použijte pro tvar místo `.GPU` paměť `.Default` a vrcholy do ní zapište přímo, bez staging bufferu a kopírování.
    Poznáte na MacBooku rozdíl?
 7. Vyzkoušejte paměť `.Readback`: po nahrání tvaru alokujte `gpu.mem_alloc(Vertex, 3, .Readback)`, v dalším command
