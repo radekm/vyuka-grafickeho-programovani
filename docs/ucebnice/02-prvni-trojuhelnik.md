@@ -130,7 +130,7 @@ for i := 0; i < 4; i += 1
 ```
 
 Operátory jsou obvyklé: `+ - * / %`, porovnání, logické `&& || !` a složené přiřazení `+= -= *= /=`. Operátory
-`++` a `--` NOSL nemá.
+`++` a `--` NOSL nemá. Pozor, kompilátor na `i++` neohlásí chybu, ale spadne (*segmentation fault*).
 
 ### Typy
 
@@ -138,7 +138,7 @@ Operátory jsou obvyklé: `+ - * / %`, porovnání, logické `&& || !` a složen
 |---|---|---|
 | `float` | `f32` | 32bitové desetinné číslo |
 | `int`, `uint` | `i32`, `u32` | 32bitové celé číslo se znaménkem a bez znaménka |
-| `bool` | `bool` | pravdivostní hodnota |
+| `bool` | `b32` | pravdivostní hodnota, v NOSL zabírá 4 bajty (odinovský `bool` jen 1) |
 | `vec2`, `vec3`, `vec4` | `[2]f32`, `[3]f32`, `[4]f32` | vektor 2, 3 nebo 4 čísel `float` |
 | `ivec2` … `ivec4`, `uvec2` … `uvec4` | `[2]i32` …, `[2]u32` … | vektory celých čísel |
 | `mat2`, `mat3`, `mat4` | `matrix[2, 2]f32` … | matice, budeme je potřebovat od kapitoly 4 |
@@ -196,6 +196,7 @@ x := 2.0;          // float
 y := x * 2;        // v pořádku, literál 2 se stane floatem
 z := x * i;        // chyba: float a int
 w := x * float(i); // v pořádku, převod je explicitní
+u := 1.0 * 2;      // chyba: ani dva literály různého druhu spolu nejdou zkombinovat, pište 1.0 * 2.0
 ```
 
 Převod se zapisuje jako volání typu, `float(i)`, stejně jako v Odinu.
@@ -375,7 +376,8 @@ Jaký režim kreslit, říká položka `data.mode`:
   barva je proto rovnou trojice vah: složka r je váha červeného vrcholu, g zeleného a b modrého. Shader každou váhu
   vynásobí deseti a vezme desetinnou část. Ta je blízko nuly, když je váha blízko 0; 0,1; 0,2; … ; 1. Na takových
   místech vrátí černou. Vzniknou tři soustavy čar a každá je rovnoběžná s jednou hranou trojúhelníku, s pravidelnými
-  rozestupy. To je vidět, že se váhy mění po trojúhelníku **lineárně**: rovnoměrně a ve všech směrech stejně.
+  rozestupy. Z toho je vidět, že se váhy mění po trojúhelníku **lineárně**: podél čáry se váha nemění a napříč čarami
+  roste rovnoměrně.
 - **2: jedna barva.** Shader vrátí `data.solid_color`, tedy stejnou hodnotu pro všechny fragmenty. Ta nepochází
   z vrcholů, ale přímo z dat fragment shaderu.
 
@@ -423,6 +425,13 @@ předáváme GPU. Na rozložení struktury to nic nemění, oba typy zabírají 
 NOSL ukládá položky struktur stejně jako Odin: každá položka je zarovnaná podle velikosti čísel, ze kterých se skládá.
 `vec3` tedy zabírá 12 bajtů a začíná na adrese dělitelné 4, přesně jako `[3]f32`. Ukazatele a pole zabírají 8 bajtů.
 
+Pozor na dvě výjimky:
+
+- `bool` zabírá v NOSL 4 bajty, v Odinu jen 1. Ve sdílených strukturách proto v Odinu používejte `b32`.
+- Matice `mat2` a `mat4` zarovnává NOSL na 4 bajty, ale Odin zarovnává `matrix[2, 2]f32` na 8 a `matrix[4, 4]f32` na
+  16 bajtů. Odin tak může před matici vložit výplň, o které shader neví. Matice `mat3` tento problém nemá. Vrátíme se
+  k tomu v kapitole 6, kde budeme `mat4` potřebovat.
+
 > V jiných shaderových jazycích to tak být nemusí. Třeba v GLSL se dodnes používají pravidla, podle kterých `vec3`
 > zabírá ve struktuře 16 bajtů, a program pak musí do struktur vkládat výplň. Kdybyste někdy četli cizí shadery,
 > mějte to na paměti.
@@ -461,8 +470,8 @@ z nich jinou adresu. no_gfx nám dá obě.
 
 Paměť s výchozím typem (`gpu.Memory.Default`) je přístupná z CPU i z GPU, a proto do ní můžeme rovnou zapisovat.
 Na MacBooku sdílejí CPU a GPU jednu fyzickou paměť, takže je to stejně rychlé jako jakákoli jiná paměť. Na počítači
-se samostatnou grafickou kartou ale leží tato paměť u CPU a GPU na ni sahá přes sběrnici, což je pomalejší. Jaké další
-typy paměti existují a kdy který použít, probereme v kapitole 3. Pro tři vrcholy na tom nezáleží.
+se samostatnou grafickou kartou je to složitější. Jaké další typy paměti existují, kde leží a kdy který použít,
+probereme v kapitole 3. Pro tři vrcholy na tom nezáleží.
 
 Vrcholy zapíšeme jednou před smyčkou snímků a pak už je neměníme.
 
