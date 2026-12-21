@@ -13,7 +13,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
    v čase
 4. [2D transformace](04-2d-transformace.md): body a vektory, souřadnicové soustavy, posun, otočení a měřítko maticí,
    homogenní souřadnice, skládání transformací, poměr stran okna
-5. Textury
+5. [Textury](05-textury.md): UV souřadnice, nahrání textury, tabulka textur a samplerů, filtrování, mipmapy,
+   adresování, sRGB a lineární barvy
 6. Do 3D
 7. Sítě a indexy
 8. Osvětlení

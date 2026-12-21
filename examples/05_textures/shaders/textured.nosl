@@ -1,0 +1,53 @@
+// Shadery ke kapitole 5. Struktury `Vertex`, `Frame_Data` a `Object_Data` musí mít v main.odin stejné položky ve
+// stejném pořadí a se stejnými velikostmi.
+
+// Jeden vrchol obdélníku: poloha v souřadnicích modelu a souřadnice v textuře.
+Vertex :: struct
+{
+    pos: vec2,
+    uv: vec2,
+}
+
+Frame_Data :: struct
+{
+    world_to_ndc: mat3,
+}
+
+Object_Data :: struct
+{
+    verts: []Vertex,
+    frame: ^Frame_Data,
+    model: mat3,
+    // Převod UV souřadnic vrcholů na UV souřadnice, ve kterých se čte z textury.
+    uv_transform: mat3,
+    // Indexy do tabulky textur a tabulky samplerů. Obě tabulky naplnil program při startu.
+    texture_index: texture_id,
+    sampler_index: sampler_id,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    vertex := obj.verts[vert_id];
+
+    world_pos := obj.model * vec3(vertex.pos, 1.0);
+    ndc_pos := obj.frame.world_to_ndc * world_pos;
+
+    out: Vert_Output;
+    out.pos = vec4(ndc_pos.xy, 0.0, 1.0);
+    // UV souřadnice jsou bod v rovině textury, proto mají třetí homogenní složku 1 a působí na ně i posun.
+    out.uv = (obj.uv_transform * vec3(vertex.uv, 1.0)).xy;
+    return out;
+}
+
+frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    // Sampler najde v textuře texely kolem bodu `input.uv`, vybere mip úroveň a vrátí jejich vážený průměr.
+    // Barvu vracíme beze změny, textura i swapchain převádějí mezi sRGB a lineárními hodnotami samy.
+    return texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+}
