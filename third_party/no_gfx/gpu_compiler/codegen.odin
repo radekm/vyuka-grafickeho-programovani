@@ -408,9 +408,6 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
                     else
                     {
                         codegen_statement_list(stmt.else_multi_statements)
-                        for else_stmt in stmt.else_multi_statements {
-                            codegen_statement(else_stmt)
-                        }
                     }
                 }
                 writeln("}")

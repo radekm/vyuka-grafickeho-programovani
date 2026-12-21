@@ -14,6 +14,8 @@ Grafické API, na kterém stojí celá učebnice: <https://github.com/leotmp/no_
 - Lokální úpravy:
   - `gpu_compiler/glslang_odin/glslang.odin`: přidaná větev pro macOS, která linkuje glslang a SPIRV-Tools
     z Homebrew (no_gfx podporuje kompilátor jen na Windows a Linuxu).
+  - `gpu_compiler/codegen.odin`: odstraněný cyklus, kvůli kterému se příkazy v bloku `else { ... }` vygenerovaly
+    dvakrát, a proto se i dvakrát provedly.
 
 ### Aktualizace
 
