@@ -126,9 +126,9 @@ main :: proc() {
     frag_shader := gpu.shader_create(#load("shaders/scene.frag.spv", []u32), .Fragment)
     defer gpu.shader_destroy(frag_shader)
 
-    // 3. Tvary v paměti `.GPU`: čtverec a za ním prstenec. Oba mají střed v počátku a poloměr 1, polohu a velikost
-    // jim dají až matice. Osa y v souřadnicích modelu i světa míří nahoru, a tak vrcholy proti směru hodinových
-    // ručiček zapisujeme jako v matematice.
+    // 3. Tvary v paměti `.GPU`: čtverec a za ním prstenec. Oba mají střed v počátku a sahají od −1 do 1, polohu
+    // a velikost jim dají až matice. Osa y v souřadnicích modelu i světa míří nahoru, a tak vrcholy proti směru
+    // hodinových ručiček zapisujeme jako v matematice.
     shapes := gpu.mem_alloc(Vertex, Square_Vertex_Count + Ring_Vertex_Count, .GPU)
     defer gpu.mem_free(shapes)
     square := gpu.subslice(shapes, 0, Square_Vertex_Count)
