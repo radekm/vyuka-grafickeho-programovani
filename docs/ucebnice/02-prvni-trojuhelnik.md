@@ -376,8 +376,14 @@ Jaký režim kreslit, říká položka `data.mode`:
   barva je proto rovnou trojice vah: složka r je váha červeného vrcholu, g zeleného a b modrého. Shader každou váhu
   vynásobí deseti a vezme desetinnou část. Ta je blízko nuly, když je váha blízko 0; 0,1; 0,2; … ; 1. Na takových
   místech vrátí černou. Vzniknou tři soustavy čar a každá je rovnoběžná s jednou hranou trojúhelníku, s pravidelnými
-  rozestupy. Z toho je vidět, že se váhy mění po trojúhelníku **lineárně**: podél čáry se váha nemění a napříč čarami
-  roste rovnoměrně.
+  rozestupy.
+
+  Vezměme třeba váhu červeného (horního) vrcholu. Ve vrcholu je 1, na protější spodní hraně 0 a její čáry jsou
+  vodorovné. Když jdeme vodorovně podél čáry, váha se nemění: na celé prostřední čáře je 0,5. Když jdeme svisle napříč
+  čarami, mění se rovnoměrně, stejný kus cesty znamená vždy stejnou změnu. Plyne to z toho, že váha je plocha
+  trojúhelníku, který má za základnu spodní hranu a třetí vrchol v pixelu. Základna je pořád stejná, takže plocha závisí
+  jen na výšce pixelu nad ní. Takové změně říkáme **lineární**. Pro zbylé dva vrcholy platí totéž vůči jejich protějším
+  hranám.
 - **2: jedna barva.** Shader vrátí `data.solid_color`, tedy stejnou hodnotu pro všechny fragmenty. Ta nepochází
   z vrcholů, ale přímo z dat fragment shaderu.
 
