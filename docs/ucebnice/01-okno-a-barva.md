@@ -240,7 +240,7 @@ jich jeden snímek může mít víc. Command buffery nemusíme uvolňovat, no_gf
 
 Kreslení na GPU probíhá v **render passech**. Render pass říká, do kterých textur se bude kreslit a co se s nimi má
 stát na začátku a na konci. Textury, do kterých se kreslí, se nazývají **attachmenty** (přílohy). Barevných může být
-víc (využijeme je v kapitole 11), hloubkový nejvýš jeden (kapitola 6). Mezi `gpu.cmd_begin_render_pass`
+víc (využijeme je v kapitole 16), hloubkový nejvýš jeden (kapitola 6). Mezi `gpu.cmd_begin_render_pass`
 a `gpu.cmd_end_render_pass` se pak píšou příkazy pro kreslení. My zatím nekreslíme nic.
 
 Popis render passu je struktura `gpu.Render_Pass_Info`. Většinu jejích položek necháváme nulových: no_gfx se drží

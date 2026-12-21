@@ -22,7 +22,10 @@ Ke každé kapitole patří program v adresáři `examples/`.
 11. Kreslení mimo obrazovku
 12. Stíny
 13. Průhlednost
-14. Raytracing
+14. Úvod do PBR
+15. Kreslení řízené GPU
+16. Deferred rendering (nepovinná)
+17. Raytracing (nepovinná)
 
 Přílohy:
 

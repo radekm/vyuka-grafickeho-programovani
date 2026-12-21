@@ -363,7 +363,7 @@ Druhý parametr `data: ^Frag_Data @data` je ukazatel na data fragment shaderu. F
 oddělená od dat vertex shaderu. Program pro ně předává zvláštní ukazatel.
 
 Návratová hodnota `vec4 @io(0)` je barva fragmentu, která se zapíše do barevného attachmentu číslo 0. Render pass
-jich může mít víc, pak by fragment shader vracel strukturu s `@io(0)`, `@io(1)` a tak dále (kapitola 11). Barva je
+jich může mít víc, pak by fragment shader vracel strukturu s `@io(0)`, `@io(1)` a tak dále (kapitola 16). Barva je
 RGBA jako v kapitole 1, takže interpolovanou barvu `vec3` doplníme alfou 1.
 
 ### Tři režimy

@@ -161,7 +161,7 @@ Fáze (anglicky *stage*) odpovídají krokům grafického řetězce z kapitoly 2
 | `.Fragment_Shader` | běh fragment shaderů |
 | `.Raster_Color_Out` | zápis barev do obrázku na konci grafického řetězce |
 | `.Compute` | běh compute shaderů (kapitola 10) |
-| `.Build_BVH` | stavba struktur pro raytracing (kapitola 14) |
+| `.Build_BVH` | stavba struktur pro raytracing (kapitola 17) |
 | `.All` | všechno |
 
 Proč zadávat fáze tak přesně a nenapsat všude `.All`? Bariéra s `.All` na obou stranách by fungovala také, jen by
