@@ -156,16 +156,19 @@ spočítá **tisíce bodů**.
 
 ## 10.4 Dvě pole místo jednoho
 
-Nabízí se mít hladinu v jednom poli a každý bod v něm rovnou přepsat. Zkuste to klávesou 2. Hladina během chvíle
-„vybuchne" (jak rychle, závisí na GPU):
+Nabízí se mít hladinu v jednom poli a každý bod v něm rovnou přepsat. Dělá to režim na klávese 2 a je to chyba. Bod
+totiž čte výšky sousedů a s jedním polem záleží na tom, jestli je sousední vlákno už stihlo přepsat. Část sousedů tak
+může mít starou výšku a část novou. Dva sousední body se pak nepřitahují stejně silně, i když by měly, a vlnám z ničeho
+přibývá energie.
 
-![Simulace s jediným polem krátce po startu a o okamžik později](obrazky/10-jedno-pole.png)
+Jak se chyba projeví, závisí na tom, v jakém pořadí GPU vlákna spouští. Na MacBooku s M3 vypadá režim 2 správně.
+Softwarový Vulkan, který shadery počítá na CPU, naopak hladinu rozkmitá tak, že během chvíle „vybuchne":
 
-Bod totiž čte výšky sousedů. S jedním polem záleží na tom, jestli je sousední vlákno už stihlo přepsat. Část sousedů má
-starou výšku a část novou. Dva sousední body se pak nepřitahují stejně silně, i když by měly, a vlnám z ničeho přibývá
-energie. Protože pořadí skupin není dané, chyba vypadá pokaždé trochu jinak. Takové situaci se říká **souběh**
-(*data race*) a žádná bariéra ji nespraví. Bariéra odděluje příkazy, ale tady si překážejí vlákna **uvnitř jednoho**
-příkazu.
+![Režim 2 na softwarovém Vulkanu krátce po startu a o okamžik později](obrazky/10-jedno-pole.png)
+
+Takové situaci se říká **souběh** (*data race*). To, že program na jednom GPU funguje, neznamená, že je správně. Na
+jiném GPU nebo s novější verzí ovladače se může rozbít. Bariéra tu nepomůže, protože odděluje příkazy, a tady si
+překážejí vlákna **uvnitř jednoho** příkazu.
 
 Řešením jsou dvě pole. Krok z jednoho jen čte a do druhého jen zapisuje. Pak si role vymění:
 
@@ -300,8 +303,8 @@ gpu.cmd_barrier(cmd_buf, .All, .Compute)
 
 Bariéra platí i pro dříve odeslané command buffery ve stejné frontě, takže na předchozí snímek opravdu počká.
 
-> Chybějící bariéra se nemusí nijak projevit a validační vrstvy ji tady neodhalí. Zkusit si to můžete ve cvičení 1.
-> Že program funguje na jednom GPU, bohužel nic nedokazuje.
+> Chybějící bariéra se nemusí nijak projevit a validační vrstvy ji tady neodhalí. Platí pro ni totéž co pro souběh
+> v části 10.4. Zkusit si to můžete ve cvičení 1.
 
 > no_gfx má i frontu `.Compute`, která může běžet souběžně s kreslením. Využije se u dlouhých výpočtů, které nemusí být
 > hotové v tomto snímku. Command buffery z různých front se synchronizují semafory. Nám stačí hlavní fronta.
