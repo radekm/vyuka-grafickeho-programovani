@@ -28,7 +28,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
     a tone mapping, rozmazání a záře, vyhlazování hran (MSAA)
 12. [Stíny](12-stiny.md): stínová mapa, ortografická projekce, falešné stíny a posun podél normály, porovnávací sampler,
     filtrování okrajů (PCF), stíny lamp
-13. Průhlednost
+13. [Průhlednost](13-pruhlednost.md): míchání barev a alfa, předem vynásobená alfa, pořadí kreslení, částice, vyřezané
+    textury a alpha to coverage
 14. Úvod do PBR
 15. Kreslení řízené GPU
 16. Deferred rendering (nepovinná)
