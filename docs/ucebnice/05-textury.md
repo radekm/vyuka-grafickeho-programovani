@@ -581,7 +581,7 @@ použije jiný formát a barvy by byly špatně. To se ale na běžných systém
 Zmenšená šachovnice má na snímku obrazovky odstín šedé 187, prakticky přesně 188, které jsme spočítali.
 
 Ve formátu `.RGBA8_Unorm` se bajt jen vydělí 255 a do shaderu jde beze změny. Ten se hodí pro textury, které
-neobsahují barvy, ale data (normály v kapitole 8, hloubku, čísla materiálů).
+neobsahují barvy, ale data (normály, hloubku, čísla materiálů).
 
 Klávesa 5 ukáže, co se stane, když barevnou texturu omylem vytvoříme ve formátu `.RGBA8_Unorm`. Shader dostane
 z bajtu 128 hodnotu 0,5 místo 0,22. Všechny barvy kromě černé a bílé jsou příliš světlé a swapchain je převede do

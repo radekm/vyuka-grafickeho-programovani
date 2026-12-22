@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a030"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5bb0"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Stejné množství světla, různě velká plocha</text>
+<line x1="45.0" y1="195.0" x2="255.0" y2="195.0" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="113.0" y1="62.0" x2="113.0" y2="190.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="131.5" y1="62.0" x2="131.5" y2="190.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="150.0" y1="62.0" x2="150.0" y2="190.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="168.5" y1="62.0" x2="168.5" y2="190.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="187.0" y1="62.0" x2="187.0" y2="190.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="113.0" y1="195.0" x2="187.0" y2="195.0" stroke="#d9534f" stroke-width="6"/>
+<line x1="150.0" y1="195.0" x2="150.0" y2="69.0" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="150.0" y="54.0" font-size="14" text-anchor="middle" fill="#3d6fa8" font-weight="bold">N</text>
+<text x="150.0" y="318.0" font-size="14" text-anchor="middle" fill="#222">0°: cos = 1</text>
+<line x1="375.8" y1="120.8" x2="524.2" y2="269.2" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="413.0" y1="62.0" x2="413.0" y2="153.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="431.5" y1="62.0" x2="431.5" y2="171.5" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="450.0" y1="62.0" x2="450.0" y2="190.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="468.5" y1="62.0" x2="468.5" y2="208.5" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="487.0" y1="62.0" x2="487.0" y2="227.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="413.0" y1="158.0" x2="487.0" y2="232.0" stroke="#d9534f" stroke-width="6"/>
+<line x1="450.0" y1="195.0" x2="510.1" y2="134.9" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="519.3" y="129.7" font-size="14" text-anchor="middle" fill="#3d6fa8" font-weight="bold">N</text>
+<text x="450.0" y="318.0" font-size="14" text-anchor="middle" fill="#222">45°: cos = 0,71</text>
+<line x1="697.5" y1="104.1" x2="802.5" y2="285.9" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="713.0" y1="62.0" x2="713.0" y2="125.9" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="731.5" y1="62.0" x2="731.5" y2="158.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="750.0" y1="62.0" x2="750.0" y2="190.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="768.5" y1="62.0" x2="768.5" y2="222.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="787.0" y1="62.0" x2="787.0" y2="254.1" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="713.0" y1="130.9" x2="787.0" y2="259.1" stroke="#d9534f" stroke-width="6"/>
+<line x1="750.0" y1="195.0" x2="823.6" y2="152.5" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="834.9" y="150.0" font-size="14" text-anchor="middle" fill="#3d6fa8" font-weight="bold">N</text>
+<text x="750.0" y="318.0" font-size="14" text-anchor="middle" fill="#222">60°: cos = 0,5</text>
+</svg>

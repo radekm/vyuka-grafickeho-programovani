@@ -18,7 +18,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
 6. [Do 3D](06-do-3d.md): matice 4×4, kamera, perspektiva, ořezání, hloubkový buffer, odvrácené stěny, anizotropní
    filtrování
 7. [Sítě a indexy](07-site-a-indexy.md): index buffer, sdílení vrcholů, normály, koule, načtení modelu OBJ
-8. Osvětlení
+8. [Osvětlení](08-osvetleni.md): rozptýlené světlo (Lambert), lesk (Blinn–Phong), převod normál, slunce, lampy a okolní
+   světlo, sčítání světel
 9. Mnoho objektů
 10. Compute shadery
 11. Kreslení mimo obrazovku
