@@ -24,7 +24,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
    nepřímé kreslení
 10. [Compute shadery](10-compute-shadery.md): skupiny vláken, zápis do paměti a do textury, simulace vlnění, dvě
     střídající se pole, bariéry mezi výpočtem a kreslením
-11. Kreslení mimo obrazovku
+11. [Kreslení mimo obrazovku](11-kresleni-mimo-obrazovku.md): render targety, trojúhelník přes celý obraz, HDR, expozice
+    a tone mapping, rozmazání a záře, vyhlazování hran (MSAA)
 12. Stíny
 13. Průhlednost
 14. Úvod do PBR
