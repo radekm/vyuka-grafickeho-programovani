@@ -1,0 +1,89 @@
+// Shadery ke kapitole 7. Struktury `Vertex`, `Frame_Data` a `Object_Data` musí mít v main.odin stejné položky ve
+// stejném pořadí a na stejných místech v paměti.
+
+Vertex :: struct
+{
+    pos: vec3,
+    // Směr kolmo ven z povrchu.
+    normal: vec3,
+    uv: vec2,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    // Každý trojúhelník nakreslit jinou barvou.
+    show_triangles: bool,
+    // Místo barvy kreslit normály.
+    show_normals: bool,
+}
+
+Object_Data :: struct
+{
+    model: mat4,
+    verts: []Vertex,
+    // Index buffer čte shader sám jen při zobrazení trojúhelníků, jinak ho čte GPU.
+    indices: []uint,
+    frame: ^Frame_Data,
+    color: vec3,
+    texture_index: texture_id,
+    sampler_index: sampler_id,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+    normal: vec3 @io(1),
+    triangle_color: vec3 @io(2),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    out: Vert_Output;
+
+    // Při kreslení s index bufferem je `vert_id` přímo index vrcholu.
+    vertex_index := vert_id;
+    if obj.frame.show_triangles
+    {
+        // Tady se kreslí bez index bufferu, `vert_id` je pořadí rohu. Rohy 0, 1, 2 patří trojúhelníku 0, rohy
+        // 3, 4, 5 trojúhelníku 1 atd.
+        vertex_index = obj.indices[vert_id];
+        triangle_id := vert_id / 3;
+        // Násobky těchto čísel mají desetinné části rozházené, takže sousední trojúhelníky dostanou různé barvy.
+        out.triangle_color = fract(vec3(0.38, 0.62, 0.83) * float(triangle_id + 1));
+    }
+
+    vertex := obj.verts[vertex_index];
+
+    world_pos := obj.model * vec4(vertex.pos, 1.0);
+    out.pos = obj.frame.world_to_clip * world_pos;
+    out.uv = vertex.uv;
+    // Normála je směr, proto w = 0 a posun se jí netýká.
+    world_normal := obj.model * vec4(vertex.normal, 0.0);
+    out.normal = world_normal.xyz;
+    return out;
+}
+
+frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    if obj.frame.show_triangles
+    {
+        return vec4(input.triangle_color, 1.0);
+    }
+
+    // Měřítko v matici modelu i interpolace délku normály mění, a tak ji vrátíme na 1.
+    normal := normalize(input.normal);
+    if obj.frame.show_normals
+    {
+        // Složky normály leží mezi -1 a 1, barva mezi 0 a 1.
+        return vec4(normal * 0.5 + vec3(0.5, 0.5, 0.5), 1.0);
+    }
+
+    // Skutečné osvětlení přijde až v kapitole 8. Zatím jas jen odhadneme ze směru plochy: nejsvětlejší je to, co míří
+    // nahoru, a stěny do různých stran se trochu liší.
+    brightness := 0.55 + 0.4 * normal.y + 0.15 * normal.x;
+    texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+    return vec4(texel.rgb * obj.color * brightness, 1.0);
+}

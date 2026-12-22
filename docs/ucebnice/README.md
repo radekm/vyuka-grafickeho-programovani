@@ -17,7 +17,7 @@ Ke každé kapitole patří program v adresáři `examples/`.
    adresování, sRGB a lineární barvy
 6. [Do 3D](06-do-3d.md): matice 4×4, kamera, perspektiva, ořezání, hloubkový buffer, odvrácené stěny, anizotropní
    filtrování
-7. Sítě a indexy
+7. [Sítě a indexy](07-site-a-indexy.md): index buffer, sdílení vrcholů, normály, koule, načtení modelu OBJ
 8. Osvětlení
 9. Mnoho objektů
 10. Compute shadery
