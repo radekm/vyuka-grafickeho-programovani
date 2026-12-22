@@ -7,7 +7,7 @@
 # Přeložený příklad se pak spouští ručně, např. `build/00_smoke_test`.
 #
 # Shadery píšeme v jazyce NOSL (soubory `examples/<příklad>/shaders/*.nosl`). Kompilátor NOSL z no_gfx z každého
-# souboru vyrobí SPIR-V soubory `*.vert.spv`, `*.frag.spv`, případně `*.comp.spv`. Ty si pak příklad vloží do svého
+# vstupního bodu vyrobí SPIR-V soubor pojmenovaný podle něj, např. `scene.vert.spv`. Ty si pak příklad vloží do svého
 # spustitelného souboru pomocí `#load`, proto se shadery musí překládat před příklady.
 
 set -euo pipefail

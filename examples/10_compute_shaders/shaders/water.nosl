@@ -1,0 +1,228 @@
+// Shadery ke kapitole 10. Struktura `Vertex` musí odpovídat struktuře v common/meshes.odin, ostatní struktury
+// kromě výstupů vertex shaderů strukturám v main.odin.
+
+// Jeden bod hladiny. Hladina je mřížka `grid_size` × `grid_size` bodů uložená po řádcích.
+Cell :: struct
+{
+    // Výška nad klidnou hladinou v metrech.
+    height: float,
+    // Rychlost pohybu nahoru v metrech za sekundu.
+    velocity: float,
+}
+
+// Místo, kde do hladiny něco strčí.
+Push :: struct
+{
+    // Souřadnice x a z ve světě.
+    pos: vec2,
+    radius: float,
+    // Změna rychlosti uprostřed.
+    strength: float,
+}
+
+// Data pro jeden krok simulace.
+Step_Data :: struct
+{
+    src: []Cell,
+    dst: mut[] Cell,
+    pushes: []Push,
+    push_count: uint,
+    grid_size: uint,
+    // Vzdálenost sousedních bodů v metrech.
+    cell_size: float,
+    // Délka kroku v sekundách.
+    delta_time: float,
+    wave_speed: float,
+    // Jaká část rychlosti se ztratí za sekundu.
+    damping: float,
+    // Místo výpočtu nastaví klidnou hladinu.
+    reset: bool,
+}
+
+// Výška bodu mřížky. Za okrajem pokračuje hladina ve stejné výšce, a tak se vlny od stěn odrážejí.
+height_at :: (cells: []Cell, n: int, x: int, z: int) -> float
+{
+    return cells[clamp(z, 0, n - 1) * n + clamp(x, 0, n - 1)].height;
+}
+
+simulate :: #compute (id: uvec3 @global_invocation_id, step: ^Step_Data @data)
+{
+    x := int(id.x);
+    z := int(id.y);
+    n := int(step.grid_size);
+    // Ukazatel načtený ze struktury nejde v NOSL předat funkci přímo, musí se nejdřív uložit do proměnné.
+    src := step.src;
+    index := z * n + x;
+
+    if step.reset
+    {
+        step.dst[index].height = 0.0;
+        step.dst[index].velocity = 0.0;
+        return;
+    }
+
+    left := height_at(src, n, x - 1, z);
+    right := height_at(src, n, x + 1, z);
+    back := height_at(src, n, x, z - 1);
+    front := height_at(src, n, x, z + 1);
+
+    height := src[index].height;
+    velocity := src[index].velocity;
+
+    // Bod, který leží níž než průměr sousedů, zrychluje nahoru, vyšší bod dolů.
+    curvature := (left + right + back + front - 4.0 * height) / (step.cell_size * step.cell_size);
+    velocity += step.wave_speed * step.wave_speed * curvature * step.delta_time;
+    velocity *= 1.0 - step.damping * step.delta_time;
+
+    // Uprostřed strčí jedním směrem a kolem dokola opačným, takže vody nepřibude ani neubude.
+    pos := (vec2(float(x), float(z)) + 0.5 - 0.5 * float(n)) * step.cell_size;
+    for i := uint(0); i < step.push_count; i += 1
+    {
+        offset := pos - step.pushes[i].pos;
+        s := dot(offset, offset) / (step.pushes[i].radius * step.pushes[i].radius);
+        velocity += step.pushes[i].strength * (1.0 - s) * pow(2.718, -s);
+    }
+
+    step.dst[index].height = height + velocity * step.delta_time;
+    step.dst[index].velocity = velocity;
+}
+
+Surface_Data :: struct
+{
+    cells: []Cell,
+    grid_size: uint,
+    cell_size: float,
+    // Index textury v tabulce textur pro zápis.
+    surface: texture_rw_id,
+}
+
+// Do textury zapíše sklon hladiny ve směru x a z. Ve třetí složce je poloha vlákna ve skupině pro režim 4.
+build_surface :: #compute (id: uvec3 @global_invocation_id, local_id: uvec3 @local_invocation_id,
+                           data: ^Surface_Data @data)
+{
+    x := int(id.x);
+    z := int(id.y);
+    n := int(data.grid_size);
+    cells := data.cells;
+
+    left := height_at(cells, n, x - 1, z);
+    right := height_at(cells, n, x + 1, z);
+    back := height_at(cells, n, x, z - 1);
+    front := height_at(cells, n, x, z + 1);
+
+    slope := vec2(right - left, front - back) / (2.0 * data.cell_size);
+    in_group := float(local_id.x + local_id.y) / 14.0;
+    texture_store(data.surface, ivec2(x, z), vec4(slope, in_group, 1.0));
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    camera_pos: vec3,
+    // Směr od scény ke slunci, má délku 1.
+    to_sun: vec3,
+    cells: []Cell,
+    grid_size: uint,
+    cell_size: float,
+    surface: texture_id,
+    surface_sampler: sampler_id,
+    // 0: voda, 1: obsah textury, 2: skupiny vláken.
+    view: uint,
+}
+
+Water_Output :: struct
+{
+    pos: vec4 @position,
+    world_pos: vec3 @io(0),
+    uv: vec2 @io(1),
+}
+
+// Hladina nemá vrcholy v paměti. Číslo vrcholu je číslo bodu mřížky a zbytek se z něj dá spočítat.
+water_vert :: #vertex (vert_id: uint @vert_id, frame: ^Frame_Data @data) -> Water_Output
+{
+    n := frame.grid_size;
+    grid_pos := vec2(float(vert_id % n), float(vert_id / n)) + 0.5;
+    pos := (grid_pos - 0.5 * float(n)) * frame.cell_size;
+
+    out: Water_Output;
+    out.world_pos = vec3(pos.x, frame.cells[vert_id].height, pos.y);
+    out.pos = frame.world_to_clip * vec4(out.world_pos, 1.0);
+    out.uv = grid_pos / float(n);
+    return out;
+}
+
+water_frag :: #fragment (input: Water_Output, frame: ^Frame_Data @data) -> vec4 @io(0)
+{
+    surface := texture_sample(frame.surface, frame.surface_sampler, input.uv);
+    if frame.view == 1
+    {
+        return vec4(0.2 + 0.8 * surface.x, 0.2 + 0.8 * surface.y, 0.2, 1.0);
+    }
+    if frame.view == 2
+    {
+        return vec4(surface.z * vec3(0.9, 0.5, 0.1), 1.0);
+    }
+
+    normal := normalize(vec3(-surface.x, 1.0, -surface.y));
+    to_camera := normalize(frame.camera_pos - input.world_pos);
+    n_dot_v := max(dot(normal, to_camera), 0.0);
+
+    // Odraz oblohy. Čím víc se díváme podél hladiny, tím víc zrcadlí.
+    mirrored := 2.0 * n_dot_v * normal - to_camera;
+    sky := mix(vec3(0.55, 0.7, 0.85), vec3(0.1, 0.25, 0.6), vec3(max(mirrored.y, 0.0)));
+    reflectance := 0.02 + 0.98 * pow(1.0 - n_dot_v, 5.0);
+    sun := vec3(8.0, 7.0, 5.0) * pow(max(dot(mirrored, frame.to_sun), 0.0), 600.0);
+
+    // Barva vody samotné. Hřebeny vln jsou světlejší.
+    water := vec3(0.01, 0.09, 0.11) + vec3(0.1, 0.5, 0.45) * clamp(input.world_pos.y, -0.02, 0.3);
+    return vec4(mix(water, sky, vec3(reflectance)) + reflectance * sun, 1.0);
+}
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+// Stěny bazénu a plovoucí koule.
+Object_Data :: struct
+{
+    model: mat4,
+    color: vec3,
+    // Bod mřížky, na kterém objekt plave. Záporné číslo znamená, že neplave.
+    float_cell: int,
+    verts: []Vertex,
+    frame: ^Frame_Data,
+}
+
+Object_Output :: struct
+{
+    pos: vec4 @position,
+    normal: vec3 @io(0),
+    color: vec3 @io(1),
+}
+
+object_vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Object_Output
+{
+    vertex := obj.verts[vert_id];
+    world_pos := obj.model * vec4(vertex.pos, 1.0);
+    if obj.float_cell >= 0
+    {
+        world_pos.y += obj.frame.cells[obj.float_cell].height;
+    }
+
+    out: Object_Output;
+    out.pos = obj.frame.world_to_clip * world_pos;
+    // Objekty se jen posouvají a natahují podél os. Koule má všechna měřítka stejná a stěny krychle natažení nevadí.
+    out.normal = vertex.normal;
+    out.color = obj.color;
+    return out;
+}
+
+object_frag :: #fragment (input: Object_Output, frame: ^Frame_Data @data) -> vec4 @io(0)
+{
+    n_dot_l := max(dot(normalize(input.normal), frame.to_sun), 0.0);
+    return vec4(input.color * (vec3(0.25, 0.3, 0.4) + vec3(1.0, 0.9, 0.75) * n_dot_l), 1.0);
+}
