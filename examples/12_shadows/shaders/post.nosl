@@ -1,0 +1,47 @@
+// Převod obrazu scény na barvy obrazovky, zjednodušená verze z kapitoly 11. Struktura `Tone_Map_Data` musí odpovídat
+// struktuře v main.odin.
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+}
+
+// Trojúhelník přes celý obraz.
+fullscreen_vert :: #vertex (vert_id: uint @vert_id) -> Vert_Output
+{
+    out: Vert_Output;
+    out.uv = vec2(0.0, 0.0);
+    if vert_id == 1 { out.uv = vec2(0.0, 2.0); }
+    if vert_id == 2 { out.uv = vec2(2.0, 0.0); }
+    out.pos = vec4(out.uv * 2.0 - 1.0, 0.0, 1.0);
+    return out;
+}
+
+Tone_Map_Data :: struct
+{
+    scene: texture_id,
+    sun_map: texture_id,
+    nearest_sampler: sampler_id,
+    // Místo scény ukázat stínovou mapu slunce.
+    show_sun_map: bool,
+    // Poměr šířky a výšky okna.
+    aspect: float,
+}
+
+tone_map_frag :: #fragment (input: Vert_Output, data: ^Tone_Map_Data @data) -> vec4 @io(0)
+{
+    if data.show_sun_map
+    {
+        // Mapa je čtvercová, na výšku vyplní celé okno.
+        uv := vec2((input.uv.x - 0.5) * data.aspect + 0.5, input.uv.y);
+        if uv.x < 0.0 || uv.x > 1.0 { return vec4(0.0, 0.0, 0.0, 1.0); }
+        depth := texture_sample(data.sun_map, data.nearest_sampler, uv).r;
+        return vec4(depth, depth, depth, 1.0);
+    }
+
+    color := texture_sample(data.scene, data.nearest_sampler, input.uv).rgb;
+    // Křivka ACES v aproximaci Krzysztofa Narkowicze.
+    color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+    return vec4(color, 1.0);
+}
