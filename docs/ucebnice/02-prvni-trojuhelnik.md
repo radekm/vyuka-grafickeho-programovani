@@ -259,7 +259,7 @@ Shader má dva parametry:
   to jsou, určuje struktura `Vert_Data`, kterou si napíšeme sami. no_gfx o ní nic neví, jen předá ukazatel.
 
 K položce struktury přes ukazatel se přistupuje tečkou, bez explicitní dereference, stejně jako v Odinu:
-`data.verts`. Ukazatel `^T` dovoluje data jen číst. Kdyby do nich shader měl zapisovat, musel by být typu `^mut T`;
+`data.verts`. Ukazatel `^T` dovoluje data jen číst. Kdyby do nich shader měl zapisovat, musel by být typu `mut^ T`;
 to budeme potřebovat až u compute shaderů.
 
 ### Pole bez délky
