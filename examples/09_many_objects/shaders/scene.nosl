@@ -1,0 +1,92 @@
+// Shadery ke kapitole 9. Struktura `Vertex` musí odpovídat struktuře v common/meshes.odin, `Frame_Data`, `Instance`
+// a `Draw` strukturám v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    // U trávy je v = 0 na špičce stébla a v = 1 u země. Ostatní sítě mají UV nulové.
+    uv: vec2,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    // Směr od scény ke slunci, má délku 1.
+    to_sun: vec3,
+    sun_color: vec3,
+    ambient: vec3,
+    // Čas animace v sekundách.
+    time: float,
+}
+
+// Jeden strom, kámen nebo trs trávy.
+Instance :: struct
+{
+    pos: vec3,
+    // Otočení kolem svislé osy.
+    yaw: float,
+    scale: float,
+    // Kolikrát je instance světlejší než barva v `Draw`.
+    tint: float,
+}
+
+// Jedno kreslení, tedy všechny instance jedné sítě.
+Draw :: struct
+{
+    // Prvních pět položek je `gpu.Draw_Indexed_Indirect_Command`. Shader je nepotřebuje, čte je hardware.
+    index_count: uint,
+    instance_count: uint,
+    first_index: uint,
+    vertex_offset: int,
+    first_instance: uint,
+    // O kolik metrů vítr vychýlí bod ve výšce 1 metr.
+    sway: float,
+    frame: ^Frame_Data,
+    verts: []Vertex,
+    instances: []Instance,
+    color: vec3,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    normal: vec3 @io(0),
+    color: vec3 @io(1),
+}
+
+// Stejný shader slouží všem režimům. Při nepřímém kreslení ukazuje `draws` na celé pole a `draw_id` je pořadí kreslení
+// v něm. Při přímém kreslení ukazuje `draws` na jedinou strukturu a `draw_id` je 0.
+vert :: #vertex (vert_id: uint @vert_id, instance_id: uint @instance_id, draw_id: uint @draw_id, draws: []Draw @data)
+    -> Vert_Output
+{
+    draw := draws[draw_id];
+    vertex := draw.verts[vert_id];
+    instance := draw.instances[instance_id];
+
+    // Měřítko, otočení kolem osy y a posun. Totéž by udělala matice modelu.
+    s := sin(instance.yaw);
+    c := cos(instance.yaw);
+    local := vertex.pos * instance.scale;
+    world_pos := instance.pos + vec3(c * local.x + s * local.z, local.y, c * local.z - s * local.x);
+    n := vertex.normal;
+    normal := vec3(c * n.x + s * n.z, n.y, c * n.z - s * n.x);
+
+    // Vítr. Vlny postupují krajinou, protože fáze závisí na poloze instance. Bod u země zůstane na místě.
+    phase := 0.35 * instance.pos.x + 0.2 * instance.pos.z;
+    wind := 0.6 + sin(1.6 * draw.frame.time - phase) + 0.3 * sin(4.3 * draw.frame.time - 5.0 * phase);
+    world_pos.x += draw.sway * local.y * local.y * wind;
+
+    out: Vert_Output;
+    out.pos = draw.frame.world_to_clip * vec4(world_pos, 1.0);
+    out.normal = normal;
+    out.color = draw.color * instance.tint * (1.0 - 0.65 * vertex.uv.y);
+    return out;
+}
+
+frag :: #fragment (input: Vert_Output, frame: ^Frame_Data @data) -> vec4 @io(0)
+{
+    n_dot_l := max(dot(normalize(input.normal), frame.to_sun), 0.0);
+    return vec4(input.color * (frame.ambient + frame.sun_color * n_dot_l), 1.0);
+}

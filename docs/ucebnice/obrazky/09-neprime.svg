@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Přímé a nepřímé kreslení</text>
+<text x="40" y="70" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Přímé: čísla zapíše CPU do command bufferu</text>
+<rect x="40" y="82" width="250" height="40" rx="0" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="165.0" y="106.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">draw: 36 indexů, 160×</text>
+<rect x="290" y="82" width="250" height="40" rx="0" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="415.0" y="106.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">draw: 144 indexů, 160×</text>
+<rect x="540" y="82" width="200" height="40" rx="0" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="640.0" y="106.55" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">…</text>
+<text x="40" y="172" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Nepřímé: v command bufferu je jen adresa, čísla si GPU přečte z paměti</text>
+<rect x="40" y="184" width="420" height="40" rx="0" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="250.0" y="208.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">draw_indirect_multi: adresa pole, adresa počtu</text>
+<text x="130" y="282" font-size="13" text-anchor="start" fill="#555">pole struktur Draw</text>
+<rect x="40" y="292" width="60" height="40" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="70.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">příkaz</text>
+<rect x="100" y="292" width="70" height="40" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="135.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">data</text>
+<text x="105" y="352" font-size="11" text-anchor="middle" fill="#555" font-family="Menlo, Consolas, monospace">draw_id 0: Ground</text>
+<rect x="170" y="292" width="60" height="40" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="200.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">příkaz</text>
+<rect x="230" y="292" width="70" height="40" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="265.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">data</text>
+<text x="235" y="352" font-size="11" text-anchor="middle" fill="#555" font-family="Menlo, Consolas, monospace">draw_id 1: Trunk</text>
+<rect x="300" y="292" width="60" height="40" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="330.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">příkaz</text>
+<rect x="360" y="292" width="70" height="40" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="395.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">data</text>
+<text x="365" y="352" font-size="11" text-anchor="middle" fill="#555" font-family="Menlo, Consolas, monospace">draw_id 2: Crown</text>
+<rect x="430" y="292" width="60" height="40" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="460.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">příkaz</text>
+<rect x="490" y="292" width="70" height="40" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="525.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">data</text>
+<text x="495" y="352" font-size="11" text-anchor="middle" fill="#555" font-family="Menlo, Consolas, monospace">draw_id 3: Rock</text>
+<rect x="560" y="292" width="60" height="40" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="590.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">příkaz</text>
+<rect x="620" y="292" width="70" height="40" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="655.0" y="316.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">data</text>
+<text x="625" y="352" font-size="11" text-anchor="middle" fill="#555" font-family="Menlo, Consolas, monospace">draw_id 4: Grass</text>
+<rect x="740" y="292" width="60" height="40" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="770.0" y="316.55" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">5</text>
+<text x="770" y="282" font-size="13" text-anchor="middle" fill="#555">počet</text>
+<line x1="70" y1="224" x2="70" y2="288" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="400" y1="224" x2="762" y2="266" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="40" y="384" width="22" height="18" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="70" y="398" font-size="13" text-anchor="start" fill="#222">čte hardware (Draw_Indexed_Indirect_Command, 20 B)</text>
+<rect x="450" y="384" width="22" height="18" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="480" y="398" font-size="13" text-anchor="start" fill="#222">čte vertex shader (ukazatele, barva, vítr)</text>
+</svg>
