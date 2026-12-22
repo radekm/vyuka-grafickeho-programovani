@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="450" y="30" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Pořadí kreslení při pohledu ze strany</text>
+<line x1="40" y1="250" x2="860" y2="250" stroke="#777" stroke-width="2" />
+<path d="M60,120 h46 v36 h-46 z M106,130 l18,-10 v36 l-18,-10 z" fill="#444"/>
+<text x="85" y="180" font-size="14" text-anchor="middle" fill="#222">kamera</text>
+<line x1="130" y1="138" x2="850" y2="138" stroke="#bbb" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="230" y="90" width="12" height="160" fill="#d33" stroke="#555" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="236" y="80" font-size="20" text-anchor="middle" fill="#1f5fa8" font-weight="bold">4.</text>
+<text x="236" y="272" font-size="13" text-anchor="middle" fill="#222">sklo</text>
+<path d="M345,250 q-28,-40 0,-85 q10,28 22,38 q12,20 -2,47 z" fill="#f5a623"/><circle cx="352" cy="135" r="17" fill="#999" fill-opacity="0.6"/><circle cx="366" cy="108" r="20" fill="#999" fill-opacity="0.45"/>
+<text x="355" y="80" font-size="20" text-anchor="middle" fill="#1f5fa8" font-weight="bold">3.</text>
+<text x="355" y="272" font-size="13" text-anchor="middle" fill="#222">oheň a kouř</text>
+<rect x="470" y="90" width="12" height="160" fill="#3a3" stroke="#555" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="476" y="80" font-size="20" text-anchor="middle" fill="#1f5fa8" font-weight="bold">2.</text>
+<text x="476" y="272" font-size="13" text-anchor="middle" fill="#222">sklo</text>
+<rect x="580" y="180" width="70" height="70" fill="#b8442e" stroke="#555" stroke-width="1.2" />
+<text x="615" y="170" font-size="20" text-anchor="middle" fill="#b03030" font-weight="bold">1.</text>
+<text x="615" y="272" font-size="13" text-anchor="middle" fill="#222">bedna</text>
+<rect x="760" y="180" width="70" height="70" fill="#b8442e" stroke="#555" stroke-width="1.2" />
+<text x="795" y="170" font-size="20" text-anchor="middle" fill="#b03030" font-weight="bold">1.</text>
+<text x="795" y="272" font-size="13" text-anchor="middle" fill="#222">bedna</text>
+<text x="450" y="302" font-size="14" text-anchor="middle" fill="#b03030">Nejdřív neprůhledné objekty v libovolném pořadí, zapisují hloubku.</text>
+<text x="450" y="322" font-size="14" text-anchor="middle" fill="#1f5fa8">Potom průhledné od nejvzdálenějšího, hloubku jen porovnávají.</text>
+</svg>
