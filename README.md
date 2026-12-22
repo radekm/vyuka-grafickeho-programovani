@@ -6,7 +6,7 @@ Učebnice moderního grafického programování v jazyce [Odin](https://odin-lan
 - Instalace a překlad: [docs/instalace.md](docs/instalace.md)
 - Závislosti v repozitáři: [docs/zavislosti.md](docs/zavislosti.md)
 - Učebnice: [docs/ucebnice/](docs/ucebnice/README.md) (vzniká)
-- Programy ke kapitolám: `examples/`
+- Programy ke kapitolám: `examples/`, jejich společný kód: `common/`
 
 Rychlý start (po instalaci):
 
