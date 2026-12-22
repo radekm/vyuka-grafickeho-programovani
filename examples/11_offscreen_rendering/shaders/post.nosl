@@ -1,0 +1,99 @@
+// Průchody, které zpracovávají už nakreslený obraz. Všechny kreslí jeden trojúhelník přes celý attachment a liší se jen
+// fragment shaderem. Struktury `Downsample_Data`, `Blur_Data` a `Compose_Data` musí odpovídat strukturám v main.odin.
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+}
+
+// Trojúhelník s vrcholy v UV (0, 0), (0, 2) a (2, 0). Přečnívající části GPU ořízne.
+fullscreen_vert :: #vertex (vert_id: uint @vert_id) -> Vert_Output
+{
+    out: Vert_Output;
+    out.uv = vec2(0.0, 0.0);
+    if vert_id == 1 { out.uv = vec2(0.0, 2.0); }
+    if vert_id == 2 { out.uv = vec2(2.0, 0.0); }
+    // V NDC je levý horní roh (-1, -1) a osa y míří dolů stejně jako v UV.
+    out.pos = vec4(out.uv * 2.0 - 1.0, 0.0, 1.0);
+    return out;
+}
+
+Downsample_Data :: struct
+{
+    // Velikost texelu zdrojové textury v UV.
+    texel_size: vec2,
+    src: texture_id,
+    linear_sampler: sampler_id,
+}
+
+// Zmenší obraz na čtvrtinu šířky a výšky. Každé čtení leží na rohu čtyř texelů, takže sampler vrátí jejich průměr
+// a čtyři čtení dohromady pokryjí všech 4 × 4 texelů.
+downsample_frag :: #fragment (input: Vert_Output, data: ^Downsample_Data @data) -> vec4 @io(0)
+{
+    t := data.texel_size;
+    sum := texture_sample(data.src, data.linear_sampler, input.uv + vec2(-t.x, -t.y));
+    sum += texture_sample(data.src, data.linear_sampler, input.uv + vec2(t.x, -t.y));
+    sum += texture_sample(data.src, data.linear_sampler, input.uv + vec2(-t.x, t.y));
+    sum += texture_sample(data.src, data.linear_sampler, input.uv + vec2(t.x, t.y));
+    return sum / 4.0;
+}
+
+Blur_Data :: struct
+{
+    // Posun o jeden texel v UV, buď vodorovně, nebo svisle.
+    step: vec2,
+    // Váha texelu ve vzdálenosti i je weights[i].
+    weights: []float,
+    radius: int,
+    src: texture_id,
+    linear_sampler: sampler_id,
+}
+
+// Vážený průměr texelů v jedné řadě.
+blur_frag :: #fragment (input: Vert_Output, data: ^Blur_Data @data) -> vec4 @io(0)
+{
+    sum := texture_sample(data.src, data.linear_sampler, input.uv) * data.weights[0];
+    for i := 1; i <= data.radius; i += 1
+    {
+        offset := float(i) * data.step;
+        pair := texture_sample(data.src, data.linear_sampler, input.uv + offset);
+        pair += texture_sample(data.src, data.linear_sampler, input.uv - offset);
+        sum += pair * data.weights[i];
+    }
+    return sum;
+}
+
+Compose_Data :: struct
+{
+    scene: texture_id,
+    blurred: texture_id,
+    linear_sampler: sampler_id,
+    // Jaká část světla se rozptýlí do záře.
+    bloom_strength: float,
+    exposure: float,
+    // Hodnoty enumu `Tone_Mapping` v main.odin.
+    tone_mapping: uint,
+}
+
+// Složí scénu se září a převede ji do rozsahu, který umí obrazovka.
+compose_frag :: #fragment (input: Vert_Output, data: ^Compose_Data @data) -> vec4 @io(0)
+{
+    scene := texture_sample(data.scene, data.linear_sampler, input.uv).rgb;
+    blurred := texture_sample(data.blurred, data.linear_sampler, input.uv).rgb;
+    s := data.bloom_strength;
+    color := data.exposure * mix(scene, blurred, vec3(s, s, s));
+
+    if data.tone_mapping == 0
+    {
+        // Křivka ACES v aproximaci Krzysztofa Narkowicze.
+        color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+    }
+    else if data.tone_mapping == 1
+    {
+        // Reinhard.
+        color = color / (color + 1.0);
+    }
+    // Zbytek nad 1 ořízne GPU při zápisu do obrázku swapchainu.
+    return vec4(color, 1.0);
+}

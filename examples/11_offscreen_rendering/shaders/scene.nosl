@@ -1,0 +1,113 @@
+// Scéna z kapitoly 8, tentokrát nakreslená do textury s lineárními hodnotami bez horní meze. Struktura `Vertex` musí
+// odpovídat struktuře v common/meshes.odin, `Light`, `Frame_Data` a `Object_Data` strukturám v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+// Bodové světlo.
+Light :: struct
+{
+    pos: vec3,
+    // Světlo, které dopadá na plochu vzdálenou 1 metr.
+    color: vec3,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    camera_pos: vec3,
+    // Světlo, které přichází rovnoměrně ze všech stran.
+    ambient: vec3,
+    // Směr od scény ke slunci, má délku 1.
+    to_sun: vec3,
+    sun_color: vec3,
+    lights: []Light,
+    light_count: uint,
+}
+
+Object_Data :: struct
+{
+    model: mat4,
+    // Převádí normály do světa, transponovaná inverze matice `model`.
+    normal_to_world: mat4,
+    verts: []Vertex,
+    frame: ^Frame_Data,
+    color: vec3,
+    // Světlo, které objekt sám vydává.
+    emission: vec3,
+    // Síla a ostrost lesku.
+    specular: float,
+    shininess: float,
+    texture_index: texture_id,
+    sampler_index: sampler_id,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+    normal: vec3 @io(1),
+    world_pos: vec3 @io(2),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    vertex := obj.verts[vert_id];
+    world_pos := obj.model * vec4(vertex.pos, 1.0);
+    world_normal := obj.normal_to_world * vec4(vertex.normal, 0.0);
+
+    out: Vert_Output;
+    out.pos = obj.frame.world_to_clip * world_pos;
+    out.uv = vertex.uv;
+    out.normal = world_normal.xyz;
+    out.world_pos = world_pos.xyz;
+    return out;
+}
+
+// Bod povrchu, pro který počítáme osvětlení. Oba směry mají délku 1.
+Surface :: struct
+{
+    normal: vec3,
+    to_camera: vec3,
+    color: vec3,
+    specular: float,
+    shininess: float,
+}
+
+// Vrátí světlo z jednoho zdroje, které povrch odrazí do kamery. Směr `to_light` míří od povrchu ke zdroji a má
+// délku 1, `light` je množství světla, které by dopadlo na plochu natočenou přímo ke zdroji.
+reflect_light :: (surface: Surface, to_light: vec3, light: vec3) -> vec3
+{
+    n_dot_l := max(dot(surface.normal, to_light), 0.0);
+    halfway := normalize(to_light + surface.to_camera);
+    highlight := surface.specular * pow(max(dot(surface.normal, halfway), 0.0), surface.shininess);
+    return light * n_dot_l * (surface.color + vec3(highlight, highlight, highlight));
+}
+
+frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    frame := obj.frame;
+    texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+
+    surface: Surface;
+    surface.normal = normalize(input.normal);
+    surface.to_camera = normalize(frame.camera_pos - input.world_pos);
+    surface.color = texel.rgb * obj.color;
+    surface.specular = obj.specular;
+    surface.shininess = obj.shininess;
+
+    result := obj.emission + frame.ambient * surface.color;
+    result += reflect_light(surface, frame.to_sun, frame.sun_color);
+    for i := uint(0); i < frame.light_count; i += 1
+    {
+        light := frame.lights[i];
+        to_light := light.pos - input.world_pos;
+        result += reflect_light(surface, normalize(to_light), light.color / dot(to_light, to_light));
+    }
+    return vec4(result, 1.0);
+}
