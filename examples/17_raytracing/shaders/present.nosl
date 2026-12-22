@@ -1,0 +1,39 @@
+// Převod průměru vzorků na barvy obrazovky.
+
+#import "path_tracer.nosl"
+using path_tracer;
+
+Fullscreen_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+}
+
+// Trojúhelník přes celý obraz.
+vert :: #vertex (vert_id: uint @vert_id) -> Fullscreen_Output
+{
+    out: Fullscreen_Output;
+    out.uv = vec2(0.0, 0.0);
+    if vert_id == 1 { out.uv = vec2(0.0, 2.0); }
+    if vert_id == 2 { out.uv = vec2(2.0, 0.0); }
+    out.pos = vec4(out.uv * 2.0 - 1.0, 0.0, 1.0);
+    return out;
+}
+
+frag :: #fragment (input: Fullscreen_Output, frame: ^Frame_Data @data) -> vec4 @io(0)
+{
+    x := uint(input.uv.x * float(frame.size.x));
+    y := uint(input.uv.y * float(frame.size.y));
+    color := frame.sums[y * frame.size.x + x] / float(frame.sample_count);
+
+    if frame.mode == 2
+    {
+        // Od modré (žádný uzel) přes zelenou (40 uzlů) k červené (80 a víc).
+        t := min(color.r / 40.0, 2.0);
+        return vec4(max(t - 1.0, 0.0), 1.0 - abs(t - 1.0), max(1.0 - t, 0.0), 1.0);
+    }
+
+    // Křivka ACES v aproximaci Krzysztofa Narkowicze.
+    color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+    return vec4(color, 1.0);
+}

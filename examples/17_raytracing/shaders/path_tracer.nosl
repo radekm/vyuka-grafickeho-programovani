@@ -1,0 +1,379 @@
+// Společná část path traceru: data, náhodná čísla a odraz světla od povrchu. Hledání průsečíků paprsku se scénou tu
+// není, dodávají ho soubory software.nosl a hardware.nosl. Struktura `Vertex` musí odpovídat struktuře
+// v common/meshes.odin, `Material`, `Triangle`, `Node` a `Frame_Data` strukturám v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+Material :: struct
+{
+    // Násobí se texturou.
+    color: vec3,
+    roughness: float,
+    // Světlo, které povrch sám vydává. Svítí jen lícová strana.
+    emission: vec3,
+    metallic: float,
+    texture_index: texture_id,
+    // Sklo je dokonale hladké, z ostatních vlastností používá jen barvu.
+    glass: bool,
+}
+
+// Trojúhelník předpočítaný pro hledání průsečíku.
+Triangle :: struct
+{
+    // Poloha prvního vrcholu a vektory z něj do druhého a třetího.
+    corner: vec3,
+    edge1: vec3,
+    edge2: vec3,
+    // Index do `materials`.
+    material: uint,
+}
+
+// Uzel BVH, tedy kvádr rovnoběžný s osami.
+Node :: struct
+{
+    box_min: vec3,
+    // List: index prvního trojúhelníku. Vnitřní uzel: index levého potomka, pravý leží hned za ním.
+    first: uint,
+    box_max: vec3,
+    // Počet trojúhelníků v listu, u vnitřního uzlu 0.
+    count: uint,
+}
+
+Frame_Data :: struct
+{
+    camera_pos: vec3,
+    camera_forward: vec3,
+    // Vektory od středu obrazu k jeho pravému a hornímu okraji ve vzdálenosti 1 metr od kamery.
+    camera_right: vec3,
+    camera_up: vec3,
+    // Světlo z míst, kde žádný povrch není.
+    sky_color: vec3,
+
+    // Obdélníková lampa: roh a dvě hrany. Svítí na stranu, kam míří `lamp_normal`.
+    lamp_corner: vec3,
+    lamp_edge1: vec3,
+    lamp_edge2: vec3,
+    lamp_normal: vec3,
+    lamp_area: float,
+    lamp_emission: vec3,
+
+    // Všechny trojúhelníky scény ve světě. Trojúhelník `i` má vrcholy `indices[3 * i]` až `indices[3 * i + 2]`.
+    verts: []Vertex,
+    indices: []uint,
+    triangles: []Triangle,
+    nodes: []Node,
+    materials: []Material,
+    linear_sampler: sampler_id,
+
+    // Rozměry obrazu v pixelech.
+    size: uvec2,
+    // Pro každý pixel součet všech dosavadních vzorků.
+    sums: mut[] vec3,
+    // Pořadí vzorku, který se počítá v tomto snímku. Nultý vzorek součet začíná znovu.
+    sample_index: uint,
+    // Počet vzorků v součtu včetně vzorku z tohoto snímku.
+    sample_count: uint,
+    // Hodnota enumu `Mode` v main.odin.
+    mode: uint,
+    // Kolikrát se cesta smí nejvýš odrazit.
+    max_bounces: uint,
+}
+
+// Nejbližší průsečík paprsku se scénou.
+Hit :: struct
+{
+    // Vzdálenost podél paprsku, záporná, když paprsek nic nezasáhl.
+    distance: float,
+    triangle: uint,
+    // Váhy druhého a třetího vrcholu, první má váhu 1 - x - y.
+    barycentrics: vec2,
+    // Kolik uzlů BVH se cestou prohledalo.
+    visited_nodes: uint,
+}
+
+// Cesta světla, kterou sledujeme od kamery.
+Path :: struct
+{
+    // Paprsek, který se bude sledovat příště. Směr má délku 1.
+    origin: vec3,
+    dir: vec3,
+    // Jaká část světla z paprsku nakonec dojde do kamery.
+    throughput: vec3,
+    // Světlo, které už cesta našla.
+    light: vec3,
+    // Stav generátoru náhodných čísel.
+    seed: uint,
+    // Když další paprsek narazí na lampu, smí se její světlo započítat. Neplatí, když ji už přidal stínový paprsek.
+    count_emission: bool,
+    alive: bool,
+
+    // Stínový paprsek k lampě. Světlo `shadow_light` se přičte, když mu nic nestojí v cestě.
+    shadow_origin: vec3,
+    shadow_dir: vec3,
+    shadow_distance: float,
+    shadow_light: vec3,
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Náhodná čísla.
+
+// Zamíchá bity čísla (algoritmus PCG).
+hash :: (x: uint) -> uint
+{
+    state := x * 747796405 + 1403630843;
+    word := ((state >> ((state >> 28) + 4)) ~ state) * 277803737;
+    return (word >> 22) ~ word;
+}
+
+// Převede zamíchané číslo na hodnotu od 0 (včetně) do 1 (bez ní).
+to_random :: (seed: uint) -> float
+{
+    return float(seed >> 8) / 16777216.0;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Cesta.
+
+// Převede směr ze souřadnic, ve kterých osa z míří podél `n`, do světa.
+from_local :: (local: vec3, n: vec3) -> vec3
+{
+    helper := vec3(1.0, 0.0, 0.0) if abs(n.x) < 0.9 else vec3(0.0, 1.0, 0.0);
+    tangent := normalize(cross(helper, n));
+    bitangent := cross(n, tangent);
+    return tangent * local.x + bitangent * local.y + n * local.z;
+}
+
+// Zakrývání zrcátek (Smith) vydělené 4 (N·L)(N·V), stejně jako v kapitole 14.
+visibility :: (n_dot_l: float, n_dot_v: float, alpha2: float) -> float
+{
+    masking_l := n_dot_v * sqrt(n_dot_l * n_dot_l * (1.0 - alpha2) + alpha2);
+    masking_v := n_dot_l * sqrt(n_dot_v * n_dot_v * (1.0 - alpha2) + alpha2);
+    return 0.5 / (masking_l + masking_v);
+}
+
+// Paprsek z kamery přes náhodné místo v pixelu.
+start_path :: (frame: ^Frame_Data, pixel: uvec2) -> Path
+{
+    path: Path;
+    path.seed = hash(pixel.x + hash(pixel.y + hash(frame.sample_index)));
+    jitter_x := to_random(path.seed);
+    path.seed = hash(path.seed);
+    jitter_y := to_random(path.seed);
+
+    x := 2.0 * (float(pixel.x) + jitter_x) / float(frame.size.x) - 1.0;
+    y := 1.0 - 2.0 * (float(pixel.y) + jitter_y) / float(frame.size.y);
+    path.origin = frame.camera_pos;
+    path.dir = normalize(frame.camera_forward + x * frame.camera_right + y * frame.camera_up);
+    path.throughput = vec3(1.0, 1.0, 1.0);
+    path.count_emission = true;
+    path.alive = true;
+    return path;
+}
+
+// Zpracuje jeden náraz: přičte světlo, které povrch sám vydává, připraví stínový paprsek k lampě a vybere, kam cesta
+// pokračuje.
+shade :: (frame: ^Frame_Data, previous: Path, hit: Hit, bounce: uint) -> Path
+{
+    PI := 3.14159265;
+    path := previous;
+    path.shadow_light = vec3(0.0, 0.0, 0.0);
+    path.alive = false;
+
+    if hit.distance < 0.0
+    {
+        path.light += path.throughput * frame.sky_color;
+        return path;
+    }
+
+    // 1. Vlastnosti zasaženého bodu.
+    triangle := frame.triangles[hit.triangle];
+    material := frame.materials[triangle.material];
+    a := frame.verts[frame.indices[3 * hit.triangle]];
+    b := frame.verts[frame.indices[3 * hit.triangle + 1]];
+    c := frame.verts[frame.indices[3 * hit.triangle + 2]];
+    weight_a := 1.0 - hit.barycentrics.x - hit.barycentrics.y;
+    weight_b := hit.barycentrics.x;
+    weight_c := hit.barycentrics.y;
+
+    pos := path.origin + hit.distance * path.dir;
+    uv := weight_a * a.uv + weight_b * b.uv + weight_c * c.uv;
+    normal := normalize(weight_a * a.normal + weight_b * b.normal + weight_c * c.normal);
+    // Skutečná normála trojúhelníku, `normal` je vyhlazená.
+    flat_normal := normalize(cross(triangle.edge1, triangle.edge2));
+    front := dot(path.dir, flat_normal) < 0.0;
+    if !front
+    {
+        normal = -normal;
+        flat_normal = -flat_normal;
+    }
+    // Nové paprsky začínají kousek nad povrchem, aby kvůli zaokrouhlení nenarazily hned do něj.
+    above := pos + 0.0001 * flat_normal;
+    below := pos - 0.0001 * flat_normal;
+
+    // 2. Vlastní světlo povrchu.
+    if front && path.count_emission
+    {
+        path.light += path.throughput * material.emission;
+    }
+
+    color := material.color * texture_sample(material.texture_index, frame.linear_sampler, uv).rgb;
+    to_camera := -path.dir;
+
+    // 3. Sklo světlo buď odrazí, nebo propustí. Náhodně vybereme jedno z toho.
+    if material.glass
+    {
+        if bounce >= frame.max_bounces { return path; }
+
+        // Poměr indexů lomu prostředí, ze kterého paprsek přichází, a prostředí za povrchem.
+        ratio := 1.0 / 1.5 if front else 1.5;
+        cos_in := clamp(dot(to_camera, normal), 0.0, 1.0);
+        // Čtverec sinu úhlu na druhé straně podle Snellova zákona. Nad 1 nastal úplný odraz.
+        sin2_out := ratio * ratio * (1.0 - cos_in * cos_in);
+        reflected_part := 1.0;
+        cos_out := 0.0;
+        if sin2_out < 1.0
+        {
+            cos_out = sqrt(1.0 - sin2_out);
+            // Schlickova aproximace počítá s úhlem ve vzduchu.
+            cos_air := cos_in if front else cos_out;
+            reflected_part = 0.04 + 0.96 * pow(1.0 - cos_air, 5.0);
+        }
+
+        path.seed = hash(path.seed);
+        if to_random(path.seed) < reflected_part
+        {
+            path.dir = normalize(path.dir + 2.0 * cos_in * normal);
+            path.origin = above;
+        }
+        else
+        {
+            path.dir = normalize(ratio * path.dir + (ratio * cos_in - cos_out) * normal);
+            path.origin = below;
+            path.throughput *= color;
+        }
+        path.count_emission = true;
+        path.alive = true;
+        return path;
+    }
+
+    diffuse_color := color * (1.0 - material.metallic);
+    reflectance := mix(vec3(0.04, 0.04, 0.04), color, vec3(material.metallic, material.metallic, material.metallic));
+    n_dot_v := max(dot(normal, to_camera), 0.001);
+    alpha := pow(max(material.roughness, 0.05), 2.0);
+    alpha2 := alpha * alpha;
+    // Na hladkém povrchu je lesk tak úzký, že náhodné místo na lampě by se do něj skoro nikdy netrefilo. Lampu v něm
+    // proto hledá až odražený paprsek z kroku 6.
+    smooth := material.roughness < 0.25;
+
+    // 4. Stínový paprsek k náhodnému místu na lampě.
+    if frame.mode != 1
+    {
+        path.seed = hash(path.seed);
+        s := to_random(path.seed);
+        path.seed = hash(path.seed);
+        t := to_random(path.seed);
+        to_lamp := frame.lamp_corner + s * frame.lamp_edge1 + t * frame.lamp_edge2 - above;
+        distance := length(to_lamp);
+        to_lamp = to_lamp / distance;
+
+        n_dot_l := dot(normal, to_lamp);
+        lamp_cos := -dot(frame.lamp_normal, to_lamp);
+        if n_dot_l > 0.0 && lamp_cos > 0.0 && dot(flat_normal, to_lamp) > 0.0
+        {
+            halfway := normalize(to_lamp + to_camera);
+            fresnel := reflectance + (1.0 - reflectance) * pow(1.0 - clamp(dot(to_camera, halfway), 0.0, 1.0), 5.0);
+            reflected := (1.0 - fresnel) * diffuse_color / PI;
+            if !smooth
+            {
+                n_dot_h := max(dot(normal, halfway), 0.0);
+                d_base := n_dot_h * n_dot_h * (alpha2 - 1.0) + 1.0;
+                distribution := alpha2 / (PI * d_base * d_base);
+                reflected += distribution * visibility(n_dot_l, n_dot_v, alpha2) * fresnel;
+            }
+            irradiance := frame.lamp_emission * n_dot_l * lamp_cos * frame.lamp_area / (distance * distance);
+
+            path.shadow_origin = above;
+            path.shadow_dir = to_lamp;
+            // Paprsek skončí těsně před lampou, jinak by ho zastavila ona sama.
+            path.shadow_distance = distance - 0.001;
+            path.shadow_light = path.throughput * reflected * irradiance;
+        }
+    }
+
+    if bounce >= frame.max_bounces { return path; }
+
+    // 5. Zrcadlový, nebo rozptýlený odraz? Vybereme náhodně, s pravděpodobností podle toho, kolik který asi přinese.
+    fresnel_v := reflectance + (1.0 - reflectance) * pow(1.0 - min(n_dot_v, 1.0), 5.0);
+    specular_weight := max(fresnel_v.r, max(fresnel_v.g, fresnel_v.b));
+    diffuse_weight := max(diffuse_color.r, max(diffuse_color.g, diffuse_color.b));
+    specular_chance := specular_weight / (specular_weight + diffuse_weight * (1.0 - specular_weight));
+
+    path.seed = hash(path.seed);
+    choice := to_random(path.seed);
+    path.seed = hash(path.seed);
+    r1 := to_random(path.seed);
+    path.seed = hash(path.seed);
+    r2 := to_random(path.seed);
+    phi := 2.0 * PI * r1;
+
+    if choice < specular_chance
+    {
+        // 6. Natočení zrcátka vybereme podle rozdělení GGX a paprsek od něj odrazíme.
+        cos_theta := sqrt((1.0 - r2) / (1.0 + (alpha2 - 1.0) * r2));
+        sin_theta := sqrt(max(1.0 - cos_theta * cos_theta, 0.0));
+        halfway := from_local(vec3(sin_theta * cos(phi), sin_theta * sin(phi), cos_theta), normal);
+        v_dot_h := dot(to_camera, halfway);
+        path.dir = normalize(2.0 * v_dot_h * halfway - to_camera);
+
+        n_dot_l := dot(normal, path.dir);
+        if v_dot_h <= 0.0 || n_dot_l <= 0.0 { return path; }
+
+        fresnel := reflectance + (1.0 - reflectance) * pow(1.0 - min(v_dot_h, 1.0), 5.0);
+        // Rozdělení D se s pravděpodobností výběru vykrátilo.
+        path.throughput *= fresnel * 4.0 * visibility(n_dot_l, n_dot_v, alpha2) * n_dot_l * v_dot_h
+            / (cos_theta * specular_chance);
+        path.count_emission = smooth || frame.mode == 1;
+    }
+    else
+    {
+        // 7. Směr nad povrchem, tím častější, čím je blíž normále. Kosinus i π se s pravděpodobností výběru vykrátí.
+        path.dir = from_local(vec3(sqrt(r2) * cos(phi), sqrt(r2) * sin(phi), sqrt(1.0 - r2)), normal);
+        halfway := normalize(path.dir + to_camera);
+        fresnel := reflectance + (1.0 - reflectance) * pow(1.0 - clamp(dot(to_camera, halfway), 0.0, 1.0), 5.0);
+        path.throughput *= (1.0 - fresnel) * diffuse_color / (1.0 - specular_chance);
+        path.count_emission = frame.mode == 1;
+    }
+    // Vyhlazená normála může dovolit i směr, který vede dovnitř objektu.
+    if dot(path.dir, flat_normal) <= 0.0 { return path; }
+    path.origin = above;
+
+    // 8. Ruská ruleta: slabé cesty náhodně ukončíme a ty, které přežijí, o to zesílíme.
+    if bounce >= 2
+    {
+        survival := min(max(path.throughput.r, max(path.throughput.g, path.throughput.b)), 0.95);
+        path.seed = hash(path.seed);
+        if to_random(path.seed) >= survival { return path; }
+        path.throughput = path.throughput / survival;
+    }
+    path.alive = true;
+    return path;
+}
+
+// Přičte vzorek k součtu pixelu.
+store_sample :: (frame: ^Frame_Data, pixel: uvec2, value: vec3)
+{
+    index := pixel.y * frame.size.x + pixel.x;
+    if frame.sample_index == 0
+    {
+        frame.sums[index] = value;
+    }
+    else
+    {
+        frame.sums[index] = frame.sums[index] + value;
+    }
+}

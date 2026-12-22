@@ -1,0 +1,115 @@
+// Path tracer, který průsečíky hledá sám ve vlastní BVH.
+
+#import "path_tracer.nosl"
+using path_tracer;
+
+// Vzdálenost, ve které paprsek vstoupí do kvádru uzlu, nebo -1, když ho do vzdálenosti `max_distance` nezasáhne.
+// `inverse_dir` jsou převrácené hodnoty složek směru.
+box_distance :: (node: Node, origin: vec3, inverse_dir: vec3, max_distance: float) -> float
+{
+    // Kvádr je průnik tří vrstev kolmých na osy. V každé je paprsek mezi vzdálenostmi `near` a `far`.
+    t1 := (node.box_min - origin) * inverse_dir;
+    t2 := (node.box_max - origin) * inverse_dir;
+    near := min(t1, t2);
+    far := max(t1, t2);
+    enter := max(max(near.x, near.y), max(near.z, 0.0));
+    leave := min(min(far.x, far.y), min(far.z, max_distance));
+    return enter if enter <= leave else -1.0;
+}
+
+// Najde nejbližší průsečík do vzdálenosti `max_distance`. S `any_hit` skončí u prvního, na který narazí.
+trace :: (frame: ^Frame_Data, origin: vec3, dir: vec3, max_distance: float, any_hit: bool) -> Hit
+{
+    hit: Hit;
+    hit.distance = -1.0;
+    closest := max_distance;
+    inverse_dir := 1.0 / dir;
+
+    // Uzly, které ještě zbývá prohledat. Velikost musí odpovídat `Max_Bvh_Depth` v main.odin.
+    stack: [32]uint;
+    stack_size := 0;
+    current := uint(0);
+    for
+    {
+        node := frame.nodes[current];
+        hit.visited_nodes += 1;
+
+        if node.count > 0
+        {
+            for i := node.first; i < node.first + node.count; i += 1
+            {
+                // Průsečík s trojúhelníkem (algoritmus Möllera a Trumboreho).
+                triangle := frame.triangles[i];
+                p := cross(dir, triangle.edge2);
+                determinant := dot(triangle.edge1, p);
+                if determinant == 0.0 { continue; }
+                to_origin := origin - triangle.corner;
+                u := dot(to_origin, p) / determinant;
+                q := cross(to_origin, triangle.edge1);
+                v := dot(dir, q) / determinant;
+                distance := dot(triangle.edge2, q) / determinant;
+                if u >= 0.0 && v >= 0.0 && u + v <= 1.0 && distance > 0.0 && distance < closest
+                {
+                    closest = distance;
+                    hit.distance = distance;
+                    hit.triangle = i;
+                    hit.barycentrics = vec2(u, v);
+                    if any_hit { return hit; }
+                }
+            }
+        }
+        else
+        {
+            left := box_distance(frame.nodes[node.first], origin, inverse_dir, closest);
+            right := box_distance(frame.nodes[node.first + 1], origin, inverse_dir, closest);
+            if left >= 0.0 && right >= 0.0
+            {
+                // Pokračujeme bližším potomkem. Najde-li průsečík, vzdálenější se možná přeskočí celý.
+                left_first := left <= right;
+                stack[stack_size] = node.first + 1 if left_first else node.first;
+                stack_size += 1;
+                current = node.first if left_first else node.first + 1;
+                continue;
+            }
+            if left >= 0.0
+            {
+                current = node.first;
+                continue;
+            }
+            if right >= 0.0
+            {
+                current = node.first + 1;
+                continue;
+            }
+        }
+
+        if stack_size == 0 { break; }
+        stack_size -= 1;
+        current = stack[stack_size];
+    }
+    return hit;
+}
+
+software :: #compute (id: uvec3 @global_invocation_id, frame: ^Frame_Data @data)
+{
+    if id.x >= frame.size.x || id.y >= frame.size.y { return; }
+
+    path := start_path(frame, id.xy);
+    for bounce := uint(0); path.alive; bounce += 1
+    {
+        hit := trace(frame, path.origin, path.dir, 1000000.0, false);
+        if frame.mode == 2
+        {
+            store_sample(frame, id.xy, vec3(float(hit.visited_nodes), 0.0, 0.0));
+            return;
+        }
+
+        path = shade(frame, path, hit, bounce);
+        if dot(path.shadow_light, path.shadow_light) > 0.0
+        {
+            shadow_hit := trace(frame, path.shadow_origin, path.shadow_dir, path.shadow_distance, true);
+            if shadow_hit.distance < 0.0 { path.light += path.shadow_light; }
+        }
+    }
+    store_sample(frame, id.xy, path.light);
+}
