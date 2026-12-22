@@ -34,7 +34,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
     a krychlové textury, normálové mapy a tangenty
 15. [Kreslení řízené GPU](15-kresleni-rizene-gpu.md): roviny záběru, výběr viditelných instancí v compute shaderu,
     prefixový součet, úrovně detailu, čtení výsledků zpátky na CPU
-16. Deferred rendering (nepovinná)
+16. [Deferred rendering](16-deferred-rendering.md) (nepovinná): více barevných attachmentů, G-buffer, poloha z hloubky,
+    dosah světla, objemy světel, seznamy světel pro dlaždice
 17. Raytracing (nepovinná)
 
 Přílohy:
