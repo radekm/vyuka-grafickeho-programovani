@@ -155,6 +155,10 @@ při chybách nedostanete podrobné hlášky. Na macOS je dodává balíček `vu
 - **`missing the following critical Vulkan extensions: VK_EXT_shader_object`**: chybí balíček
   `vulkan-extensionlayer` (krok 3).
 - **`Segmentation fault`** na macOS u příkladů od kapitoly 5: chybí starší vrstva shader_object (krok 5).
+- **Plot v kapitole 13 je na macOS plná zelená deska**: podle zdrojáků chyba ovladače KosmicKrisp (Mesa 26.3.3),
+  program je v pořádku. Ovladač nerozlišuje shader přeložený s alpha to coverage a bez něj, a tak plot dostane verzi
+  přeloženou pro podlahu. Klávesou F přepněte na jiný způsob kreslení plotu. Dočasná úprava programu je
+  v [PR #25](https://github.com/radekm/vyuka-grafickeho-programovani/pull/25), zatím neověřená.
 - **`library 'SDL3' not found`**: chybí balíček `sdl3`.
 - **`gpu.init failed`** s jinou hláškou: ovladač nepodporuje Vulkan 1.3 nebo se nenačetl vůbec. Na macOS
   zkontrolujte, že se používá KosmicKrisp (krok 4). Pomůže výpis `vulkaninfo --summary`.
