@@ -32,7 +32,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
     textury a alpha to coverage
 14. [Úvod do PBR](14-uvod-do-pbr.md): drsnost a kovovost, zachování energie, mikroplošky, Fresnelův jev, světlo z okolí
     a krychlové textury, normálové mapy a tangenty
-15. Kreslení řízené GPU
+15. [Kreslení řízené GPU](15-kresleni-rizene-gpu.md): roviny záběru, výběr viditelných instancí v compute shaderu,
+    prefixový součet, úrovně detailu, čtení výsledků zpátky na CPU
 16. Deferred rendering (nepovinná)
 17. Raytracing (nepovinná)
 

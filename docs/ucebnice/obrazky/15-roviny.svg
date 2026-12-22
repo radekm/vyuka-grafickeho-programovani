@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="450" y="30" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Koule a roviny záběru při pohledu shora</text>
+<path d="M300,395 L18.9016,60 L581.098,60 z" fill="#eef4fb"/>
+<line x1="300" y1="395" x2="18.9016" y2="60" stroke="#3d6fa8" stroke-width="2"/>
+<line x1="300" y1="395" x2="581.098" y2="60" stroke="#3d6fa8" stroke-width="2"/>
+<circle cx="300" cy="395" r="5" fill="#222" stroke="#222" stroke-width="2"/>
+<text x="314" y="400" font-size="13" text-anchor="start" fill="#222">kamera</text>
+<text x="28.9016" y="54" font-size="13" text-anchor="start" fill="#3d6fa8">levá rovina</text>
+<text x="571.098" y="54" font-size="13" text-anchor="end" fill="#3d6fa8">pravá rovina</text>
+<line x1="216.438" y1="295.414" x2="254.74" y2="263.275" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="260.74" y="267.275" font-size="13" text-anchor="start" fill="#222">normála</text>
+<circle cx="320" cy="190" r="24" fill="#d8ecd3" stroke="#4c9141" stroke-width="2"/>
+<text x="320" y="232" font-size="13" text-anchor="middle" fill="#222">celá uvnitř</text>
+<circle cx="86.6475" cy="156.294" r="24" fill="#d8ecd3" stroke="#4c9141" stroke-width="2"/>
+<text x="72" y="204" font-size="13" text-anchor="middle" fill="#222">zasahuje dovnitř</text>
+<circle cx="124.247" cy="294.447" r="24" fill="#f4d3cf" stroke="#b8423a" stroke-width="2"/>
+<line x1="124.247" y1="294.447" x2="177.87" y2="249.452" stroke="#b8423a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="124.247" y="338.447" font-size="13" text-anchor="middle" fill="#222">celá venku</text>
+<text x="600" y="170" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Vzdálenost středu od roviny:</text>
+<text x="600" y="196" font-size="12" text-anchor="start" fill="#222" font-family="Menlo, Consolas, monospace">d = dot(rovina.xyz, střed) + rovina.w</text>
+<text x="600" y="232" font-size="13" text-anchor="start" fill="#222" font-family="Menlo, Consolas, monospace">d ≥ 0</text>
+<text x="720" y="232" font-size="13" text-anchor="start" fill="#222">střed je uvnitř</text>
+<text x="600" y="256" font-size="13" text-anchor="start" fill="#222" font-family="Menlo, Consolas, monospace">−r ≤ d &lt; 0</text>
+<text x="720" y="256" font-size="13" text-anchor="start" fill="#222">koule zasahuje dovnitř</text>
+<text x="600" y="280" font-size="13" text-anchor="start" fill="#b8423a" font-family="Menlo, Consolas, monospace">d &lt; −r</text>
+<text x="720" y="280" font-size="13" text-anchor="start" fill="#b8423a">koule je celá venku</text>
+<text x="600" y="316" font-size="13" text-anchor="start" fill="#222">Stačí jediná rovina, za kterou je koule</text>
+<text x="600" y="334" font-size="13" text-anchor="start" fill="#222">celá, a instance se nekreslí.</text>
+</svg>
