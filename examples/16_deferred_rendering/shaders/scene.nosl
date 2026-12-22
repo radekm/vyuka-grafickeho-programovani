@@ -1,0 +1,480 @@
+// Scéna s mnoha lampami, osvětlená přímo při kreslení objektů (forward), nebo až z G-bufferu (deferred). Struktura
+// `Vertex` musí odpovídat struktuře v common/meshes.odin, ostatní datové struktury strukturám v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+Instance :: struct
+{
+    pos: vec3,
+    // Otočení kolem svislé osy.
+    yaw: float,
+    scale: vec3,
+    roughness: float,
+    color: vec3,
+    metallic: float,
+}
+
+// Bodové světlo s omezeným dosahem.
+Lamp :: struct
+{
+    pos: vec3,
+    // Vzdálenost v metrech, od které lampa nesvítí vůbec.
+    range: float,
+    // Světlo, které dopadá na plochu vzdálenou 1 metr.
+    color: vec3,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    // Její inverze.
+    clip_to_world: mat4,
+    // První, druhý a čtvrtý řádek matice `world_to_clip`.
+    clip_x: vec4,
+    clip_y: vec4,
+    clip_w: vec4,
+    camera_pos: vec3,
+    // Vzdálenost blízké roviny.
+    near: float,
+    // Světlo, které přichází rovnoměrně ze všech stran.
+    ambient: vec3,
+    // Směr od scény k měsíci, má délku 1.
+    to_moon: vec3,
+    moon_color: vec3,
+    sky_color: vec3,
+    // Skutečný poloměr lampy, její koule vidět je, ale světlo počítáme z bodu.
+    lamp_radius: float,
+    lamps: []Lamp,
+    lamp_count: uint,
+    // Hodnota enumu `Mode` v main.odin.
+    mode: uint,
+    // Hodnota enumu `View` v main.odin.
+    view: uint,
+
+    // G-buffer.
+    color_metallic: texture_id,
+    normal_roughness: texture_id,
+    depth: texture_id,
+    // Hotový obraz scény.
+    scene: texture_id,
+    nearest_sampler: sampler_id,
+
+    // Rozměry obrazu v pixelech.
+    size: uvec2,
+    // Seznamy lamp pro dlaždice obrazu. Každá dlaždice má v poli `tile_stride` čísel. První je počet lamp, za ním
+    // jsou jejich indexy.
+    tile_size: uint,
+    tile_count: uvec2,
+    tile_stride: uint,
+    tiles: mut[] uint,
+}
+
+// Jedno kreslení, všechny jeho instance mají stejnou síť a texturu.
+Draw_Data :: struct
+{
+    frame: ^Frame_Data,
+    verts: []Vertex,
+    instances: []Instance,
+    texture_index: texture_id,
+    sampler_index: sampler_id,
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Osvětlení, společné pro všechny režimy.
+
+// Bod povrchu, pro který počítáme osvětlení. Směry mají délku 1.
+Surface :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    to_camera: vec3,
+    // Barva rozptýleného světla, u kovů černá.
+    diffuse_color: vec3,
+    // Odrazivost při kolmém pohledu (F0).
+    reflectance: vec3,
+    roughness: float,
+}
+
+make_surface :: (frame: ^Frame_Data, pos: vec3, normal: vec3, color: vec3, roughness: float, metallic: float) -> Surface
+{
+    surface: Surface;
+    surface.pos = pos;
+    surface.normal = normal;
+    surface.to_camera = normalize(frame.camera_pos - pos);
+    surface.diffuse_color = color * (1.0 - metallic);
+    surface.reflectance = mix(vec3(0.04, 0.04, 0.04), color, vec3(metallic, metallic, metallic));
+    surface.roughness = roughness;
+    return surface;
+}
+
+// Vrátí světlo z jednoho zdroje, které povrch odrazí do kamery. Stejný výpočet jako v kapitole 14.
+reflect_light :: (surface: Surface, to_light: vec3, light: vec3) -> vec3
+{
+    PI := 3.14159265;
+    n_dot_l := dot(surface.normal, to_light);
+    if n_dot_l <= 0.0 { return vec3(0.0, 0.0, 0.0); }
+
+    halfway := normalize(to_light + surface.to_camera);
+    n_dot_h := max(dot(surface.normal, halfway), 0.0);
+    v_dot_h := max(dot(surface.to_camera, halfway), 0.0);
+    n_dot_v := max(dot(surface.normal, surface.to_camera), 0.001);
+
+    alpha := pow(max(surface.roughness, 0.05), 2.0);
+    alpha2 := alpha * alpha;
+    d_base := n_dot_h * n_dot_h * (alpha2 - 1.0) + 1.0;
+    distribution := alpha2 / (PI * d_base * d_base);
+    masking_l := n_dot_v * sqrt(n_dot_l * n_dot_l * (1.0 - alpha2) + alpha2);
+    masking_v := n_dot_l * sqrt(n_dot_v * n_dot_v * (1.0 - alpha2) + alpha2);
+    visibility := 0.5 / (masking_l + masking_v);
+    fresnel := surface.reflectance + (1.0 - surface.reflectance) * pow(max(1.0 - v_dot_h, 0.0), 5.0);
+
+    diffuse := (1.0 - fresnel) * surface.diffuse_color / PI;
+    return light * n_dot_l * (diffuse + distribution * visibility * fresnel);
+}
+
+lamp_light :: (surface: Surface, lamp: Lamp) -> vec3
+{
+    to_lamp := lamp.pos - surface.pos;
+    distance2 := dot(to_lamp, to_lamp);
+    if distance2 >= lamp.range * lamp.range { return vec3(0.0, 0.0, 0.0); }
+
+    // Skutečný útlum 1 / d² nikdy neklesne na nulu. Násobíme ho proto křivkou, která je blízko lampy skoro 1 a na
+    // hranici dosahu klesne hladce na 0.
+    ratio2 := distance2 / (lamp.range * lamp.range);
+    fade := (1.0 - ratio2 * ratio2) * (1.0 - ratio2 * ratio2);
+    return reflect_light(surface, to_lamp / sqrt(distance2), lamp.color * fade / distance2);
+}
+
+// Okolní světlo a měsíc, tedy světla bez omezeného dosahu.
+global_light :: (surface: Surface, frame: ^Frame_Data) -> vec3
+{
+    // Kovy rozptýlenou barvu nemají, bez okolí z kapitoly 14 by byly černé.
+    ambient := frame.ambient * (surface.diffuse_color + surface.reflectance);
+    return ambient + reflect_light(surface, frame.to_moon, frame.moon_color);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Kreslení objektů.
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+    normal: vec3 @io(1),
+    world_pos: vec3 @io(2),
+    color: vec3 @io(3),
+    // Složka x je drsnost, y kovovost.
+    material: vec2 @io(4),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, instance_id: uint @instance_id, draw: ^Draw_Data @data) -> Vert_Output
+{
+    vertex := draw.verts[vert_id];
+    instance := draw.instances[instance_id];
+
+    s := sin(instance.yaw);
+    c := cos(instance.yaw);
+    local := vertex.pos * instance.scale;
+    world_pos := instance.pos + vec3(c * local.x + s * local.z, local.y, c * local.z - s * local.x);
+    // Dělení měřítkem je totéž co transponovaná inverze matice měřítka.
+    n := vertex.normal / instance.scale;
+
+    out: Vert_Output;
+    out.pos = draw.frame.world_to_clip * vec4(world_pos, 1.0);
+    out.uv = vertex.uv;
+    out.normal = vec3(c * n.x + s * n.z, n.y, c * n.z - s * n.x);
+    out.world_pos = world_pos;
+    out.color = instance.color;
+    out.material = vec2(instance.roughness, instance.metallic);
+    return out;
+}
+
+// Forward: osvětlení se počítá hned.
+forward_frag :: #fragment (input: Vert_Output, draw: ^Draw_Data @data) -> vec4 @io(0)
+{
+    frame := draw.frame;
+    color := input.color * texture_sample(draw.texture_index, draw.sampler_index, input.uv).rgb;
+    normal := normalize(input.normal);
+    surface := make_surface(frame, input.world_pos, normal, color, input.material.x, input.material.y);
+
+    result := global_light(surface, frame);
+    for i := uint(0); i < frame.lamp_count; i += 1
+    {
+        result += lamp_light(surface, frame.lamps[i]);
+    }
+    return vec4(result, 1.0);
+}
+
+G_Buffer :: struct
+{
+    // Barva a v alfě kovovost.
+    color_metallic: vec4 @io(0),
+    // Normála ve světě a v alfě drsnost.
+    normal_roughness: vec4 @io(1),
+}
+
+// Deferred: uložíme vlastnosti povrchu a žádné světlo nepočítáme.
+g_buffer_frag :: #fragment (input: Vert_Output, draw: ^Draw_Data @data) -> G_Buffer
+{
+    color := input.color * texture_sample(draw.texture_index, draw.sampler_index, input.uv).rgb;
+
+    out: G_Buffer;
+    out.color_metallic = vec4(color, input.material.y);
+    out.normal_roughness = vec4(normalize(input.normal), input.material.x);
+    return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Osvětlení z G-bufferu.
+
+// Přečte povrch z G-bufferu. Volá se jen pro pixely, ve kterých nějaký povrch je, tedy s nenulovou hloubkou.
+read_surface :: (frame: ^Frame_Data, uv: vec2, depth: float) -> Surface
+{
+    color_metallic := texture_sample(frame.color_metallic, frame.nearest_sampler, uv);
+    normal_roughness := texture_sample(frame.normal_roughness, frame.nearest_sampler, uv);
+    // Poloha v G-bufferu není, dopočítáme ji z místa na obrazovce a z hloubky.
+    pos := frame.clip_to_world * vec4(uv * 2.0 - 1.0, depth, 1.0);
+    normal := normalize(normal_roughness.xyz);
+    return make_surface(frame, pos.xyz / pos.w, normal, color_metallic.rgb, normal_roughness.a, color_metallic.a);
+}
+
+Fullscreen_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+}
+
+// Trojúhelník přes celý obraz.
+fullscreen_vert :: #vertex (vert_id: uint @vert_id) -> Fullscreen_Output
+{
+    out: Fullscreen_Output;
+    out.uv = vec2(0.0, 0.0);
+    if vert_id == 1 { out.uv = vec2(0.0, 2.0); }
+    if vert_id == 2 { out.uv = vec2(2.0, 0.0); }
+    out.pos = vec4(out.uv * 2.0 - 1.0, 0.0, 1.0);
+    return out;
+}
+
+// Index prvního čísla dlaždice, do které patří místo na obrazovce.
+tile_start :: (frame: ^Frame_Data, uv: vec2) -> uint
+{
+    tile_x := uint(uv.x * float(frame.size.x)) / frame.tile_size;
+    tile_y := uint(uv.y * float(frame.size.y)) / frame.tile_size;
+    return (tile_y * frame.tile_count.x + tile_x) * frame.tile_stride;
+}
+
+// Světla bez omezeného dosahu a podle režimu také lampy.
+light_frag :: #fragment (input: Fullscreen_Output, frame: ^Frame_Data @data) -> vec4 @io(0)
+{
+    depth := texture_sample(frame.depth, frame.nearest_sampler, input.uv).r;
+    if depth == 0.0 { return vec4(frame.sky_color, 1.0); }
+
+    surface := read_surface(frame, input.uv, depth);
+    result := global_light(surface, frame);
+    if frame.mode == 1
+    {
+        for i := uint(0); i < frame.lamp_count; i += 1
+        {
+            result += lamp_light(surface, frame.lamps[i]);
+        }
+    }
+    if frame.mode == 3
+    {
+        start := tile_start(frame, input.uv);
+        count := frame.tiles[start];
+        for i := uint(1); i <= count; i += 1
+        {
+            result += lamp_light(surface, frame.lamps[frame.tiles[start + i]]);
+        }
+    }
+    return vec4(result, 1.0);
+}
+
+Volume_Output :: struct
+{
+    pos: vec4 @position,
+    // Tatáž poloha pro fragment shader, `@position` v něm k dispozici není.
+    clip_pos: vec4 @io(0),
+    lamp_index: uint @io(1, flat),
+}
+
+Volume_Data :: struct
+{
+    frame: ^Frame_Data,
+    // Krychle s hranou 1.
+    verts: []Vertex,
+}
+
+// Krychle kolem dosahu lampy, jedna instance pro každou lampu.
+volume_vert :: #vertex (vert_id: uint @vert_id, instance_id: uint @instance_id, data: ^Volume_Data @data)
+    -> Volume_Output
+{
+    lamp := data.frame.lamps[instance_id];
+
+    out: Volume_Output;
+    out.pos = data.frame.world_to_clip * vec4(lamp.pos + 2.0 * lamp.range * data.verts[vert_id].pos, 1.0);
+    out.clip_pos = out.pos;
+    out.lamp_index = instance_id;
+    return out;
+}
+
+// Příspěvek jedné lampy, míchání ho přičte k obrazu.
+volume_frag :: #fragment (input: Volume_Output, data: ^Volume_Data @data) -> vec4 @io(0)
+{
+    frame := data.frame;
+    uv := input.clip_pos.xy / input.clip_pos.w * 0.5 + 0.5;
+    depth := texture_sample(frame.depth, frame.nearest_sampler, uv).r;
+    if depth == 0.0 { discard; }
+    return vec4(lamp_light(read_surface(frame, uv, depth), frame.lamps[input.lamp_index]), 0.0);
+}
+
+// Pro jednu dlaždici obrazu vybere lampy, které na její povrchy mohou dosvítit.
+cull_lamps :: #compute (id: uvec3 @global_invocation_id, frame: ^Frame_Data @data)
+{
+    if id.x >= frame.tile_count.x || id.y >= frame.tile_count.y { return; }
+
+    // Rozsah hloubek. Obloha má hloubku 0 a lampy nepotřebuje.
+    first_x := id.x * frame.tile_size;
+    first_y := id.y * frame.tile_size;
+    smallest_depth := 1.0;
+    largest_depth := 0.0;
+    for y := first_y; y < first_y + frame.tile_size && y < frame.size.y; y += 1
+    {
+        for x := first_x; x < first_x + frame.tile_size && x < frame.size.x; x += 1
+        {
+            uv := vec2((float(x) + 0.5) / float(frame.size.x), (float(y) + 0.5) / float(frame.size.y));
+            depth := texture_sample(frame.depth, frame.nearest_sampler, uv).r;
+            if depth > 0.0
+            {
+                smallest_depth = min(smallest_depth, depth);
+                largest_depth = max(largest_depth, depth);
+            }
+        }
+    }
+
+    start := (id.y * frame.tile_count.x + id.x) * frame.tile_stride;
+    if largest_depth == 0.0
+    {
+        frame.tiles[start] = 0;
+        return;
+    }
+    // Hloubka je near / vzdálenost, takže největší hloubka patří nejbližšímu povrchu.
+    nearest := frame.near / largest_depth;
+    farthest := frame.near / smallest_depth;
+
+    // Boční roviny dlaždice, normály míří dovnitř. Odvození je stejné jako u rovin záběru v kapitole 15, jen místo
+    // okrajů obrazu -1 a 1 dosadíme okraje dlaždice.
+    left := 2.0 * float(first_x) / float(frame.size.x) - 1.0;
+    right := 2.0 * float(first_x + frame.tile_size) / float(frame.size.x) - 1.0;
+    top := 2.0 * float(first_y) / float(frame.size.y) - 1.0;
+    bottom := 2.0 * float(first_y + frame.tile_size) / float(frame.size.y) - 1.0;
+    planes: [4]vec4;
+    planes[0] = frame.clip_x - left * frame.clip_w;
+    planes[1] = right * frame.clip_w - frame.clip_x;
+    planes[2] = frame.clip_y - top * frame.clip_w;
+    planes[3] = bottom * frame.clip_w - frame.clip_y;
+    for i := 0; i < 4; i += 1
+    {
+        planes[i] = planes[i] / length(planes[i].xyz);
+    }
+
+    count := uint(0);
+    for i := uint(0); i < frame.lamp_count && count + 1 < frame.tile_stride; i += 1
+    {
+        lamp := frame.lamps[i];
+        center := vec4(lamp.pos, 1.0);
+        // Složka w v clip space je vzdálenost od kamery ve směru pohledu.
+        distance := dot(frame.clip_w, center);
+        visible := distance + lamp.range > nearest && distance - lamp.range < farthest;
+        for j := 0; j < 4; j += 1
+        {
+            visible = visible && dot(planes[j], center) > -lamp.range;
+        }
+        if visible
+        {
+            count += 1;
+            frame.tiles[start + count] = i;
+        }
+    }
+    frame.tiles[start] = count;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Koule na místě lamp. Kreslí se vždy přímo, do G-bufferu nepatří.
+
+Glow_Data :: struct
+{
+    frame: ^Frame_Data,
+    // Koule o průměru 1.
+    verts: []Vertex,
+}
+
+Glow_Output :: struct
+{
+    pos: vec4 @position,
+    emission: vec3 @io(0),
+}
+
+glow_vert :: #vertex (vert_id: uint @vert_id, instance_id: uint @instance_id, data: ^Glow_Data @data) -> Glow_Output
+{
+    lamp := data.frame.lamps[instance_id];
+    radius := data.frame.lamp_radius;
+
+    out: Glow_Output;
+    out.pos = data.frame.world_to_clip * vec4(lamp.pos + 2.0 * radius * data.verts[vert_id].pos, 1.0);
+    out.emission = lamp.color / (3.14159265 * radius * radius);
+    return out;
+}
+
+glow_frag :: #fragment (input: Glow_Output) -> vec4 @io(0)
+{
+    return vec4(input.emission, 1.0);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Převod na barvy obrazovky, nebo ukázka obsahu G-bufferu.
+
+present_frag :: #fragment (input: Fullscreen_Output, frame: ^Frame_Data @data) -> vec4 @io(0)
+{
+    if frame.view == 1
+    {
+        return vec4(texture_sample(frame.color_metallic, frame.nearest_sampler, input.uv).rgb, 1.0);
+    }
+    if frame.view == 2
+    {
+        return vec4(texture_sample(frame.normal_roughness, frame.nearest_sampler, input.uv).xyz * 0.5 + 0.5, 1.0);
+    }
+    if frame.view == 3
+    {
+        // Zelená je drsnost, modrá kovovost.
+        roughness := texture_sample(frame.normal_roughness, frame.nearest_sampler, input.uv).a;
+        metallic := texture_sample(frame.color_metallic, frame.nearest_sampler, input.uv).a;
+        return vec4(0.0, roughness, metallic, 1.0);
+    }
+    if frame.view == 4
+    {
+        // Samotná hloubka je skoro všude blízko nuly, a proto ji zesvětlíme.
+        depth := texture_sample(frame.depth, frame.nearest_sampler, input.uv).r;
+        brightness := min(20.0 * depth, 1.0);
+        return vec4(brightness, brightness, brightness, 1.0);
+    }
+    if frame.view == 5
+    {
+        // Od modré (žádná lampa) přes zelenou (32 lamp) k červené (64 a víc). Bílá dlaždice má plný seznam.
+        count := frame.tiles[tile_start(frame, input.uv)];
+        if count + 1 >= frame.tile_stride { return vec4(1.0, 1.0, 1.0, 1.0); }
+        t := min(float(count) / 32.0, 2.0);
+        return vec4(max(t - 1.0, 0.0), 1.0 - abs(t - 1.0), max(1.0 - t, 0.0), 1.0);
+    }
+
+    color := texture_sample(frame.scene, frame.nearest_sampler, input.uv).rgb;
+    // Křivka ACES v aproximaci Krzysztofa Narkowicze.
+    color = (color * (2.51 * color + 0.03)) / (color * (2.43 * color + 0.59) + 0.14);
+    return vec4(color, 1.0);
+}
