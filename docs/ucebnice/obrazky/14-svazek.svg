@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a9a4a"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a030"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5bb0"/></marker></defs>
+<rect width="900" height="340" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Jaká část okolí se v povrchu odráží</text>
+<line x1="55.0" y1="260.0" x2="395.0" y2="260.0" stroke="#8aa9cc" stroke-width="6"/>
+<path d="M225.0,257.0 L362.5,133.2 L366.7,138.1 L370.8,143.1 z" fill="#f3d9a4" stroke="none" stroke-width="0"/>
+<line x1="225.0" y1="257.0" x2="117.8" y2="167.0" stroke="#444" stroke-width="2.5" marker-end="url(#ak)"/>
+<text x="108.6" y="159.3" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">V</text>
+<line x1="225.0" y1="257.0" x2="225.0" y2="115.0" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="225.0" y="105.0" font-size="15" text-anchor="middle" fill="#3d6fa8" font-weight="bold">N</text>
+<line x1="225.0" y1="257.0" x2="359.1" y2="144.5" stroke="#d9534f" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="379.7" y="127.2" font-size="15" text-anchor="middle" fill="#d9534f" font-weight="bold">R</text>
+<text x="225.0" y="295.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Malá drsnost</text>
+<text x="225.0" y="317.0" font-size="13" text-anchor="middle" fill="#222">úzký svazek → ostrá textura</text>
+<line x1="505.0" y1="260.0" x2="845.0" y2="260.0" stroke="#8aa9cc" stroke-width="6"/>
+<path d="M675.0,257.0 L750.2,88.0 L756.1,90.7 L761.9,93.7 L767.5,96.8 L773.0,100.1 L778.5,103.6 L783.7,107.3 L788.9,111.2 L793.9,115.3 L798.8,119.5 L803.5,123.9 L808.1,128.5 L812.5,133.2 L816.7,138.1 L820.8,143.1 L824.7,148.3 L828.4,153.5 L831.9,159.0 L835.2,164.5 L838.3,170.1 L841.3,175.9 L844.0,181.8 L846.5,187.7 L848.8,193.7 L850.9,199.8 L852.8,206.0 L854.5,212.2 z" fill="#f3d9a4" stroke="none" stroke-width="0"/>
+<line x1="675.0" y1="257.0" x2="567.8" y2="167.0" stroke="#444" stroke-width="2.5" marker-end="url(#ak)"/>
+<text x="558.6" y="159.3" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">V</text>
+<line x1="675.0" y1="257.0" x2="675.0" y2="115.0" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="675.0" y="105.0" font-size="15" text-anchor="middle" fill="#3d6fa8" font-weight="bold">N</text>
+<line x1="675.0" y1="257.0" x2="809.1" y2="144.5" stroke="#d9534f" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="829.7" y="127.2" font-size="15" text-anchor="middle" fill="#d9534f" font-weight="bold">R</text>
+<text x="675.0" y="295.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Velká drsnost</text>
+<text x="675.0" y="317.0" font-size="13" text-anchor="middle" fill="#222">široký svazek → rozmazaná textura</text>
+</svg>

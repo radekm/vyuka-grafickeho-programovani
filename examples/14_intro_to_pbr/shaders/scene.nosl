@@ -1,0 +1,279 @@
+// Fyzikálně založené osvětlení. Struktura `Vertex` musí odpovídat struktuře v common/meshes.odin, `Frame_Data`,
+// `Object_Data` a `Background_Data` strukturám v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view kamery.
+    world_to_clip: mat4,
+    // Matice projection * view slunce.
+    world_to_sun: mat4,
+    camera_pos: vec3,
+    // Směr od scény ke slunci, má délku 1.
+    to_sun: vec3,
+    // Světlo, které dopadá na plochu natočenou ke slunci.
+    sun_color: vec3,
+    lamp_pos: vec3,
+    // Světlo, které dopadá na plochu vzdálenou od lampy 1 metr.
+    lamp_color: vec3,
+    // Krychlové textury s okolím rozmazaným pro drsnosti 0 až 1, rovnoměrně rozdělené.
+    reflections: []texture_id,
+    reflection_count: int,
+    // Krychlová textura s průměrem okolí pro matné povrchy.
+    diffuse_environment: texture_id,
+    // Tabulka z environment.nosl, vodorovně je N·V a svisle drsnost.
+    reflectance_table: texture_id,
+    linear_sampler: sampler_id,
+    shadow_map: texture_id,
+    shadow_sampler: sampler_id,
+    // Velikost texelu stínové mapy v UV.
+    shadow_texel_uv: float,
+    // O kolik metrů se bod před porovnáním posune podél normály.
+    shadow_offset: float,
+    // Přepínače jednotlivých částí osvětlení, 0 nebo 1.
+    lights_strength: float,
+    environment_strength: float,
+    diffuse_strength: float,
+    specular_strength: float,
+    use_normal_maps: bool,
+}
+
+Object_Data :: struct
+{
+    model: mat4,
+    // Převádí normály do světa, transponovaná inverze matice `model`.
+    normal_to_world: mat4,
+    verts: []Vertex,
+    // Směr rostoucího u pro každý vrchol. Složka w je 1 nebo -1 a určuje, na kterou stranu roste v.
+    tangents: []vec4,
+    frame: ^Frame_Data,
+    base_color: vec3,
+    roughness: float,
+    // Světlo, které objekt sám vydává.
+    emission: vec3,
+    metallic: float,
+    uv_scale: vec2,
+    color_texture: texture_id,
+    normal_texture: texture_id,
+    // Zelená složka násobí drsnost, modrá kovovost.
+    material_texture: texture_id,
+    sampler_index: sampler_id,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+    normal: vec3 @io(1),
+    tangent: vec4 @io(2),
+    world_pos: vec3 @io(3),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    vertex := obj.verts[vert_id];
+    tangent := obj.tangents[vert_id];
+    world_pos := obj.model * vec4(vertex.pos, 1.0);
+    world_normal := obj.normal_to_world * vec4(vertex.normal, 0.0);
+    // Tangenta leží v povrchu, převádí se proto stejně jako rozdíl dvou bodů, maticí modelu.
+    world_tangent := obj.model * vec4(tangent.xyz, 0.0);
+
+    out: Vert_Output;
+    out.pos = obj.frame.world_to_clip * world_pos;
+    out.uv = vertex.uv * obj.uv_scale;
+    out.normal = world_normal.xyz;
+    out.tangent = vec4(world_tangent.xyz, tangent.w);
+    out.world_pos = world_pos.xyz;
+    return out;
+}
+
+// Vrátí, jaká část světla slunce k bodu dorazí.
+sun_visibility :: (frame: ^Frame_Data, world_pos: vec3, normal: vec3) -> float
+{
+    // Projekce slunce je ortografická, složka w je tedy 1.
+    ndc := (frame.world_to_sun * vec4(world_pos + frame.shadow_offset * normal, 1.0)).xyz;
+    if max(abs(ndc.x), abs(ndc.y)) > 1.0 { return 1.0; }
+
+    uv := ndc.xy * 0.5 + 0.5;
+    sum := 0.0;
+    for y := -1; y <= 1; y += 1
+    {
+        for x := -1; x <= 1; x += 1
+        {
+            sample_uv := uv + vec2(float(x), float(y)) * frame.shadow_texel_uv;
+            sum += texture_sample_compare(frame.shadow_map, frame.shadow_sampler, vec3(sample_uv, ndc.z));
+        }
+    }
+    return sum / 9.0;
+}
+
+// Bod povrchu, pro který počítáme osvětlení. Oba směry mají délku 1.
+Surface :: struct
+{
+    normal: vec3,
+    to_camera: vec3,
+    n_dot_v: float,
+    // Barva rozptýleného světla, u kovů černá.
+    diffuse_color: vec3,
+    // Odrazivost při kolmém pohledu (F0).
+    reflectance: vec3,
+    roughness: float,
+}
+
+// Světlo, které povrch pošle do kamery. Rozptýlené a zrcadlové světlo držíme zvlášť, sklo zeslabí jen první z nich.
+Shading :: struct
+{
+    diffuse: vec3,
+    specular: vec3,
+}
+
+// Přičte do `shading` odražené světlo z jednoho zdroje. Směr `to_light` míří od povrchu ke zdroji a má délku 1,
+// `light` je množství světla, které by dopadlo na plochu natočenou přímo ke zdroji.
+add_light :: (shading: Shading, surface: Surface, to_light: vec3, light: vec3) -> Shading
+{
+    PI := 3.14159265;
+    out := shading;
+    n_dot_l := dot(surface.normal, to_light);
+    if n_dot_l <= 0.0 { return out; }
+
+    halfway := normalize(to_light + surface.to_camera);
+    n_dot_h := max(dot(surface.normal, halfway), 0.0);
+    v_dot_h := max(dot(surface.to_camera, halfway), 0.0);
+    n_dot_v := surface.n_dot_v;
+
+    // D: kolik zrcátek je natočených podle půlicího vektoru (GGX). Bodové světlo by se na dokonale hladkém povrchu
+    // odrazilo v nekonečně malém a nekonečně jasném bodě, drsnost proto zdola omezíme.
+    alpha := pow(max(surface.roughness, 0.05), 2.0);
+    alpha2 := alpha * alpha;
+    d_base := n_dot_h * n_dot_h * (alpha2 - 1.0) + 1.0;
+    distribution := alpha2 / (PI * d_base * d_base);
+
+    // G / (4 (N·L) (N·V)): jaká část zrcátek není schovaná za sousedy (Smith). Jmenovatel je už vykrácený.
+    masking_l := n_dot_v * sqrt(n_dot_l * n_dot_l * (1.0 - alpha2) + alpha2);
+    masking_v := n_dot_l * sqrt(n_dot_v * n_dot_v * (1.0 - alpha2) + alpha2);
+    visibility := 0.5 / (masking_l + masking_v);
+
+    // F: jakou část světla zrcátko odrazí (Schlick).
+    fresnel := surface.reflectance + (1.0 - surface.reflectance) * pow(max(1.0 - v_dot_h, 0.0), 5.0);
+
+    received := light * n_dot_l;
+    out.specular += received * (distribution * visibility) * fresnel;
+    out.diffuse += received * (1.0 - fresnel) * surface.diffuse_color / PI;
+    return out;
+}
+
+shade :: (input: Vert_Output, obj: ^Object_Data) -> Shading
+{
+    frame := obj.frame;
+    to_camera := normalize(frame.camera_pos - input.world_pos);
+    vertex_normal := normalize(input.normal);
+    // U skla vidíme i odvrácené strany.
+    if dot(vertex_normal, to_camera) < 0.0 { vertex_normal = -vertex_normal; }
+
+    normal := vertex_normal;
+    if frame.use_normal_maps
+    {
+        // Interpolovaná tangenta nemusí být na normálu přesně kolmá.
+        tangent := normalize(input.tangent.xyz - dot(input.tangent.xyz, vertex_normal) * vertex_normal);
+        bitangent := cross(vertex_normal, tangent) * input.tangent.w;
+        texel := texture_sample(obj.normal_texture, obj.sampler_index, input.uv).xyz * 2.0 - 1.0;
+        normal = normalize(texel.x * tangent + texel.y * bitangent + texel.z * vertex_normal);
+    }
+
+    base_color := texture_sample(obj.color_texture, obj.sampler_index, input.uv).rgb * obj.base_color;
+    material := texture_sample(obj.material_texture, obj.sampler_index, input.uv);
+    metallic := material.b * obj.metallic;
+
+    surface: Surface;
+    surface.normal = normal;
+    surface.to_camera = to_camera;
+    surface.n_dot_v = max(dot(normal, to_camera), 0.001);
+    surface.diffuse_color = base_color * (1.0 - metallic);
+    surface.reflectance = mix(vec3(0.04, 0.04, 0.04), base_color, vec3(metallic, metallic, metallic));
+    surface.roughness = material.g * obj.roughness;
+
+    // Slunce a lampa.
+    lights: Shading;
+    lights.diffuse = vec3(0.0, 0.0, 0.0);
+    lights.specular = vec3(0.0, 0.0, 0.0);
+    sun_light := frame.sun_color * sun_visibility(frame, input.world_pos, vertex_normal);
+    lights = add_light(lights, surface, frame.to_sun, sun_light);
+    to_lamp := frame.lamp_pos - input.world_pos;
+    lights = add_light(lights, surface, normalize(to_lamp), frame.lamp_color / dot(to_lamp, to_lamp));
+
+    // Okolí. Odraz přečteme ze dvou textur s nejbližší drsností.
+    mirrored := 2.0 * dot(normal, to_camera) * normal - to_camera;
+    level := surface.roughness * float(frame.reflection_count - 1);
+    sharper := min(int(level), frame.reflection_count - 2);
+    blend := level - float(sharper);
+    reflection_a := texture_sample_cube(frame.reflections[sharper], frame.linear_sampler, mirrored).rgb;
+    reflection_b := texture_sample_cube(frame.reflections[sharper + 1], frame.linear_sampler, mirrored).rgb;
+    reflection := mix(reflection_a, reflection_b, vec3(blend, blend, blend));
+    diffuse_light := texture_sample_cube(frame.diffuse_environment, frame.linear_sampler, normal).rgb;
+    table := texture_sample(frame.reflectance_table, frame.linear_sampler, vec2(surface.n_dot_v, surface.roughness));
+    reflected_part := surface.reflectance * table.r + table.g;
+
+    out: Shading;
+    out.diffuse = frame.lights_strength * lights.diffuse;
+    out.diffuse += frame.environment_strength * (1.0 - reflected_part) * surface.diffuse_color * diffuse_light;
+    out.diffuse *= frame.diffuse_strength;
+    out.specular = frame.lights_strength * lights.specular;
+    out.specular += frame.environment_strength * reflected_part * reflection;
+    out.specular *= frame.specular_strength;
+    return out;
+}
+
+opaque_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    shading := shade(input, obj);
+    return vec4(obj.emission + shading.diffuse + shading.specular, 1.0);
+}
+
+// Tenké čiré sklo. Světlo, které neodrazí, propustí. Vrací barvu s předem vynásobenou alfou.
+glass_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    shading := shade(input, obj);
+    n_dot_v := abs(dot(normalize(input.normal), normalize(obj.frame.camera_pos - input.world_pos)));
+    fresnel := 0.04 + 0.96 * pow(max(1.0 - n_dot_v, 0.0), 5.0);
+    return vec4(shading.specular, fresnel);
+}
+
+Background_Data :: struct
+{
+    // Převádí směr z NDC do světa, inverze matice projection * view kamery, která stojí v počátku.
+    clip_to_direction: mat4,
+    environment: texture_id,
+    linear_sampler: sampler_id,
+}
+
+Background_Vert_Output :: struct
+{
+    pos: vec4 @position,
+    direction: vec3 @io(0),
+}
+
+// Trojúhelník přes celý obraz v nekonečnu, kde je hloubka 0.
+background_vert :: #vertex (vert_id: uint @vert_id, data: ^Background_Data @data) -> Background_Vert_Output
+{
+    ndc := vec2(-1.0, -1.0);
+    if vert_id == 1 { ndc = vec2(-1.0, 3.0); }
+    if vert_id == 2 { ndc = vec2(3.0, -1.0); }
+
+    out: Background_Vert_Output;
+    out.pos = vec4(ndc, 0.0, 1.0);
+    // Směr k bodu v blízké rovině, ta má hloubku 1.
+    world_pos := data.clip_to_direction * vec4(ndc, 1.0, 1.0);
+    out.direction = world_pos.xyz / world_pos.w;
+    return out;
+}
+
+background_frag :: #fragment (input: Background_Vert_Output, data: ^Background_Data @data) -> vec4 @io(0)
+{
+    return vec4(texture_sample_cube(data.environment, data.linear_sampler, input.direction).rgb, 1.0);
+}

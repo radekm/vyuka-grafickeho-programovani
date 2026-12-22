@@ -1,0 +1,33 @@
+// Kreslení do stínové mapy, stejné jako v kapitole 12. Struktura `Vertex` musí odpovídat struktuře v common/meshes.odin
+// a `Shadow_Data` struktuře v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+Shadow_Data :: struct
+{
+    // Matice projection * view slunce vynásobená maticí modelu.
+    model_to_clip: mat4,
+    verts: []Vertex,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+}
+
+vert :: #vertex (vert_id: uint @vert_id, data: ^Shadow_Data @data) -> Vert_Output
+{
+    out: Vert_Output;
+    out.pos = data.model_to_clip * vec4(data.verts[vert_id].pos, 1.0);
+    return out;
+}
+
+// Žádnou barvu nepíšeme, ale no_gfx fragment shader vyžaduje.
+frag :: #fragment ()
+{
+}
