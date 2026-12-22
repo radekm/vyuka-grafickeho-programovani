@@ -122,15 +122,24 @@ shade :: (input: Vert_Output, obj: ^Object_Data, base_color: vec3) -> Shading
     return out;
 }
 
-// Kreslení bez míchání. Alfu použije jen alpha to coverage.
+// Neprůhledné objekty.
 opaque_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+    shading := shade(input, obj, texel.rgb * obj.color);
+    return vec4(shading.diffuse + shading.highlight, 1.0);
+}
+
+// Totéž, ale vrací alfu pro alpha to coverage. Tenhle shader se nesmí použít s vypnutým alpha to coverage: ovladač
+// KosmicKrisp (Mesa 26.3.3) si z obou nastavení zapamatuje jen to, se kterým shader přeložil poprvé.
+coverage_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
 {
     texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
     shading := shade(input, obj, texel.rgb * obj.color);
     return vec4(shading.diffuse + shading.highlight, texel.a * obj.alpha);
 }
 
-// Totéž, ale místa s malou alfou zahodí.
+// Totéž co `opaque_frag`, ale místa s malou alfou zahodí.
 alpha_test_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
 {
     texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);

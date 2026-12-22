@@ -298,8 +298,13 @@ S MSAA má pixel čtyři vzorky (kapitola 11). Místo „celý, nebo nic" tedy m
 gpu.cmd_set_raster_state(cmd_buf, {cull_mode = .None, alpha_to_coverage = true})
 ```
 
-Fragment shader je `opaque_frag` pro neprůhledné objekty. Vrací barvu **nevynásobenou** a alfu, kterou jinak nikdo
-nečte. Míchání je vypnuté.
+Fragment shader `coverage_frag` je stejný jako `opaque_frag` pro neprůhledné objekty, jen místo jedničky vrací alfu.
+Barva zůstává **nevynásobená** a míchání je vypnuté.
+
+> Proč nemají oba případy společný shader? U neprůhledných objektů přece alfu nikdo nečte. Podle Vulkanu by to šlo, ale
+> na macOS by plot vypadal jako plná deska. Ovladač KosmicKrisp totiž alpha to coverage vkládá přímo do přeloženého
+> shaderu a ve verzi z Mesy 26.3.3 zapomíná, že ho má pro obě nastavení přeložit zvlášť. Plot by dostal verzi přeloženou
+> pro podlahu.
 
 Hrany jsou hladší a v dálce drát plynule bledne. Zakryté vzorky přitom zapíšou hloubku, takže se ani teď nic řadit
 nemusí. Nevýhodou je, že se čtyřmi vzorky existuje jen pět stupňů průhlednosti. U hrany drátu to nevadí, na sklo by to

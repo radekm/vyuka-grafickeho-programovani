@@ -180,6 +180,8 @@ main :: proc() {
 
     alpha_test_shader := gpu.shader_create(#load("shaders/scene.alpha_test_frag.spv", []u32), .Fragment)
     defer gpu.shader_destroy(alpha_test_shader)
+    coverage_shader := gpu.shader_create(#load("shaders/scene.coverage_frag.spv", []u32), .Fragment)
+    defer gpu.shader_destroy(coverage_shader)
     blend_shader := gpu.shader_create(#load("shaders/scene.blend_frag.spv", []u32), .Fragment)
     defer gpu.shader_destroy(blend_shader)
 
@@ -654,11 +656,11 @@ main :: proc() {
                 continue
             }
             is_fence := object.material == .Fence
-            gpu.cmd_set_shaders(
-                cmd_buf,
-                vert_shader,
-                is_fence && fence_mode == .Alpha_Test ? alpha_test_shader : opaque_shader,
-            )
+            shader := opaque_shader
+            if is_fence {
+                shader = fence_mode == .Alpha_Test ? alpha_test_shader : coverage_shader
+            }
+            gpu.cmd_set_shaders(cmd_buf, vert_shader, shader)
             gpu.cmd_set_raster_state(
                 cmd_buf,
                 {
