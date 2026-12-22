@@ -1,0 +1,56 @@
+// Částice ohně a kouře. Každá je čtverec natočený ke kameře. Struktury `Particle` a `Particles_Data` musí odpovídat
+// strukturám v main.odin.
+
+Particle :: struct
+{
+    pos: vec3,
+    radius: float,
+    // Barva uprostřed částice s předem vynásobenou alfou.
+    color: vec4,
+}
+
+Particles_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    particles: []Particle,
+    // Osy kamery ve světě.
+    camera_right: vec3,
+    camera_up: vec3,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    // Poloha uvnitř čtverce, obě složky od -1 do 1.
+    corner: vec2 @io(0),
+    color: vec4 @io(1),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, instance_id: uint @instance_id, data: ^Particles_Data @data) -> Vert_Output
+{
+    // Rohy dvou trojúhelníků: 0, 1, 2 a 2, 1, 3.
+    corner_id := vert_id;
+    if vert_id == 3 { corner_id = 2; }
+    if vert_id == 4 { corner_id = 1; }
+    if vert_id == 5 { corner_id = 3; }
+    corner := vec2(-1.0, -1.0);
+    if corner_id == 1 || corner_id == 3 { corner.x = 1.0; }
+    if corner_id == 2 || corner_id == 3 { corner.y = 1.0; }
+
+    particle := data.particles[instance_id];
+    world_pos := particle.pos + particle.radius * (corner.x * data.camera_right + corner.y * data.camera_up);
+
+    out: Vert_Output;
+    out.pos = data.world_to_clip * vec4(world_pos, 1.0);
+    out.corner = corner;
+    out.color = particle.color;
+    return out;
+}
+
+frag :: #fragment (input: Vert_Output) -> vec4 @io(0)
+{
+    // Uprostřed 1, na okraji kruhu 0, mezi tím plynulý přechod.
+    density := max(1.0 - dot(input.corner, input.corner), 0.0);
+    return input.color * (density * density);
+}

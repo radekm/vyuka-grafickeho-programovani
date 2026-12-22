@@ -1,0 +1,149 @@
+// Scéna se sluncem ze stínové mapy (kapitola 12) a jedním ohněm. Struktura `Vertex` musí odpovídat struktuře
+// v common/meshes.odin, `Frame_Data` a `Object_Data` strukturám v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view kamery.
+    world_to_clip: mat4,
+    // Matice projection * view slunce.
+    world_to_sun: mat4,
+    camera_pos: vec3,
+    // Světlo, které přichází rovnoměrně ze všech stran.
+    ambient: vec3,
+    // Směr od scény ke slunci, má délku 1.
+    to_sun: vec3,
+    sun_color: vec3,
+    fire_pos: vec3,
+    // Světlo ohně, které dopadá na plochu vzdálenou 1 metr.
+    fire_color: vec3,
+    shadow_map: texture_id,
+    shadow_sampler: sampler_id,
+    // Velikost texelu stínové mapy v UV.
+    shadow_texel_uv: float,
+    // O kolik metrů se bod před porovnáním posune podél normály.
+    shadow_offset: float,
+}
+
+Object_Data :: struct
+{
+    model: mat4,
+    // Převádí normály do světa, transponovaná inverze matice `model`.
+    normal_to_world: mat4,
+    verts: []Vertex,
+    frame: ^Frame_Data,
+    color: vec3,
+    // Neprůhlednost materiálu. Alfa textury navíc říká, kde povrch vůbec je.
+    alpha: float,
+    // Síla a ostrost lesku.
+    specular: float,
+    shininess: float,
+    texture_index: texture_id,
+    sampler_index: sampler_id,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+    normal: vec3 @io(1),
+    world_pos: vec3 @io(2),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    vertex := obj.verts[vert_id];
+    world_pos := obj.model * vec4(vertex.pos, 1.0);
+    world_normal := obj.normal_to_world * vec4(vertex.normal, 0.0);
+
+    out: Vert_Output;
+    out.pos = obj.frame.world_to_clip * world_pos;
+    out.uv = vertex.uv;
+    out.normal = world_normal.xyz;
+    out.world_pos = world_pos.xyz;
+    return out;
+}
+
+// Vrátí, jaká část světla slunce k bodu dorazí.
+sun_visibility :: (frame: ^Frame_Data, world_pos: vec3, normal: vec3) -> float
+{
+    // Projekce slunce je ortografická, složka w je tedy 1.
+    ndc := (frame.world_to_sun * vec4(world_pos + frame.shadow_offset * normal, 1.0)).xyz;
+    if max(abs(ndc.x), abs(ndc.y)) > 1.0 { return 1.0; }
+
+    uv := ndc.xy * 0.5 + 0.5;
+    sum := 0.0;
+    for y := -1; y <= 1; y += 1
+    {
+        for x := -1; x <= 1; x += 1
+        {
+            sample_uv := uv + vec2(float(x), float(y)) * frame.shadow_texel_uv;
+            sum += texture_sample_compare(frame.shadow_map, frame.shadow_sampler, vec3(sample_uv, ndc.z));
+        }
+    }
+    return sum / 9.0;
+}
+
+// Světlo, které povrch pošle do kamery. Rozptýlené světlo a lesk držíme zvlášť, průhlednost zeslabí jen první z nich.
+Shading :: struct
+{
+    diffuse: vec3,
+    highlight: vec3,
+}
+
+shade :: (input: Vert_Output, obj: ^Object_Data, base_color: vec3) -> Shading
+{
+    frame := obj.frame;
+    to_camera := normalize(frame.camera_pos - input.world_pos);
+    normal := normalize(input.normal);
+    // Plot i sklo je vidět z obou stran. Normála musí mířit na tu, ze které se díváme.
+    if dot(normal, to_camera) < 0.0 { normal = -normal; }
+
+    to_fire := frame.fire_pos - input.world_pos;
+    fire_direction := normalize(to_fire);
+    sun_light := frame.sun_color * max(dot(normal, frame.to_sun), 0.0);
+    sun_light *= sun_visibility(frame, input.world_pos, normal);
+    fire_light := frame.fire_color / dot(to_fire, to_fire) * max(dot(normal, fire_direction), 0.0);
+
+    sun_halfway := normalize(frame.to_sun + to_camera);
+    fire_halfway := normalize(fire_direction + to_camera);
+
+    out: Shading;
+    out.diffuse = base_color * (frame.ambient + sun_light + fire_light);
+    out.highlight = sun_light * pow(max(dot(normal, sun_halfway), 0.0), obj.shininess);
+    out.highlight += fire_light * pow(max(dot(normal, fire_halfway), 0.0), obj.shininess);
+    out.highlight *= obj.specular;
+    return out;
+}
+
+// Kreslení bez míchání. Alfu použije jen alpha to coverage.
+opaque_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+    shading := shade(input, obj, texel.rgb * obj.color);
+    return vec4(shading.diffuse + shading.highlight, texel.a * obj.alpha);
+}
+
+// Totéž, ale místa s malou alfou zahodí.
+alpha_test_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+    if texel.a * obj.alpha < 0.5 { discard; }
+    shading := shade(input, obj, texel.rgb * obj.color);
+    return vec4(shading.diffuse + shading.highlight, 1.0);
+}
+
+// Kreslení s mícháním. Vrací barvu s předem vynásobenou alfou.
+blend_frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+    shading := shade(input, obj, texel.rgb * obj.color);
+    // Lesk patří povrchu, takže ho průhlednost materiálu nezeslabí. V dírách textury ale žádný povrch není.
+    return vec4(shading.diffuse * obj.alpha + shading.highlight, obj.alpha) * texel.a;
+}
