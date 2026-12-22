@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="arrowo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77a1e"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Vrcholy stěny ze tří směrů</text>
+<polygon points="92.2,336.1 282.2,336.1 282.2,146.1 92.2,146.1" fill="#a9c6e8" fill-opacity="0.85" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="282.2,336.1 367.8,263.9 367.8,73.9 282.2,146.1" fill="#d6e4f3" fill-opacity="1" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="92.2,146.1 282.2,146.1 367.8,73.9 177.8,73.9" fill="#eaf1f9" fill-opacity="1" stroke="#3d6fa8" stroke-width="1.5"/>
+<line x1="187.2" y1="241.1" x2="263.2" y2="241.1" stroke="#d9534f" stroke-width="2.5" marker-end="url(#arrowr)"/>
+<line x1="187.2" y1="241.1" x2="187.2" y2="165.1" stroke="#5cb85c" stroke-width="2.5" marker-end="url(#arrowg)"/>
+<line x1="187.2" y1="241.1" x2="140.2" y2="280.8" stroke="#c77a1e" stroke-width="2.5" marker-end="url(#arrowo)"/>
+<text x="249.2" y="233.1" font-size="13" text-anchor="middle" fill="#d9534f" font-family="Menlo, Consolas, monospace">right</text>
+<text x="197.2" y="171.1" font-size="13" text-anchor="start" fill="#5cb85c" font-family="Menlo, Consolas, monospace">up</text>
+<text x="134.2" y="296.8" font-size="13" text-anchor="middle" fill="#c77a1e" font-family="Menlo, Consolas, monospace">out</text>
+<polygon points="560.0,290.0 770.0,290.0 770.0,80.0" fill="#a9c6e8" fill-opacity="1" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="560.0,290.0 770.0,80.0 560.0,80.0" fill="#d6e4f3" fill-opacity="1" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="550.0" y="312.0" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">out − right − up</text>
+<text x="780.0" y="312.0" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">out + right − up</text>
+<text x="780.0" y="70.0" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">out + right + up</text>
+<text x="550.0" y="70.0" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">out − right + up</text>
+<text x="700.7" y="227.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">0, 1, 2</text>
+<text x="629.3" y="157.7" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">3, 4, 5</text>
+<text x="665.0" y="345.0" font-size="12" text-anchor="middle" fill="#555">stěna zvenku: vrcholy proti směru hodinových ručiček</text>
+</svg>
