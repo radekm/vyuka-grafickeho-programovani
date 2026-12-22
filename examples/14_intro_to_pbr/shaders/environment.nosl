@@ -1,0 +1,154 @@
+// Příprava světla z okolí: obloha a země uložené do krychlových textur a tabulka odrazivosti. Spouští se jednou při
+// startu, pro každou stěnu krychle zvlášť. Struktura `Bake_Data` musí odpovídat struktuře v main.odin.
+
+Bake_Data :: struct
+{
+    // Kam ve světě míří střed stěny a její osy (doprava a dolů).
+    forward: vec3,
+    right: vec3,
+    down: vec3,
+    // Směr od scény ke slunci, má délku 1.
+    to_sun: vec3,
+    roughness: float,
+    sample_count: uint,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+}
+
+// Trojúhelník přes celou stěnu nebo tabulku.
+fullscreen_vert :: #vertex (vert_id: uint @vert_id) -> Vert_Output
+{
+    out: Vert_Output;
+    out.uv = vec2(0.0, 0.0);
+    if vert_id == 1 { out.uv = vec2(0.0, 2.0); }
+    if vert_id == 2 { out.uv = vec2(2.0, 0.0); }
+    out.pos = vec4(out.uv * 2.0 - 1.0, 0.0, 1.0);
+    return out;
+}
+
+face_direction :: (uv: vec2, data: ^Bake_Data) -> vec3
+{
+    ndc := uv * 2.0 - 1.0;
+    return normalize(data.forward + ndc.x * data.right + ndc.y * data.down);
+}
+
+// Světlo, které do scény přichází z daného směru. Slunce tu chybí, počítá se zvlášť jako směrové světlo.
+sky_light :: (direction: vec3, to_sun: vec3) -> vec3
+{
+    height := direction.y;
+    horizon := vec3(0.42, 0.5, 0.62);
+    zenith := vec3(0.05, 0.13, 0.36);
+    sky := mix(horizon, zenith, vec3(1.0, 1.0, 1.0) * pow(max(height, 0.0), 0.45));
+
+    // Pruhy mraků. Vzor leží na myšlené rovině nad scénou, k obzoru se proto zhušťuje a tam ho necháme zmizet.
+    plane := vec2(direction.x, direction.z) / (max(height, 0.0) + 0.15);
+    wave := sin(plane.x * 2.3 + 1.3 * sin(plane.y * 1.3)) + sin(plane.y * 3.1 + 1.1 * sin(plane.x * 1.9 + 2.0));
+    clouds := smoothstep(0.4, 1.7, wave) * smoothstep(0.05, 0.25, height);
+    sky = mix(sky, vec3(0.8, 0.76, 0.72), vec3(1.0, 1.0, 1.0) * (0.8 * clouds));
+
+    // Záře kolem slunce.
+    sun_cosine := max(dot(direction, to_sun), 0.0);
+    sky += vec3(1.0, 0.8, 0.5) * (0.35 * pow(sun_cosine, 8.0) + 3.0 * pow(sun_cosine, 150.0));
+
+    ground := vec3(0.11, 0.105, 0.095);
+    return mix(ground, sky, vec3(1.0, 1.0, 1.0) * smoothstep(-0.015, 0.015, height));
+}
+
+// Bod číslo `i` z `count` bodů, které rovnoměrně pokrývají čtverec 0 až 1.
+sample_point :: (i: uint, count: uint) -> vec2
+{
+    return vec2((float(i) + 0.5) / float(count), fract(float(i) * 0.618034));
+}
+
+// Vektor se složkami (x, y, z) v soustavě, jejíž osa z míří směrem `axis`.
+rotate_to_axis :: (local: vec3, axis: vec3) -> vec3
+{
+    helper := vec3(0.0, 1.0, 0.0);
+    if abs(axis.y) > 0.9 { helper = vec3(1.0, 0.0, 0.0); }
+    x_axis := normalize(cross(helper, axis));
+    y_axis := cross(axis, x_axis);
+    return local.x * x_axis + local.y * y_axis + local.z * axis;
+}
+
+// Půlicí vektor pro bod ze čtverce 0 až 1, v soustavě s normálou v ose z. Častěji vybíráme ta natočení zrcátek, která
+// jsou podle rozdělení GGX běžnější.
+sample_halfway :: (point: vec2, alpha: float) -> vec3
+{
+    cos_theta := sqrt((1.0 - point.x) / (1.0 + (alpha * alpha - 1.0) * point.x));
+    sin_theta := sqrt(1.0 - cos_theta * cos_theta);
+    phi := 6.2831853 * point.y;
+    return vec3(sin_theta * cos(phi), sin_theta * sin(phi), cos_theta);
+}
+
+// Okolí rozmazané tak, jak ho odráží povrch s danou drsností.
+reflection_frag :: #fragment (input: Vert_Output, data: ^Bake_Data @data) -> vec4 @io(0)
+{
+    normal := face_direction(input.uv, data);
+    if data.roughness == 0.0 { return vec4(sky_light(normal, data.to_sun), 1.0); }
+
+    alpha := data.roughness * data.roughness;
+    sum := vec3(0.0, 0.0, 0.0);
+    weight := 0.0;
+    for i := uint(0); i < data.sample_count; i += 1
+    {
+        halfway := rotate_to_axis(sample_halfway(sample_point(i, data.sample_count), alpha), normal);
+        // Předpokládáme, že se na povrch díváme kolmo, směr ke kameře je tedy `normal`.
+        to_light := 2.0 * dot(normal, halfway) * halfway - normal;
+        n_dot_l := dot(normal, to_light);
+        if n_dot_l > 0.0
+        {
+            sum += n_dot_l * sky_light(to_light, data.to_sun);
+            weight += n_dot_l;
+        }
+    }
+    return vec4(sum / weight, 1.0);
+}
+
+// Průměr světla, které dopadá na matný povrch s danou normálou. Šikmé směry mají menší váhu.
+diffuse_frag :: #fragment (input: Vert_Output, data: ^Bake_Data @data) -> vec4 @io(0)
+{
+    normal := face_direction(input.uv, data);
+    sum := vec3(0.0, 0.0, 0.0);
+    for i := uint(0); i < data.sample_count; i += 1
+    {
+        // Směry vybíráme s hustotou úměrnou kosinu, váhu tak zařídí výběr a stačí obyčejný průměr.
+        point := sample_point(i, data.sample_count);
+        sin_theta := sqrt(point.x);
+        phi := 6.2831853 * point.y;
+        local := vec3(sin_theta * cos(phi), sin_theta * sin(phi), sqrt(1.0 - point.x));
+        sum += sky_light(rotate_to_axis(local, normal), data.to_sun);
+    }
+    return vec4(sum / float(data.sample_count), 1.0);
+}
+
+// Tabulka odrazivosti: jakou část světla z rovnoměrně jasného okolí povrch zrcadlově odrazí. Vodorovně je N·V, svisle
+// drsnost. Výsledná odrazivost je F0 * r + g.
+reflectance_frag :: #fragment (input: Vert_Output, data: ^Bake_Data @data) -> vec4 @io(0)
+{
+    n_dot_v := input.uv.x;
+    alpha := input.uv.y * input.uv.y;
+    alpha2 := alpha * alpha;
+    to_camera := vec3(sqrt(1.0 - n_dot_v * n_dot_v), 0.0, n_dot_v);
+
+    sum := vec2(0.0, 0.0);
+    for i := uint(0); i < data.sample_count; i += 1
+    {
+        halfway := sample_halfway(sample_point(i, data.sample_count), alpha);
+        v_dot_h := dot(to_camera, halfway);
+        n_dot_l := (2.0 * v_dot_h * halfway - to_camera).z;
+        if v_dot_h > 0.0 && n_dot_l > 0.0
+        {
+            // Stejné G a F jako v `add_light` v scene.nosl. D se vykrátilo, protože podle něj zrcátka vybíráme.
+            masking_l := n_dot_v * sqrt(n_dot_l * n_dot_l * (1.0 - alpha2) + alpha2);
+            masking_v := n_dot_l * sqrt(n_dot_v * n_dot_v * (1.0 - alpha2) + alpha2);
+            weight := 2.0 / (masking_l + masking_v) * n_dot_l * v_dot_h / halfway.z;
+            fresnel := pow(max(1.0 - v_dot_h, 0.0), 5.0);
+            sum += weight * vec2(1.0 - fresnel, fresnel);
+        }
+    }
+    return vec4(sum / float(data.sample_count), 0.0, 1.0);
+}

@@ -30,7 +30,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
     filtrování okrajů (PCF), stíny lamp
 13. [Průhlednost](13-pruhlednost.md): míchání barev a alfa, předem vynásobená alfa, pořadí kreslení, částice, vyřezané
     textury a alpha to coverage
-14. Úvod do PBR
+14. [Úvod do PBR](14-uvod-do-pbr.md): drsnost a kovovost, zachování energie, mikroplošky, Fresnelův jev, světlo z okolí
+    a krychlové textury, normálové mapy a tangenty
 15. Kreslení řízené GPU
 16. Deferred rendering (nepovinná)
 17. Raytracing (nepovinná)

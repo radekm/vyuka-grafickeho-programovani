@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a9a4a"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a030"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5bb0"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Povrch zblízka</text>
+<path d="M30.0,240.0 L65.5,241.2 L100.9,239.3 L136.4,240.8 L171.8,238.8 L207.3,240.6 L242.7,239.0 L278.2,241.1 L313.6,239.6 L349.1,240.7 L384.5,238.9 L420.0,240.2 L420.0,275.0 L30.0,275.0 z" fill="#dbe7f3" stroke="#8aa9cc" stroke-width="2"/>
+<line x1="28.6" y1="120.1" x2="116.2" y2="236.9" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="118.6" y1="240.1" x2="192.1" y2="158.2" stroke="#3d6fa8" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="135.0" y1="119.8" x2="222.6" y2="236.6" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="225.0" y1="239.8" x2="283.0" y2="146.4" stroke="#3d6fa8" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="241.4" y1="120.2" x2="329.0" y2="237.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="331.4" y1="240.2" x2="402.6" y2="156.4" stroke="#3d6fa8" stroke-width="2" marker-end="url(#ab)"/>
+<text x="225.0" y="300.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Malá drsnost</text>
+<text x="225.0" y="320.0" font-size="13" text-anchor="middle" fill="#222">zrcátka míří skoro stejně, odraz je ostrý</text>
+<path d="M480.0,240.0 L515.5,248.0 L550.9,235.2 L586.4,245.6 L621.8,232.0 L657.3,244.0 L692.7,233.6 L728.2,247.2 L763.6,237.6 L799.1,244.8 L834.5,232.8 L870.0,241.6 L870.0,275.0 L480.0,275.0 z" fill="#dbe7f3" stroke="#8aa9cc" stroke-width="2"/>
+<line x1="478.6" y1="120.4" x2="566.2" y2="237.2" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="568.6" y1="240.4" x2="671.7" y2="202.0" stroke="#3d6fa8" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="585.0" y1="118.8" x2="672.6" y2="235.6" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="675.0" y1="238.8" x2="683.0" y2="129.1" stroke="#3d6fa8" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="691.4" y1="121.2" x2="779.0" y2="238.0" stroke="#e0a030" stroke-width="2" marker-end="url(#ay)"/>
+<line x1="781.4" y1="241.2" x2="876.5" y2="185.9" stroke="#3d6fa8" stroke-width="2" marker-end="url(#ab)"/>
+<text x="675.0" y="300.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Velká drsnost</text>
+<text x="675.0" y="320.0" font-size="13" text-anchor="middle" fill="#222">každé zrcátko míří jinam, odraz se rozprostře</text>
+</svg>

@@ -7,7 +7,7 @@ import "../third_party/no_gfx/gpu"
 Texture_Size :: 256
 Mip_Count :: 9
 
-// Čtvercový obrázek o straně Texture_Size v paměti CPU, složky jsou v sRGB.
+// Čtvercový obrázek o straně Texture_Size v paměti CPU. Obrázky z tohoto souboru mají složky v sRGB.
 Texture_Data :: [][4]u8
 
 // Šachovnice se dvěma políčky na každou stranu.
@@ -54,13 +54,19 @@ make_white_texture :: proc() -> Texture_Data {
 
 // Vytvoří texturu na GPU, zapíše do `cmd_buf` nahrání obrázku i výpočet mipmap a data v paměti CPU uvolní. Arénu
 // `staging` smí volající zrušit, až GPU příkazy dokončí. Před kreslením je potřeba bariéra `.Transfer` → `.All`.
-texture_upload :: proc(cmd_buf: gpu.Command_Buffer, staging: ^gpu.Arena, data: Texture_Data) -> gpu.Texture {
+// Textury, které neobsahují barvy, potřebují formát `.RGBA8_Unorm`.
+texture_upload :: proc(
+    cmd_buf: gpu.Command_Buffer,
+    staging: ^gpu.Arena,
+    data: Texture_Data,
+    format := gpu.Texture_Format.RGBA8_SRGB,
+) -> gpu.Texture {
     texture := gpu.texture_alloc_and_create(
         {
             type = .D2,
             dimensions = {Texture_Size, Texture_Size, 1},
             mip_count = Mip_Count,
-            format = .RGBA8_SRGB,
+            format = format,
             usage = {.Sampled, .Transfer_Src},
         },
     )
