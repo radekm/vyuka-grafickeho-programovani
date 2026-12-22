@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker></defs>
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Stěna bez indexů a s indexy</text>
+<polygon points="70.0,250.0 240.0,250.0 240.0,80.0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="58.0,238.0 228.0,68.0 58.0,68.0" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="70.0" cy="250.0" r="5" fill="#222"/>
+<text x="74.0" y="268.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">0</text>
+<circle cx="240.0" cy="250.0" r="5" fill="#222"/>
+<text x="254.0" y="266.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">1</text>
+<circle cx="240.0" cy="80.0" r="5" fill="#222"/>
+<text x="255.0" y="84.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">2</text>
+<circle cx="58.0" cy="238.0" r="5" fill="#222"/>
+<text x="44.0" y="242.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">3</text>
+<circle cx="228.0" cy="68.0" r="5" fill="#222"/>
+<text x="226.0" y="59.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">4</text>
+<circle cx="58.0" cy="68.0" r="5" fill="#222"/>
+<text x="46.0" y="61.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">5</text>
+<polygon points="520.0,250.0 690.0,250.0 690.0,80.0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="520.0,250.0 690.0,80.0 520.0,80.0" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="520.0" cy="250.0" r="5" fill="#222"/>
+<text x="506.0" y="266.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">0</text>
+<circle cx="690.0" cy="250.0" r="5" fill="#222"/>
+<text x="704.0" y="266.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">1</text>
+<circle cx="690.0" cy="80.0" r="5" fill="#222"/>
+<text x="704.0" y="74.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">2</text>
+<circle cx="520.0" cy="80.0" r="5" fill="#222"/>
+<text x="506.0" y="74.0" font-size="15" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">3</text>
+<rect x="50.0" y="300.0" width="56" height="36" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="78.0" y="322.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V0</text>
+<rect x="106.0" y="300.0" width="56" height="36" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="134.0" y="322.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V1</text>
+<rect x="162.0" y="300.0" width="56" height="36" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="190.0" y="322.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V2</text>
+<rect x="218.0" y="300.0" width="56" height="36" fill="#f6d9a8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="246.0" y="322.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V3</text>
+<rect x="274.0" y="300.0" width="56" height="36" fill="#f6d9a8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="302.0" y="322.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V4</text>
+<rect x="330.0" y="300.0" width="56" height="36" fill="#f6d9a8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="358.0" y="322.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V5</text>
+<text x="218.0" y="360.0" font-size="13" text-anchor="middle" fill="#222">6 vrcholů × 32 B = 192 B</text>
+<text x="710.0" y="95.0" font-size="13" text-anchor="start" fill="#555">vrcholy</text>
+<rect x="710.0" y="105.0" width="42" height="34" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="731.0" y="126.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V0</text>
+<rect x="752.0" y="105.0" width="42" height="34" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="773.0" y="126.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V1</text>
+<rect x="794.0" y="105.0" width="42" height="34" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="815.0" y="126.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V2</text>
+<rect x="836.0" y="105.0" width="42" height="34" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="857.0" y="126.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">V3</text>
+<text x="710.0" y="180.0" font-size="13" text-anchor="start" fill="#555">indexy</text>
+<rect x="710.0" y="190.0" width="28" height="30" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="724.0" y="209.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="738.0" y="190.0" width="28" height="30" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="752.0" y="209.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="766.0" y="190.0" width="28" height="30" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="780.0" y="209.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="794.0" y="190.0" width="28" height="30" fill="#f6d9a8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="808.0" y="209.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="822.0" y="190.0" width="28" height="30" fill="#f6d9a8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="836.0" y="209.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="850.0" y="190.0" width="28" height="30" fill="#f6d9a8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="864.0" y="209.9" font-size="14" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<text x="675.0" y="300.0" font-size="13" text-anchor="middle" fill="#222">4 vrcholy × 32 B + 6 indexů × 4 B = 152 B</text>
+</svg>
