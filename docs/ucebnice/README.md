@@ -15,7 +15,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
    homogenní souřadnice, skládání transformací, poměr stran okna
 5. [Textury](05-textury.md): UV souřadnice, nahrání textury, tabulka textur a samplerů, filtrování, mipmapy,
    adresování, sRGB a lineární barvy
-6. Do 3D
+6. [Do 3D](06-do-3d.md): matice 4×4, kamera, perspektiva, ořezání, hloubkový buffer, odvrácené stěny, anizotropní
+   filtrování
 7. Sítě a indexy
 8. Osvětlení
 9. Mnoho objektů

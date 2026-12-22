@@ -1,0 +1,67 @@
+// Shadery ke kapitole 6. Struktury `Vertex`, `Frame_Data` a `Object_Data` musí mít v main.odin stejné položky ve
+// stejném pořadí a na stejných místech v paměti.
+
+Vertex :: struct
+{
+    pos: vec3,
+    uv: vec2,
+    // Osvětlení zatím neumíme, jas stěn krychle jsme určili napevno. Díky němu jsou vidět hrany.
+    brightness: float,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    // Místo barvy kreslit obsah hloubkového bufferu.
+    show_depth: bool,
+}
+
+Object_Data :: struct
+{
+    model: mat4,
+    verts: []Vertex,
+    frame: ^Frame_Data,
+    color: vec3,
+    texture_index: texture_id,
+    sampler_index: sampler_id,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+    color: vec3 @io(1),
+    // Složky z a w polohy v clip space, ze kterých si fragment shader spočítá hloubku.
+    clip_zw: vec2 @io(2),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, obj: ^Object_Data @data) -> Vert_Output
+{
+    vertex := obj.verts[vert_id];
+
+    world_pos := obj.model * vec4(vertex.pos, 1.0);
+    clip_pos := obj.frame.world_to_clip * world_pos;
+
+    out: Vert_Output;
+    // Složkou w tady nedělíme, to udělá GPU po ořezání trojúhelníku.
+    out.pos = clip_pos;
+    out.uv = vertex.uv;
+    out.color = obj.color * vertex.brightness;
+    out.clip_zw = clip_pos.zw;
+    return out;
+}
+
+frag :: #fragment (input: Vert_Output, obj: ^Object_Data @data) -> vec4 @io(0)
+{
+    if obj.frame.show_depth
+    {
+        // Stejné dělení, jaké provede GPU, když počítá hloubku pro hloubkový buffer. Hloubka je většinou velmi malé
+        // číslo, proto ji zesvětlíme.
+        depth := input.clip_zw.x / input.clip_zw.y * 5.0;
+        return vec4(depth, depth, depth, 1.0);
+    }
+
+    texel := texture_sample(obj.texture_index, obj.sampler_index, input.uv);
+    return vec4(texel.rgb * input.color, 1.0);
+}
