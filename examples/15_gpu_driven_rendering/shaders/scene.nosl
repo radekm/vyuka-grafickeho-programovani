@@ -1,0 +1,258 @@
+// Shadery ke kapitole 15. Struktura `Vertex` musí odpovídat struktuře v common/meshes.odin, ostatní struktury kromě
+// `Vert_Output` strukturám v main.odin.
+
+// Jeden strom, kámen nebo trs trávy, stejně jako v kapitole 9.
+Instance :: struct
+{
+    pos: vec3,
+    // Otočení kolem svislé osy.
+    yaw: float,
+    scale: float,
+    // Kolikrát je instance světlejší než barva v `Draw`.
+    tint: float,
+}
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    // U trávy je v = 0 na špičce stébla a v = 1 u země. Ostatní sítě mají UV nulové.
+    uv: vec2,
+}
+
+Frame_Data :: struct
+{
+    // Matice projection * view.
+    world_to_clip: mat4,
+    // Směr od scény ke slunci, má délku 1.
+    to_sun: vec3,
+    sun_color: vec3,
+    ambient: vec3,
+    // Čas animace v sekundách.
+    time: float,
+    // Obarví instance podle úrovně detailu.
+    show_lods: bool,
+}
+
+// Jedno kreslení, tedy viditelné instance jedné skupiny v jedné úrovni detailu.
+Draw :: struct
+{
+    // Prvních pět položek je `gpu.Draw_Indexed_Indirect_Command`. Položku `instance_count` zapisuje `sum_chunks`.
+    index_count: uint,
+    instance_count: uint,
+    first_index: uint,
+    vertex_offset: int,
+    first_instance: uint,
+    // O kolik metrů vítr vychýlí bod ve výšce 1 metr.
+    sway: float,
+    frame: ^Frame_Data,
+    verts: []Vertex,
+    // Všechny instance skupiny.
+    instances: []Instance,
+    // Pořadí viditelných instancí v poli `instances`.
+    visible: []uint,
+    color: vec3,
+    group_index: uint,
+    lod: uint,
+}
+
+// Pohled, podle kterého se vybírá.
+Cull_View :: struct
+{
+    // Pět rovin: levý, pravý, dolní, horní a blízký okraj záběru. Normála v `xyz` má délku 1 a míří dovnitř, takže
+    // `dot(xyz, bod) + w` je vzdálenost bodu od roviny, venku záporná.
+    planes: []vec4,
+    camera_pos: vec3,
+    // Vybírá jen instance v záběru.
+    cull_frustum: bool,
+    // Volí úroveň detailu podle vzdálenosti a vynechává příliš vzdálené instance.
+    select_lod: bool,
+}
+
+// Skupina instancí se stejnými sítěmi. Její instance jsou rozdělené na kousky po `chunk_size`, každý zpracuje jedno
+// vlákno.
+Cull_Group :: struct
+{
+    view: ^Cull_View,
+    instances: []Instance,
+    // Pro každý kousek tři čísla, jedno na úroveň detailu. Po `count_visible` je to počet vybraných instancí v kousku,
+    // po `sum_chunks` místo v seznamu, na které patří první z nich.
+    chunks: mut[] uint,
+    // Pro každou úroveň detailu jeden seznam s místem pro `list_capacity` čísel.
+    visible: mut[] uint,
+    draws: mut[] Draw,
+    instance_count: uint,
+    chunk_size: uint,
+    chunk_count: uint,
+    list_capacity: uint,
+    draw_count: uint,
+    group_index: uint,
+    // Koule, do které se vejde instance s měřítkem 1. Její střed je v této výšce nad zemí.
+    center_height: float,
+    radius: float,
+    // O kolik metrů může instance vyčnívat kvůli větru.
+    margin: float,
+    // Do jaké vzdálenosti se používá která úroveň detailu, platí pro měřítko 1. Za poslední se nekreslí nic.
+    lod_distances: []float,
+}
+
+// Úroveň detailu, ve které se má instance nakreslit, nebo -1, když se kreslit nemá.
+select_instance :: (group: ^Cull_Group, index: uint) -> int
+{
+    view := group.view;
+    instance := group.instances[index];
+    center := instance.pos + vec3(0.0, group.center_height * instance.scale, 0.0);
+
+    if view.cull_frustum
+    {
+        radius := group.radius * instance.scale + group.margin;
+        for i := 0; i < 5; i += 1
+        {
+            if dot(view.planes[i].xyz, center) + view.planes[i].w < -radius
+            {
+                return -1;
+            }
+        }
+    }
+
+    if !view.select_lod
+    {
+        return 0;
+    }
+    distance := length(center - view.camera_pos) / instance.scale;
+    for lod := 0; lod < 3; lod += 1
+    {
+        if distance < group.lod_distances[lod]
+        {
+            return lod;
+        }
+    }
+    return -1;
+}
+
+// 1. průchod: každé vlákno spočítá, kolik instancí ze svého kousku se bude kreslit.
+count_visible :: #compute (id: uvec3 @global_invocation_id, group: ^Cull_Group @data)
+{
+    if id.x >= group.chunk_count
+    {
+        return;
+    }
+
+    counts: [3]uint;
+    first := id.x * group.chunk_size;
+    for i := first; i < first + group.chunk_size && i < group.instance_count; i += 1
+    {
+        lod := select_instance(group, i);
+        if lod >= 0
+        {
+            counts[lod] += 1;
+        }
+    }
+
+    for lod := 0; lod < 3; lod += 1
+    {
+        group.chunks[3 * id.x + uint(lod)] = counts[lod];
+    }
+}
+
+// 2. průchod: jediné vlákno sečte počty. Každému kousku tak určí místo v seznamech a kreslením počet instancí.
+sum_chunks :: #compute (group: ^Cull_Group @data)
+{
+    totals: [3]uint;
+    for i := uint(0); i < group.chunk_count; i += 1
+    {
+        for lod := 0; lod < 3; lod += 1
+        {
+            count := group.chunks[3 * i + uint(lod)];
+            group.chunks[3 * i + uint(lod)] = totals[lod];
+            totals[lod] += count;
+        }
+    }
+
+    for i := uint(0); i < group.draw_count; i += 1
+    {
+        if group.draws[i].group_index == group.group_index
+        {
+            group.draws[i].instance_count = totals[group.draws[i].lod];
+        }
+    }
+}
+
+// 3. průchod: každé vlákno zapíše vybrané instance ze svého kousku na místo, které patří jen jemu.
+write_visible :: #compute (id: uvec3 @global_invocation_id, group: ^Cull_Group @data)
+{
+    if id.x >= group.chunk_count
+    {
+        return;
+    }
+
+    next: [3]uint;
+    for lod := 0; lod < 3; lod += 1
+    {
+        next[lod] = group.chunks[3 * id.x + uint(lod)];
+    }
+
+    first := id.x * group.chunk_size;
+    for i := first; i < first + group.chunk_size && i < group.instance_count; i += 1
+    {
+        lod := select_instance(group, i);
+        if lod >= 0
+        {
+            group.visible[uint(lod) * group.list_capacity + next[lod]] = i;
+            next[lod] += 1;
+        }
+    }
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    normal: vec3 @io(0),
+    color: vec3 @io(1),
+}
+
+// Od shaderu z kapitoly 9 se liší jen tím, že instanci najde přes seznam `visible`, a obarvením úrovní detailu.
+vert :: #vertex (vert_id: uint @vert_id, instance_id: uint @instance_id, draw_id: uint @draw_id, draws: []Draw @data)
+    -> Vert_Output
+{
+    draw := draws[draw_id];
+    vertex := draw.verts[vert_id];
+    instance := draw.instances[draw.visible[instance_id]];
+
+    s := sin(instance.yaw);
+    c := cos(instance.yaw);
+    local := vertex.pos * instance.scale;
+    world_pos := instance.pos + vec3(c * local.x + s * local.z, local.y, c * local.z - s * local.x);
+    n := vertex.normal;
+    normal := vec3(c * n.x + s * n.z, n.y, c * n.z - s * n.x);
+
+    phase := 0.35 * instance.pos.x + 0.2 * instance.pos.z;
+    wind := 0.6 + sin(1.6 * draw.frame.time - phase) + 0.3 * sin(4.3 * draw.frame.time - 5.0 * phase);
+    world_pos.x += draw.sway * local.y * local.y * wind;
+
+    color := draw.color;
+    if draw.frame.show_lods && draw.group_index > 0
+    {
+        color = vec3(0.6, 0.08, 0.04);
+        if draw.lod == 1
+        {
+            color = vec3(0.6, 0.4, 0.03);
+        }
+        if draw.lod == 2
+        {
+            color = vec3(0.05, 0.2, 0.6);
+        }
+    }
+
+    out: Vert_Output;
+    out.pos = draw.frame.world_to_clip * vec4(world_pos, 1.0);
+    out.normal = normal;
+    out.color = color * instance.tint * (1.0 - 0.65 * vertex.uv.y);
+    return out;
+}
+
+frag :: #fragment (input: Vert_Output, frame: ^Frame_Data @data) -> vec4 @io(0)
+{
+    n_dot_l := max(dot(normalize(input.normal), frame.to_sun), 0.0);
+    return vec4(input.color * (frame.ambient + frame.sun_color * n_dot_l), 1.0);
+}
