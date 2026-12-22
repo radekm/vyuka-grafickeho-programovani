@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a030"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5bb0"/></marker></defs>
+<rect width="900" height="370" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Světlo z lampy se rozkládá na čím dál větší plochu</text>
+<circle cx="90" cy="180" r="9" fill="#e0a030"/>
+<line x1="90.0" y1="180.0" x2="684.0" y2="120.0" stroke="#e0a030" stroke-width="1.2"/>
+<line x1="90.0" y1="180.0" x2="816.0" y2="36.0" stroke="#e0a030" stroke-width="1.2"/>
+<line x1="90.0" y1="180.0" x2="816.0" y2="240.0" stroke="#e0a030" stroke-width="1.2"/>
+<line x1="90.0" y1="180.0" x2="684.0" y2="324.0" stroke="#e0a030" stroke-width="1.2"/>
+<polygon points="288.0,228.0 332.0,200.0 332.0,132.0 288.0,160.0" fill="#f7e3b5" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="305.0" y="350.0" font-size="13" text-anchor="middle" fill="#222">1 m: plocha 1, světlo 1</text>
+<polygon points="486.0,276.0 530.0,248.0 530.0,180.0 486.0,208.0" fill="#faeed3" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="486.0,208.0 530.0,180.0 530.0,112.0 486.0,140.0" fill="#faeed3" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="530.0,248.0 574.0,220.0 574.0,152.0 530.0,180.0" fill="#faeed3" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="530.0,180.0 574.0,152.0 574.0,84.0 530.0,112.0" fill="#faeed3" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="525.0" y="350.0" font-size="13" text-anchor="middle" fill="#222">2 m: plocha 4, světlo 1/4</text>
+<polygon points="684.0,324.0 728.0,296.0 728.0,228.0 684.0,256.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="684.0,256.0 728.0,228.0 728.0,160.0 684.0,188.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="684.0,188.0 728.0,160.0 728.0,92.0 684.0,120.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="728.0,296.0 772.0,268.0 772.0,200.0 728.0,228.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="728.0,228.0 772.0,200.0 772.0,132.0 728.0,160.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="728.0,160.0 772.0,132.0 772.0,64.0 728.0,92.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="772.0,268.0 816.0,240.0 816.0,172.0 772.0,200.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="772.0,200.0 816.0,172.0 816.0,104.0 772.0,132.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="772.0,132.0 816.0,104.0 816.0,36.0 772.0,64.0" fill="#fdf8ec" stroke="#3d6fa8" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="735.0" y="350.0" font-size="13" text-anchor="middle" fill="#222">3 m: plocha 9, světlo 1/9</text>
+</svg>

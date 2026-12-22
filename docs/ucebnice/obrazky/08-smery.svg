@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a030"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5bb0"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Směry při výpočtu lesku</text>
+<line x1="40.0" y1="283.0" x2="420.0" y2="283.0" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="230.0" y1="280.0" x2="230.0" y2="115.0" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="230.0" y="103.0" font-size="15" text-anchor="middle" fill="#3d6fa8" font-weight="bold">N</text>
+<line x1="230.0" y1="280.0" x2="103.6" y2="173.9" stroke="#e0a030" stroke-width="2.5" marker-end="url(#ay)"/>
+<text x="90.6" y="168.0" font-size="15" text-anchor="middle" fill="#e0a030" font-weight="bold">L</text>
+<line x1="230.0" y1="280.0" x2="385.0" y2="223.6" stroke="#444" stroke-width="2.5" marker-end="url(#ak)"/>
+<text x="401.0" y="222.8" font-size="15" text-anchor="middle" fill="#444" font-weight="bold">V</text>
+<line x1="230.0" y1="280.0" x2="258.7" y2="117.5" stroke="#5cb85c" stroke-width="2.5" marker-end="url(#ag)"/>
+<text x="261.6" y="105.8" font-size="15" text-anchor="middle" fill="#5cb85c" font-weight="bold">H</text>
+<path d="M251.7,156.9 A125,125 0 0 0 230.0,155.0" fill="none" stroke="#5cb85c" stroke-width="1.5"/>
+<text x="242.0" y="146.5" font-size="14" text-anchor="middle" fill="#4a9a4a">β</text>
+<text x="230.0" y="320.0" font-size="13" text-anchor="middle" fill="#222">Blinn–Phong: úhel mezi normálou N a půlicím směrem H</text>
+<line x1="490.0" y1="283.0" x2="870.0" y2="283.0" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="680.0" y1="280.0" x2="680.0" y2="115.0" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="680.0" y="103.0" font-size="15" text-anchor="middle" fill="#3d6fa8" font-weight="bold">N</text>
+<line x1="680.0" y1="280.0" x2="553.6" y2="173.9" stroke="#e0a030" stroke-width="2.5" marker-end="url(#ay)"/>
+<text x="540.6" y="168.0" font-size="15" text-anchor="middle" fill="#e0a030" font-weight="bold">L</text>
+<line x1="680.0" y1="280.0" x2="835.0" y2="223.6" stroke="#444" stroke-width="2.5" marker-end="url(#ak)"/>
+<text x="851.0" y="222.8" font-size="15" text-anchor="middle" fill="#444" font-weight="bold">V</text>
+<line x1="680.0" y1="280.0" x2="806.4" y2="173.9" stroke="#d9534f" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="819.4" y="168.0" font-size="15" text-anchor="middle" fill="#d9534f" font-weight="bold">R</text>
+<path d="M783.4,242.4 A110,110 0 0 0 764.3,209.3" fill="none" stroke="#d9534f" stroke-width="1.5"/>
+<text x="788.3" y="221.5" font-size="14" text-anchor="middle" fill="#d9534f">α</text>
+<text x="680.0" y="320.0" font-size="13" text-anchor="middle" fill="#222">Phong: úhel mezi odrazem R a kamerou V</text>
+</svg>

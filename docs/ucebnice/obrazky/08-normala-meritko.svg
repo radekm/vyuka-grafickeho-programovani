@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a030"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5bb0"/></marker></defs>
+<rect width="900" height="350" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Normála při natažení ve směru x na dvojnásobek</text>
+<path d="M40,230 A70,70 0 0 1 180,230 Z" fill="#d6e4f3" stroke="#3d6fa8" stroke-width="1.5"/>
+<line x1="110.0" y1="131.0" x2="209.0" y2="230.0" stroke="#444" stroke-width="2"/>
+<line x1="159.5" y1="180.5" x2="219.6" y2="120.4" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<circle cx="159.5" cy="180.5" r="4" fill="#222"/>
+<text x="110.0" y="265.0" font-size="13" text-anchor="middle" fill="#222">před natažením</text>
+<text x="110.0" y="287.0" font-size="12" text-anchor="middle" fill="#3d6fa8" font-family="Menlo, Consolas, monospace">N = (1, 1)</text>
+<path d="M230,230 A140,70 0 0 1 510,230 Z" fill="#d6e4f3" stroke="#3d6fa8" stroke-width="1.5"/>
+<line x1="406.4" y1="149.2" x2="531.6" y2="211.8" stroke="#444" stroke-width="2"/>
+<line x1="469.0" y1="180.5" x2="545.0" y2="142.5" stroke="#d9534f" stroke-width="2.5" marker-end="url(#ar)"/>
+<circle cx="469.0" cy="180.5" r="4" fill="#222"/>
+<text x="370.0" y="265.0" font-size="13" text-anchor="middle" fill="#222">chybně: normála se natáhla také</text>
+<text x="370.0" y="287.0" font-size="12" text-anchor="middle" fill="#d9534f" font-family="Menlo, Consolas, monospace">N = (2, 1)</text>
+<path d="M560,230 A140,70 0 0 1 840,230 Z" fill="#d6e4f3" stroke="#3d6fa8" stroke-width="1.5"/>
+<line x1="736.4" y1="149.2" x2="861.6" y2="211.8" stroke="#444" stroke-width="2"/>
+<line x1="799.0" y1="180.5" x2="837.0" y2="104.5" stroke="#5cb85c" stroke-width="2.5" marker-end="url(#ag)"/>
+<circle cx="799.0" cy="180.5" r="4" fill="#222"/>
+<text x="700.0" y="265.0" font-size="13" text-anchor="middle" fill="#222">správně</text>
+<text x="700.0" y="287.0" font-size="12" text-anchor="middle" fill="#4a9a4a" font-family="Menlo, Consolas, monospace">N = (1/2, 1)</text>
+<text x="450.0" y="325.0" font-size="13" text-anchor="middle" fill="#222">Černá úsečka je tečna povrchu: před natažením (1, −1), po něm (2, −1). Normála na ni musí být kolmá.</text>
+</svg>
