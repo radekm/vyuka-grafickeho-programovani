@@ -1,7 +1,7 @@
 // Program ke kapitole 17: místnost s jednou lampou, jejíž obraz spočítá path tracer v compute shaderu. Každý snímek
 // přidá do každého pixelu jeden náhodný vzorek a průměr se postupně čistí, dokud se kamera nepohne. Kamera se ovládá
-// stejně jako v předchozích kapitolách. Klávesy 1 až 3 přepínají režim, J a K mění nejvyšší počet odrazů. Escape
-// uvolní myš, a když je myš volná, program ukončí.
+// stejně jako v předchozích kapitolách. Klávesy 1 až 3 přepínají režim, J a K mění nejvyšší počet odrazů a H
+// zapíná hardwarový raytracing, pokud ho GPU umí. Escape uvolní myš, a když je myš volná, program ukončí.
 package main
 
 import "core:fmt"
@@ -58,6 +58,10 @@ Sampler_Id :: enum u32 {
     Repeat,
 }
 
+Bvh_Id :: enum u32 {
+    Scene,
+}
+
 // Následující struktury musí odpovídat stejnojmenným strukturám v shaders/path_tracer.nosl, kde jsou i popsané.
 Material :: struct {
     color: [3]f32,
@@ -111,6 +115,12 @@ Frame_Data :: struct {
     sample_count: u32,
     mode: Mode,
     max_bounces: u32,
+}
+
+// Struktura ze shaders/hardware.nosl.
+Hardware_Data :: struct {
+    frame: rawptr,
+    scene_bvh: Bvh_Id,
 }
 
 Mesh_Id :: enum {
@@ -315,6 +325,20 @@ main :: proc() {
     present_frag_shader := gpu.shader_create(#load("shaders/present.frag.spv", []u32), .Fragment)
     defer gpu.shader_destroy(present_frag_shader)
 
+    // Shader s raytracingem smíme vytvořit, jen když ho GPU podporuje.
+    has_hardware := .Raytracing in gpu.features_available()
+    hardware_shader: gpu.Shader
+    if has_hardware {
+        hardware_shader = gpu.shader_create_compute(
+            #load("shaders/hardware.hardware.spv", []u32),
+            Group_Size,
+            Group_Size,
+        )
+    }
+    defer if has_hardware {
+        gpu.shader_destroy(hardware_shader)
+    }
+
     // 2. Scéna. Místnost je 8 metrů široká, 8 hluboká a 4 vysoká, směrem ke kameře je otevřená.
     lamp_corner := [3]f32{-1, 3.98, -2}
     lamp_edge1 := [3]f32{2, 0, 0}
@@ -459,6 +483,60 @@ main :: proc() {
     }
 
     gpu.cmd_barrier(upload_cmd_buf, .Transfer, .All)
+
+    // 5. Hardwarový raytracing má vlastní BVH, kterou postaví ovladač. BLAS obsahuje trojúhelníky, TLAS instance BLAS.
+    // Naše scéna je jediný BLAS s jedinou instancí. Indexy už jsou přeskládané, takže čísla trojúhelníků odpovídají
+    // poli `triangles`.
+    blas, tlas: gpu.BVH
+    build_scratch: gpu.Arena
+    if has_hardware {
+        blas_info := gpu.BLAS_Info {
+            hint = .Prefer_Fast_Trace,
+            shapes = {
+                gpu.BVH_Mesh_Info {
+                    opacity = .Fully_Opaque,
+                    vertex_stride = size_of(common.Vertex),
+                    max_vertex = u32(len(scene_mesh.verts.cpu)) - 1,
+                    tri_count = u32(triangle_count),
+                },
+            },
+        }
+        tlas_info := gpu.TLAS_Info {
+            hint = .Prefer_Fast_Trace,
+            instance_count = 1,
+        }
+        blas = gpu.bvh_alloc_and_create(blas_info)
+        tlas = gpu.bvh_alloc_and_create(tlas_info)
+
+        // Pracovní paměť potřebuje GPU jen během stavby.
+        build_scratch = gpu.arena_create(16 * 1024 * 1024, .GPU)
+        blas_scratch := gpu.bvh_alloc_build_scratch_buffer(&build_scratch, blas_info)
+        tlas_scratch := gpu.bvh_alloc_build_scratch_buffer(&build_scratch, tlas_info)
+
+        instances := gpu.arena_alloc(&staging, gpu.BVH_Instance)
+        instances.cpu^ = {
+            // Řádky matice 3 × 4. Trojúhelníky už ve světě jsou, a tak stačí jednotková matice.
+            transform = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0},
+            mask = 0xff,
+            blas_root = gpu.bvh_root_ptr(blas),
+        }
+
+        gpu.cmd_build_blas(
+            upload_cmd_buf,
+            blas,
+            blas_scratch,
+            {gpu.BVH_Mesh{verts = scene_mesh.verts.gpu.ptr, indices = scene_mesh.indices.gpu.ptr}},
+        )
+        // TLAS potřebuje hotový BLAS.
+        gpu.cmd_barrier(upload_cmd_buf, .Build_BVH, .Build_BVH, {.BVHs})
+        gpu.cmd_build_tlas(upload_cmd_buf, tlas, tlas_scratch, instances)
+        gpu.cmd_barrier(upload_cmd_buf, .Build_BVH, .Compute, {.BVHs})
+    }
+    defer if has_hardware {
+        gpu.bvh_free_and_destroy(tlas)
+        gpu.bvh_free_and_destroy(blas)
+    }
+
     upload_sem := gpu.semaphore_create(0)
     defer gpu.semaphore_destroy(upload_sem)
     gpu.cmd_add_signal_semaphore(upload_cmd_buf, upload_sem, 1)
@@ -477,10 +555,17 @@ main :: proc() {
     }
     gpu.descriptor_heap_set_samplers(heap, 0, slice.enumerated_array(&samplers))
 
+    if has_hardware {
+        gpu.descriptor_heap_set_bvhs(heap, u32(Bvh_Id.Scene), {tlas})
+    }
+
     gpu.semaphore_wait(upload_sem, 1)
     gpu.arena_destroy(&staging)
+    if has_hardware {
+        gpu.arena_destroy(&build_scratch)
+    }
 
-    // 5. Součty vzorků, jeden na pixel. Vytvoříme je až ve smyčce podle rozměrů obrázku swapchainu.
+    // 6. Součty vzorků, jeden na pixel. Vytvoříme je až ve smyčce podle rozměrů obrázku swapchainu.
     sums: gpu.slice_t([3]f32)
     sums_size: [2]u32
     defer if sums_size != {} {
@@ -506,6 +591,7 @@ main :: proc() {
     swapchain_size: [2]i32
     mode := Mode.Path_Tracing
     max_bounces := 8
+    use_hardware := false
     // Kolik vzorků je v součtech. Změna kamery nebo nastavení počet vynuluje.
     sample_count := 0
     last_ticks := sdl.GetTicksNS()
@@ -514,7 +600,7 @@ main :: proc() {
     title_ticks := last_ticks
     title_frames := 0
 
-    // 6. Smyčka snímků.
+    // 7. Smyčka snímků.
     main_loop: for {
         free_all(context.temp_allocator)
 
@@ -528,7 +614,7 @@ main :: proc() {
                     fmt.eprintfln("Cannot capture the mouse: %v", sdl.GetError())
                 }
             case .KEY_DOWN:
-                last_mode, last_max_bounces := mode, max_bounces
+                last_mode, last_max_bounces, last_use_hardware := mode, max_bounces, use_hardware
                 switch event.key.key {
                 case sdl.K_ESCAPE:
                     if !sdl.GetWindowRelativeMouseMode(window) {
@@ -541,12 +627,16 @@ main :: proc() {
                     mode = .No_Shadow_Rays
                 case sdl.K_3:
                     mode = .Bvh_Cost
+                case sdl.K_H:
+                    if !event.key.repeat {
+                        use_hardware = has_hardware && !use_hardware
+                    }
                 case sdl.K_J:
                     max_bounces = max(max_bounces - 1, 0)
                 case sdl.K_K:
                     max_bounces = min(max_bounces + 1, Bounce_Limit)
                 }
-                if mode != last_mode || max_bounces != last_max_bounces {
+                if mode != last_mode || max_bounces != last_max_bounces || use_hardware != last_use_hardware {
                     sample_count = 0
                 }
             }
@@ -599,7 +689,7 @@ main :: proc() {
             sample_count = 0
         }
 
-        // 7. Data snímku.
+        // 8. Data snímku.
         add_sample := sample_count < Max_Samples
         sample_index := sample_count
         if add_sample {
@@ -639,16 +729,27 @@ main :: proc() {
         cmd_buf := gpu.commands_begin(.Main)
         gpu.cmd_set_desc_heap(cmd_buf, heap)
 
-        // 8. Jeden vzorek pro každý pixel. Součty jsou jen jedny, předchozí snímek je musí nejdřív dopsat i přečíst.
+        // 9. Jeden vzorek pro každý pixel. Součty jsou jen jedny, předchozí snímek je musí nejdřív dopsat i přečíst.
         if add_sample {
             gpu.cmd_barrier(cmd_buf, .All, .Compute)
-            gpu.cmd_set_compute_shader(cmd_buf, software_shader)
             groups := (sums_size + Group_Size - 1) / Group_Size
-            gpu.cmd_dispatch(cmd_buf, frame_data, groups.x, groups.y)
+            // Počet navštívených uzlů hardware neprozradí.
+            if use_hardware && mode != .Bvh_Cost {
+                hardware_data := gpu.arena_alloc(frame_arena, Hardware_Data)
+                hardware_data.cpu^ = {
+                    frame = frame_data.gpu.ptr,
+                    scene_bvh = .Scene,
+                }
+                gpu.cmd_set_compute_shader(cmd_buf, hardware_shader)
+                gpu.cmd_dispatch(cmd_buf, hardware_data, groups.x, groups.y)
+            } else {
+                gpu.cmd_set_compute_shader(cmd_buf, software_shader)
+                gpu.cmd_dispatch(cmd_buf, frame_data, groups.x, groups.y)
+            }
             gpu.cmd_barrier(cmd_buf, .Compute, .Fragment_Shader)
         }
 
-        // 9. Průměr vzorků s tone mappingem do okna.
+        // 10. Průměr vzorků s tone mappingem do okna.
         gpu.cmd_begin_render_pass(
             cmd_buf,
             {color_attachments = {{texture = swapchain_image, load_op = .Dont_Care}}},
@@ -666,11 +767,16 @@ main :: proc() {
         title_frames += 1
         title_time := f64(sdl.GetTicksNS() - title_ticks) / 1e9
         if title_time >= Title_Interval {
+            tracer := "software only"
+            if has_hardware {
+                tracer = use_hardware && mode != .Bvh_Cost ? "hardware (H)" : "software (H)"
+            }
             title := fmt.ctprintf(
-                "Raytracing - %v: %v (1-3), %v bounces (J/K), %v samples, %.0f FPS",
+                "Raytracing - %v: %v (1-3), %v bounces (J/K), %v, %v samples, %.0f FPS",
                 int(mode) + 1,
                 Mode_Names[mode],
                 max_bounces,
+                tracer,
                 sample_count,
                 f64(title_frames) / title_time,
             )
