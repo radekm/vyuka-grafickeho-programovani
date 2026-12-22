@@ -72,6 +72,41 @@ export VK_DRIVER_FILES="/opt/homebrew/opt/mesa/share/vulkan/icd.d/kosmickrisp_me
 
 Build skript i příklady počítají s Homebrew ve výchozím umístění `/opt/homebrew`.
 
+### 5. Starší vrstva shader_object (dočasné řešení)
+
+S vrstvou z Homebrew padají na `Segmentation fault` všechny programy, které v shaderu čtou texturu, tedy příklady od
+kapitoly 5. Vrstva `VK_LAYER_KHRONOS_shader_object` od verze 1.4.350 předává ovladači ke každému shaderu tabulku
+mapování descriptorů, i když je prázdná. KosmicKrisp v ní při čtení textury hledá sampler, nic nenajde a sáhne na
+nulový ukazatel. V prosinci 2026 (Mesa 26.3.3, vrstva 1.4.370) chyba ještě nebyla opravená, její stav najdete
+v [hlášení #16992](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16992).
+
+Verze vrstvy 1.4.341.0 prázdnou tabulku neposílá. Přeložíme ji vedle, balíčky z Homebrew zůstanou beze změny:
+
+```sh
+brew install cmake
+cd ~
+git clone --depth 1 --branch vulkan-sdk-1.4.341.0 https://github.com/KhronosGroup/Vulkan-ExtensionLayer
+cd Vulkan-ExtensionLayer
+cmake -S . -B build -DUPDATE_DEPS=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF
+cmake --build build --target VkLayer_khronos_shader_object
+```
+
+Přidejte do `~/.zshrc` a otevřete nový terminál:
+
+```sh
+export VK_ADD_LAYER_PATH="$HOME/Vulkan-ExtensionLayer/build/layers"
+```
+
+Vulkan loader v tomto adresáři hledá vrstvy dřív než v Homebrew, takže použije starší verzi.
+
+Jestli je chyba už opravená, zjistíte po aktualizaci Homebrew spuštěním bez této proměnné:
+
+```sh
+env -u VK_ADD_LAYER_PATH build/05_textures
+```
+
+Když program nespadne, smažte řádek z `~/.zshrc` i adresář `~/Vulkan-ExtensionLayer`.
+
 ## Linux
 
 1. Odin: archiv `odin-linux-amd64-dev-2026-12` z [vydání Odinu](https://github.com/odin-lang/Odin/releases),
@@ -119,6 +154,7 @@ při chybách nedostanete podrobné hlášky. Na macOS je dodává balíček `vu
   macOS nenašlo knihovnu z Homebrew, není nastavená `DYLD_FALLBACK_LIBRARY_PATH` (krok 4).
 - **`missing the following critical Vulkan extensions: VK_EXT_shader_object`**: chybí balíček
   `vulkan-extensionlayer` (krok 3).
+- **`Segmentation fault`** na macOS u příkladů od kapitoly 5: chybí starší vrstva shader_object (krok 5).
 - **`library 'SDL3' not found`**: chybí balíček `sdl3`.
 - **`gpu.init failed`** s jinou hláškou: ovladač nepodporuje Vulkan 1.3 nebo se nenačetl vůbec. Na macOS
   zkontrolujte, že se používá KosmicKrisp (krok 4). Pomůže výpis `vulkaninfo --summary`.
