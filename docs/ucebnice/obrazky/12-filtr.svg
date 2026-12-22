@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="350" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Nejdřív porovnat, pak průměrovat</text>
+<text x="131.0" y="75.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">hloubky v mapě</text>
+<rect x="50.0" y="95.0" width="54.0" height="54.0" fill="#dfe8f5" stroke="#999" stroke-width="1.2"/>
+<text x="77.0" y="128.0" font-size="17" text-anchor="middle" fill="#222">0,5</text>
+<rect x="104.0" y="95.0" width="54.0" height="54.0" fill="#dfe8f5" stroke="#999" stroke-width="1.2"/>
+<text x="131.0" y="128.0" font-size="17" text-anchor="middle" fill="#222">0,5</text>
+<rect x="158.0" y="95.0" width="54.0" height="54.0" fill="#9dbbe6" stroke="#999" stroke-width="1.2"/>
+<text x="185.0" y="128.0" font-size="17" text-anchor="middle" fill="#222">0,8</text>
+<rect x="50.0" y="149.0" width="54.0" height="54.0" fill="#dfe8f5" stroke="#999" stroke-width="1.2"/>
+<text x="77.0" y="182.0" font-size="17" text-anchor="middle" fill="#222">0,5</text>
+<rect x="104.0" y="149.0" width="54.0" height="54.0" fill="#9dbbe6" stroke="#999" stroke-width="1.2"/>
+<text x="131.0" y="182.0" font-size="17" text-anchor="middle" fill="#222">0,8</text>
+<rect x="158.0" y="149.0" width="54.0" height="54.0" fill="#9dbbe6" stroke="#999" stroke-width="1.2"/>
+<text x="185.0" y="182.0" font-size="17" text-anchor="middle" fill="#222">0,8</text>
+<rect x="50.0" y="203.0" width="54.0" height="54.0" fill="#dfe8f5" stroke="#999" stroke-width="1.2"/>
+<text x="77.0" y="236.0" font-size="17" text-anchor="middle" fill="#222">0,5</text>
+<rect x="104.0" y="203.0" width="54.0" height="54.0" fill="#9dbbe6" stroke="#999" stroke-width="1.2"/>
+<text x="131.0" y="236.0" font-size="17" text-anchor="middle" fill="#222">0,8</text>
+<rect x="158.0" y="203.0" width="54.0" height="54.0" fill="#9dbbe6" stroke="#999" stroke-width="1.2"/>
+<text x="185.0" y="236.0" font-size="17" text-anchor="middle" fill="#222">0,8</text>
+<text x="131.0" y="285.0" font-size="14" text-anchor="middle" fill="#222">náš bod má hloubku 0,5</text>
+<line x1="225.0" y1="176.0" x2="300.0" y2="176.0" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+<text x="262.0" y="164.0" font-size="13" text-anchor="middle" fill="#222">0,5 ≥ mapa?</text>
+<text x="394.0" y="75.0" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">výsledky porovnání</text>
+<rect x="313.0" y="95.0" width="54.0" height="54.0" fill="#fbe3b3" stroke="#999" stroke-width="1.2"/>
+<text x="340.0" y="128.0" font-size="17" text-anchor="middle" fill="#222">1</text>
+<rect x="367.0" y="95.0" width="54.0" height="54.0" fill="#fbe3b3" stroke="#999" stroke-width="1.2"/>
+<text x="394.0" y="128.0" font-size="17" text-anchor="middle" fill="#222">1</text>
+<rect x="421.0" y="95.0" width="54.0" height="54.0" fill="#8a8a8a" stroke="#999" stroke-width="1.2"/>
+<text x="448.0" y="128.0" font-size="17" text-anchor="middle" fill="#222">0</text>
+<rect x="313.0" y="149.0" width="54.0" height="54.0" fill="#fbe3b3" stroke="#999" stroke-width="1.2"/>
+<text x="340.0" y="182.0" font-size="17" text-anchor="middle" fill="#222">1</text>
+<rect x="367.0" y="149.0" width="54.0" height="54.0" fill="#8a8a8a" stroke="#999" stroke-width="1.2"/>
+<text x="394.0" y="182.0" font-size="17" text-anchor="middle" fill="#222">0</text>
+<rect x="421.0" y="149.0" width="54.0" height="54.0" fill="#8a8a8a" stroke="#999" stroke-width="1.2"/>
+<text x="448.0" y="182.0" font-size="17" text-anchor="middle" fill="#222">0</text>
+<rect x="313.0" y="203.0" width="54.0" height="54.0" fill="#fbe3b3" stroke="#999" stroke-width="1.2"/>
+<text x="340.0" y="236.0" font-size="17" text-anchor="middle" fill="#222">1</text>
+<rect x="367.0" y="203.0" width="54.0" height="54.0" fill="#8a8a8a" stroke="#999" stroke-width="1.2"/>
+<text x="394.0" y="236.0" font-size="17" text-anchor="middle" fill="#222">0</text>
+<rect x="421.0" y="203.0" width="54.0" height="54.0" fill="#8a8a8a" stroke="#999" stroke-width="1.2"/>
+<text x="448.0" y="236.0" font-size="17" text-anchor="middle" fill="#222">0</text>
+<line x1="488.0" y1="176.0" x2="563.0" y2="176.0" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+<text x="526.0" y="164.0" font-size="13" text-anchor="middle" fill="#222">průměr</text>
+<rect x="580.0" y="140.0" width="120.0" height="72.0" fill="#cdb988" stroke="#999" stroke-width="1.2"/>
+<text x="640.0" y="183.0" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">4 / 9 = 0,44</text>
+<text x="640.0" y="238.0" font-size="14" text-anchor="middle" fill="#222">polostín</text>
+<text x="450.0" y="325.0" font-size="14" text-anchor="middle" fill="#b03030">Průměr hloubek by vyšel 0,67. Porovnání s ním dá jen 0, tedy zase tvrdou hranu.</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Proč povrch stíní sám sebe</text>
+<text x="240.0" y="68.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Bez posunu</text>
+<line x1="50.0" y1="95.0" x2="50.0" y2="210.0" stroke="#ddd" stroke-width="1"/>
+<line x1="126.0" y1="95.0" x2="126.0" y2="241.9" stroke="#ddd" stroke-width="1"/>
+<line x1="202.0" y1="95.0" x2="202.0" y2="273.8" stroke="#ddd" stroke-width="1"/>
+<line x1="278.0" y1="95.0" x2="278.0" y2="305.8" stroke="#ddd" stroke-width="1"/>
+<line x1="354.0" y1="95.0" x2="354.0" y2="337.7" stroke="#ddd" stroke-width="1"/>
+<line x1="430.0" y1="95.0" x2="430.0" y2="369.6" stroke="#ddd" stroke-width="1"/>
+<line x1="90.0" y1="90.0" x2="90.0" y2="135.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="240.0" y1="90.0" x2="240.0" y2="135.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="390.0" y1="90.0" x2="390.0" y2="135.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<polygon points="50.0,210.0 430.0,369.6 430.0,395.0 50.0,395.0" fill="#eeeeee" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<line x1="50.0" y1="210.0" x2="88.0" y2="226.0" stroke="#e0a030" stroke-width="5"/>
+<line x1="88.0" y1="226.0" x2="126.0" y2="241.9" stroke="#b03030" stroke-width="5"/>
+<line x1="50.0" y1="226.0" x2="126.0" y2="226.0" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="88.0" cy="226.0" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="126.0" y1="241.9" x2="164.0" y2="257.9" stroke="#e0a030" stroke-width="5"/>
+<line x1="164.0" y1="257.9" x2="202.0" y2="273.8" stroke="#b03030" stroke-width="5"/>
+<line x1="126.0" y1="257.9" x2="202.0" y2="257.9" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="164.0" cy="257.9" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="202.0" y1="273.8" x2="240.0" y2="289.8" stroke="#e0a030" stroke-width="5"/>
+<line x1="240.0" y1="289.8" x2="278.0" y2="305.8" stroke="#b03030" stroke-width="5"/>
+<line x1="202.0" y1="289.8" x2="278.0" y2="289.8" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="240.0" cy="289.8" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="278.0" y1="305.8" x2="316.0" y2="321.7" stroke="#e0a030" stroke-width="5"/>
+<line x1="316.0" y1="321.7" x2="354.0" y2="337.7" stroke="#b03030" stroke-width="5"/>
+<line x1="278.0" y1="321.7" x2="354.0" y2="321.7" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="316.0" cy="321.7" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="354.0" y1="337.7" x2="392.0" y2="353.6" stroke="#e0a030" stroke-width="5"/>
+<line x1="392.0" y1="353.6" x2="430.0" y2="369.6" stroke="#b03030" stroke-width="5"/>
+<line x1="354.0" y1="353.6" x2="430.0" y2="353.6" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="392.0" cy="353.6" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<text x="670.0" y="68.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">S posunem podél normály</text>
+<line x1="480.0" y1="95.0" x2="480.0" y2="210.0" stroke="#ddd" stroke-width="1"/>
+<line x1="556.0" y1="95.0" x2="556.0" y2="241.9" stroke="#ddd" stroke-width="1"/>
+<line x1="632.0" y1="95.0" x2="632.0" y2="273.8" stroke="#ddd" stroke-width="1"/>
+<line x1="708.0" y1="95.0" x2="708.0" y2="305.8" stroke="#ddd" stroke-width="1"/>
+<line x1="784.0" y1="95.0" x2="784.0" y2="337.7" stroke="#ddd" stroke-width="1"/>
+<line x1="860.0" y1="95.0" x2="860.0" y2="369.6" stroke="#ddd" stroke-width="1"/>
+<line x1="520.0" y1="90.0" x2="520.0" y2="135.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="670.0" y1="90.0" x2="670.0" y2="135.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="820.0" y1="90.0" x2="820.0" y2="135.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<polygon points="480.0,210.0 860.0,369.6 860.0,395.0 480.0,395.0" fill="#eeeeee" stroke="none" stroke-width="1.5" fill-opacity="1"/>
+<line x1="480.0" y1="210.0" x2="556.0" y2="241.9" stroke="#888" stroke-width="3"/>
+<line x1="480.0" y1="226.0" x2="556.0" y2="226.0" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="518.0" cy="226.0" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="556.0" y1="241.9" x2="632.0" y2="273.8" stroke="#888" stroke-width="3"/>
+<line x1="556.0" y1="257.9" x2="632.0" y2="257.9" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="594.0" cy="257.9" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="632.0" y1="273.8" x2="708.0" y2="305.8" stroke="#888" stroke-width="3"/>
+<line x1="632.0" y1="289.8" x2="708.0" y2="289.8" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="670.0" cy="289.8" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="708.0" y1="305.8" x2="784.0" y2="337.7" stroke="#888" stroke-width="3"/>
+<line x1="708.0" y1="321.7" x2="784.0" y2="321.7" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="746.0" cy="321.7" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="784.0" y1="337.7" x2="860.0" y2="369.6" stroke="#888" stroke-width="3"/>
+<line x1="784.0" y1="353.6" x2="860.0" y2="353.6" stroke="#2060b0" stroke-width="2.5"/>
+<circle cx="822.0" cy="353.6" r="3.5" fill="#2060b0" stroke="#2060b0" stroke-width="1.4"/>
+<line x1="491.6" y1="182.3" x2="860.0" y2="337.1" stroke="#e0a030" stroke-width="4"/>
+<line x1="536.0" y1="233.5" x2="547.6" y2="205.9" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="612.0" y1="265.4" x2="623.6" y2="237.8" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="688.0" y1="297.4" x2="699.6" y2="269.7" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="764.0" y1="329.3" x2="775.6" y2="301.6" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="60.0" y1="413.0" x2="90.0" y2="413.0" stroke="#2060b0" stroke-width="3"/>
+<text x="98.0" y="418.0" font-size="13" text-anchor="start" fill="#222">hloubka uložená v mapě</text>
+<line x1="290.0" y1="413.0" x2="320.0" y2="413.0" stroke="#b03030" stroke-width="5"/>
+<text x="328.0" y="418.0" font-size="13" text-anchor="start" fill="#222">chybně ve stínu</text>
+<line x1="490.0" y1="413.0" x2="520.0" y2="413.0" stroke="#e0a030" stroke-width="5"/>
+<text x="528.0" y="418.0" font-size="13" text-anchor="start" fill="#222">osvětlené, body leží nad uloženou hloubkou</text>
+</svg>
