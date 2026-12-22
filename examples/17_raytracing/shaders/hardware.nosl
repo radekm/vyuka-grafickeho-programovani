@@ -1,0 +1,58 @@
+// Path tracer, který průsečíky hledá pomocí raytracingových jednotek GPU. Musí být ve vlastním souboru, bez podpory
+// raytracingu by ovladač shader nepřijal.
+
+#import "path_tracer.nosl"
+using path_tracer;
+
+Hardware_Data :: struct
+{
+    frame: ^Frame_Data,
+    scene_bvh: bvh_id,
+}
+
+// Obdoba stejnojmenné funkce ze software.nosl.
+trace :: (scene_bvh: bvh_id, origin: vec3, dir: vec3, max_distance: float, any_hit: bool) -> Hit
+{
+    desc: Ray_Desc;
+    // 1: všechny trojúhelníky jsou neprůhledné. 4: skončit u prvního průsečíku.
+    desc.flags = uint(5) if any_hit else uint(1);
+    desc.cull_mask = 255;
+    desc.t_min = 0.0;
+    desc.t_max = max_distance;
+    desc.origin = origin;
+    desc.dir = dir;
+
+    query := rayquery_init(desc, scene_bvh);
+    rayquery_proceed(query);
+    result := rayquery_result(query);
+
+    hit: Hit;
+    hit.distance = -1.0;
+    // 0 znamená, že paprsek nic nezasáhl.
+    if result.kind != 0
+    {
+        hit.distance = result.t;
+        hit.triangle = result.primitive_idx;
+        hit.barycentrics = result.barycentrics;
+    }
+    return hit;
+}
+
+hardware :: #compute (id: uvec3 @global_invocation_id, data: ^Hardware_Data @data)
+{
+    frame := data.frame;
+    if id.x >= frame.size.x || id.y >= frame.size.y { return; }
+
+    path := start_path(frame, id.xy);
+    for bounce := uint(0); path.alive; bounce += 1
+    {
+        hit := trace(data.scene_bvh, path.origin, path.dir, 1000000.0, false);
+        path = shade(frame, path, hit, bounce);
+        if dot(path.shadow_light, path.shadow_light) > 0.0
+        {
+            shadow_hit := trace(data.scene_bvh, path.shadow_origin, path.shadow_dir, path.shadow_distance, true);
+            if shadow_hit.distance < 0.0 { path.light += path.shadow_light; }
+        }
+    }
+    store_sample(frame, id.xy, path.light);
+}
