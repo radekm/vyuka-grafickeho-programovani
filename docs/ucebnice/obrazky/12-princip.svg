@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="450" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Bod je ve stínu, když mapa v jeho směru zná něco bližšího</text>
+<line x1="60.0" y1="390.0" x2="850.0" y2="390.0" stroke="#666" stroke-width="3"/>
+<rect x="430.0" y="280.0" width="110.0" height="110.0" fill="#8fb4e8" stroke="#345" stroke-width="1.5"/>
+<line x1="170.0" y1="225.0" x2="415.7" y2="52.9" stroke="#d08a10" stroke-width="7"/>
+<text x="150.0" y="130.0" font-size="15" text-anchor="middle" fill="#9a6200" font-weight="bold">stínová mapa</text>
+<text x="150.0" y="149.0" font-size="13" text-anchor="middle" fill="#9a6200">(kamera ve světle)</text>
+<line x1="209.9" y1="197.1" x2="345.0" y2="390.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="381.0" y1="77.2" x2="523.0" y2="280.0" stroke="#c98a1c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="523.0" y1="280.0" x2="600.0" y2="390.0" stroke="#b03030" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="345.0" cy="390.0" r="6" fill="#f6be64" stroke="#222" stroke-width="1.4"/>
+<circle cx="600.0" cy="390.0" r="6" fill="#b03030" stroke="#222" stroke-width="1.4"/>
+<circle cx="523.0" cy="280.0" r="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="345.0" y="414.0" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">A</text>
+<text x="600.0" y="414.0" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">B</text>
+<text x="263.5" y="303.5" font-size="14" text-anchor="end" fill="#9a6200">4,7 m</text>
+<text x="464.0" y="174.6" font-size="14" text-anchor="start" fill="#9a6200">5,0 m</text>
+<text x="645.0" y="130.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Bod A</text>
+<text x="645.0" y="151.0" font-size="14" text-anchor="start" fill="#222">v mapě 4,7 m, skutečně 4,7 m → svítí</text>
+<text x="645.0" y="190.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Bod B</text>
+<text x="645.0" y="211.0" font-size="14" text-anchor="start" fill="#b03030">v mapě 5,0 m, skutečně 7,6 m → stín</text>
+</svg>

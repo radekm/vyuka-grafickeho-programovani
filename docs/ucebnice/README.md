@@ -26,7 +26,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
     střídající se pole, bariéry mezi výpočtem a kreslením
 11. [Kreslení mimo obrazovku](11-kresleni-mimo-obrazovku.md): render targety, trojúhelník přes celý obraz, HDR, expozice
     a tone mapping, rozmazání a záře, vyhlazování hran (MSAA)
-12. Stíny
+12. [Stíny](12-stiny.md): stínová mapa, ortografická projekce, falešné stíny a posun podél normály, porovnávací sampler,
+    filtrování okrajů (PCF), stíny lamp
 13. Průhlednost
 14. Úvod do PBR
 15. Kreslení řízené GPU
