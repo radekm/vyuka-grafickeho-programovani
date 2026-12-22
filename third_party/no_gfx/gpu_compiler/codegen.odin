@@ -36,23 +36,30 @@ codegen_files :: proc(parse_tasks: ^[dynamic; MAX_FILES]Parse_Task) -> string
     writeln("")
     writefln("layout(buffer_reference, scalar) readonly buffer _res_ptr_void {{ uint _res_void_; }};")
 
-    for task in parse_tasks {
-        codegen_ast_decls(task.ast, task.file.filename)
+    // Imported modules come after the file that imports them, but GLSL needs their types first.
+    declared_types: map[string]struct{}
+    #reverse for task in parse_tasks {
+        codegen_ast_decls(task.ast, task.file.filename, &declared_types)
     }
-    for task in parse_tasks {
-        codegen_ast_defs(task.ast, task.file.filename, task.is_main)
+    defined_types: map[string]struct{}
+    #reverse for task in parse_tasks {
+        codegen_ast_defs(task.ast, task.file.filename, task.is_main, &defined_types)
     }
 
     return strings.to_string(writer.builder)
 }
 
-codegen_ast_decls :: proc(ast: Ast, input_path: string)
+codegen_ast_decls :: proc(ast: Ast, input_path: string, declared_types: ^map[string]struct{})
 {
     writer.ast = ast
 
     for &type in ast.used_types
     {
         if type.kind == .Pointer || type.kind == .Slice {
+            // Several modules can use the same type.
+            if type_to_glsl(&type) in declared_types do continue
+            declared_types[type_to_glsl(&type)] = {}
+
             if type.is_mut {
                 writefln("layout(buffer_reference) buffer %v;", type_to_glsl(&type))
             } else {
@@ -159,12 +166,17 @@ codegen_ast_decls :: proc(ast: Ast, input_path: string)
     }
 }
 
-codegen_ast_defs :: proc(ast: Ast, input_path: string, is_module_main: bool)
+codegen_ast_defs :: proc(ast: Ast, input_path: string, is_module_main: bool, defined_types: ^map[string]struct{})
 {
     writer.ast = ast
 
     for &type in ast.used_types
     {
+        if type.kind == .Pointer || type.kind == .Slice || type.kind == .Array {
+            if type_to_glsl(&type) in defined_types do continue
+            defined_types[type_to_glsl(&type)] = {}
+        }
+
         if type.kind == .Pointer {
             _, base_align := compute_type_size_and_align(type.base)
             writefln("layout(buffer_reference, scalar, buffer_reference_align = %v)%v buffer %v {{ %v _res_; }};", base_align, " readonly" if !type.is_mut else "", type_to_glsl(&type), type_to_glsl(type.base))

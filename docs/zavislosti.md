@@ -16,6 +16,8 @@ Grafické API, na kterém stojí celá učebnice: <https://github.com/leotmp/no_
     z Homebrew (no_gfx podporuje kompilátor jen na Windows a Linuxu).
   - `gpu_compiler/codegen.odin`: odstraněný cyklus, kvůli kterému se příkazy v bloku `else { ... }` vygenerovaly
     dvakrát, a proto se i dvakrát provedly.
+  - `gpu_compiler/codegen.odin`: typy z modulu připojeného pomocí `#import` se deklarují před hlavním souborem a každý
+    jen jednou. Bez toho nešlo v hlavním souboru použít strukturu z modulu jako parametr funkce.
 
 ### Aktualizace
 
