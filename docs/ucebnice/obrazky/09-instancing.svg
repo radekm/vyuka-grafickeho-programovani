@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="370" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Instancing: jedna síť, mnoho instancí</text>
+<text x="60" y="72" font-size="13" text-anchor="start" fill="#555">síť (jednou v paměti)</text>
+<rect x="60" y="82" width="130" height="100" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="100.2,162.5 149.8,162.5 125.0,97.4" fill="#7fb77e" stroke="#3f7a3e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="60" y="222" font-size="13" text-anchor="start" fill="#555">instance (24 B každá)</text>
+<rect x="60" y="232" width="40" height="30" rx="0" fill="#e6e6e6" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="80.0" y="251.55" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="100" y="232" width="230" height="30" rx="0" fill="#7fb77e" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="215.0" y="251.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">pos  yaw  scale  tint</text>
+<rect x="60" y="262" width="40" height="30" rx="0" fill="#e6e6e6" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="80.0" y="281.55" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="100" y="262" width="230" height="30" rx="0" fill="#a5cf8a" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="215.0" y="281.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">pos  yaw  scale  tint</text>
+<rect x="60" y="292" width="40" height="30" rx="0" fill="#e6e6e6" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="80.0" y="311.55" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="100" y="292" width="230" height="30" rx="0" fill="#5d9a5c" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="215.0" y="311.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">pos  yaw  scale  tint</text>
+<rect x="60" y="322" width="40" height="30" rx="0" fill="#e6e6e6" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="80.0" y="341.55" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="100" y="322" width="230" height="30" rx="0" fill="#93c47d" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="215.0" y="341.2" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">pos  yaw  scale  tint</text>
+<rect x="385" y="130" width="190" height="96" rx="6" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="480" y="156" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">vertex shader</text>
+<text x="480" y="182" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">verts[vert_id]</text>
+<text x="480" y="204" font-size="12" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">instances[instance_id]</text>
+<line x1="190" y1="140" x2="383" y2="160" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="330" y1="285" x2="383" y2="212" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="577" y1="178" x2="628" y2="178" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="630" y="70" width="230" height="250" rx="0" fill="#eaf1f9" stroke="#3d6fa8" stroke-width="1.5"/>
+<polygon points="672.4,159.0 707.6,159.0 690.0,112.8" fill="#7fb77e" stroke="#3f7a3e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="690" y="179" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">0</text>
+<polygon points="773.6,193.5 826.4,193.5 800.0,124.2" fill="#a5cf8a" stroke="#3f7a3e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="800" y="219" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">1</text>
+<polygon points="720.9,216.2 749.1,216.2 735.0,179.2" fill="#5d9a5c" stroke="#3f7a3e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="735" y="234" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">2</text>
+<polygon points="678.0,291.2 722.0,291.2 700.0,233.5" fill="#93c47d" stroke="#3f7a3e" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="700" y="314" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace" font-weight="bold">3</text>
+<text x="745" y="342" font-size="13" text-anchor="middle" fill="#222" font-family="Menlo, Consolas, monospace">instance_count = 4</text>
+</svg>

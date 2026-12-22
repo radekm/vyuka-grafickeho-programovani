@@ -20,7 +20,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
 7. [Sítě a indexy](07-site-a-indexy.md): index buffer, sdílení vrcholů, normály, koule, načtení modelu OBJ
 8. [Osvětlení](08-osvetleni.md): rozptýlené světlo (Lambert), lesk (Blinn–Phong), převod normál, slunce, lampy a okolní
    světlo, sčítání světel
-9. Mnoho objektů
+9. [Mnoho objektů](09-mnoho-objektu.md): instancing, úsporná data instancí, pohyb ve vertex shaderu, pole struktur,
+   nepřímé kreslení
 10. Compute shadery
 11. Kreslení mimo obrazovku
 12. Stíny
