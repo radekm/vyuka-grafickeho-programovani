@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a9a4a"/></marker><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a030"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a5bb0"/></marker></defs>
+<rect width="900" height="300" fill="#ffffff"/>
+<text x="450.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Kam poslat paprsek</text>
+<text x="150.0" y="62.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Rovnoměrně</text>
+<line x1="30.0" y1="250.0" x2="270.0" y2="250.0" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="150.0" y1="246.0" x2="15.6" y2="233.5" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="20.2" y2="209.1" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="29.2" y2="185.8" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="42.3" y2="164.6" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="59.1" y2="146.2" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="78.9" y2="131.2" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="101.2" y2="120.1" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="125.2" y2="113.3" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="150.0" y2="111.0" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="174.8" y2="113.3" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="198.8" y2="120.1" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="221.1" y2="131.2" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="240.9" y2="146.2" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="257.7" y2="164.6" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="270.8" y2="185.8" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="279.8" y2="209.1" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="150.0" y1="246.0" x2="284.4" y2="233.5" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="150.0" y="282.0" font-size="13" text-anchor="middle" fill="#555" font-weight="normal">mnoho paprsků skoro nic nepřinese</text>
+<text x="450.0" y="62.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Podle kosinu</text>
+<line x1="330.0" y1="250.0" x2="570.0" y2="250.0" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="450.0" y1="246.0" x2="322.9" y2="200.4" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="338.8" y2="169.4" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="354.7" y2="150.4" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="370.6" y2="136.8" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="386.5" y2="126.9" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="402.4" y2="119.7" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="418.2" y2="114.8" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="434.1" y2="111.9" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="450.0" y2="111.0" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="465.9" y2="111.9" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="481.8" y2="114.8" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="497.6" y2="119.7" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="513.5" y2="126.9" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="529.4" y2="136.8" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="545.3" y2="150.4" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="561.2" y2="169.4" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="450.0" y1="246.0" x2="577.1" y2="200.4" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="450.0" y="282.0" font-size="13" text-anchor="middle" fill="#555" font-weight="normal">častěji blízko normály</text>
+<text x="750.0" y="62.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Podle GGX (hladký kov)</text>
+<line x1="630.0" y1="250.0" x2="870.0" y2="250.0" stroke="#8aa9cc" stroke-width="6"/>
+<line x1="750.0" y1="246.0" x2="787.1" y2="116.2" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="802.2" y2="121.5" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="811.0" y2="125.6" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="816.9" y2="128.7" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="821.3" y2="131.4" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="824.8" y2="133.6" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="827.9" y2="135.7" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="830.6" y2="137.7" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="833.1" y2="139.6" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="835.6" y2="141.6" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="838.2" y2="143.8" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="840.9" y2="146.2" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="844.0" y2="149.1" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="847.6" y2="152.7" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="852.1" y2="157.7" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="858.2" y2="165.2" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="750.0" y1="246.0" x2="866.9" y2="178.6" stroke="#d9534f" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="676.1" y1="151.4" x2="750.0" y2="246.0" stroke="#444" stroke-width="2.5" marker-end="url(#ak)"/>
+<text x="662.0" y="140.0" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">V</text>
+<text x="750.0" y="282.0" font-size="13" text-anchor="middle" fill="#555" font-weight="normal">skoro všechny do svazku odrazu</text>
+</svg>

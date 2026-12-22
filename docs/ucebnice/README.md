@@ -36,7 +36,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
     prefixový součet, úrovně detailu, čtení výsledků zpátky na CPU
 16. [Deferred rendering](16-deferred-rendering.md) (nepovinná): více barevných attachmentů, G-buffer, poloha z hloubky,
     dosah světla, objemy světel, seznamy světel pro dlaždice
-17. Raytracing (nepovinná)
+17. [Raytracing](17-raytracing.md) (nepovinná): paprsek a trojúhelník, strom kvádrů (BVH), path tracing, náhodné vzorky
+    a jejich výběr, stínové paprsky, lom světla, hardwarový raytracing
 
 Přílohy:
 
