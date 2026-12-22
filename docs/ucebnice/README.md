@@ -22,7 +22,8 @@ Ke každé kapitole patří program v adresáři `examples/`.
    světlo, sčítání světel
 9. [Mnoho objektů](09-mnoho-objektu.md): instancing, úsporná data instancí, pohyb ve vertex shaderu, pole struktur,
    nepřímé kreslení
-10. Compute shadery
+10. [Compute shadery](10-compute-shadery.md): skupiny vláken, zápis do paměti a do textury, simulace vlnění, dvě
+    střídající se pole, bariéry mezi výpočtem a kreslením
 11. Kreslení mimo obrazovku
 12. Stíny
 13. Průhlednost

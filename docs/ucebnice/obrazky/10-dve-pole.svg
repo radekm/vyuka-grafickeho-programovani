@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="450.0" y="30" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Dvě pole, která si v každém kroku vymění role</text>
+<text x="20" y="112" font-size="18" text-anchor="start" fill="#222" font-weight="bold">A</text>
+<text x="20" y="232" font-size="18" text-anchor="start" fill="#222" font-weight="bold">B</text>
+<rect x="60" y="80" width="110" height="50" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="115" y="110" font-size="13" text-anchor="middle" fill="#222">stav 0</text>
+<rect x="60" y="200" width="110" height="50" rx="0" fill="#f3f3f3" stroke="#bbb" stroke-width="1.5"/>
+<text x="115" y="230" font-size="13" text-anchor="middle" fill="#999">neplatné</text>
+<line x1="172" y1="105" x2="286" y2="225" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="200" y="150" width="62" height="30" rx="4" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="231" y="170" font-size="12" text-anchor="middle" fill="#222">krok 1</text>
+<rect x="290" y="80" width="110" height="50" rx="0" fill="#f3f3f3" stroke="#bbb" stroke-width="1.5"/>
+<text x="345" y="110" font-size="13" text-anchor="middle" fill="#999">stav 0</text>
+<rect x="290" y="200" width="110" height="50" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="345" y="230" font-size="13" text-anchor="middle" fill="#222">stav 1</text>
+<line x1="402" y1="225" x2="516" y2="105" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="430" y="150" width="62" height="30" rx="4" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="461" y="170" font-size="12" text-anchor="middle" fill="#222">krok 2</text>
+<rect x="520" y="80" width="110" height="50" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="575" y="110" font-size="13" text-anchor="middle" fill="#222">stav 2</text>
+<rect x="520" y="200" width="110" height="50" rx="0" fill="#f3f3f3" stroke="#bbb" stroke-width="1.5"/>
+<text x="575" y="230" font-size="13" text-anchor="middle" fill="#999">stav 1</text>
+<line x1="632" y1="105" x2="746" y2="225" stroke="#444" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="660" y="150" width="62" height="30" rx="4" fill="#f6d9a8" stroke="#c77a1e" stroke-width="1.5"/>
+<text x="691" y="170" font-size="12" text-anchor="middle" fill="#222">krok 3</text>
+<rect x="750" y="80" width="110" height="50" rx="0" fill="#f3f3f3" stroke="#bbb" stroke-width="1.5"/>
+<text x="805" y="110" font-size="13" text-anchor="middle" fill="#999">stav 2</text>
+<rect x="750" y="200" width="110" height="50" rx="0" fill="#a9c6e8" stroke="#3d6fa8" stroke-width="1.5"/>
+<text x="805" y="230" font-size="13" text-anchor="middle" fill="#222">stav 3</text>
+<text x="450" y="290" font-size="13" text-anchor="middle" fill="#555">Šipka vede z pole, které krok čte (src), do pole, které zapisuje (dst). Mezi kroky je bariéra.</text>
+</svg>
