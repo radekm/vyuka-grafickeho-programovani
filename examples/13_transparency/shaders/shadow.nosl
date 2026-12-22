@@ -1,0 +1,44 @@
+// Kreslení do stínové mapy. Struktura `Vertex` musí odpovídat struktuře v common/meshes.odin a `Shadow_Data` struktuře
+// v main.odin.
+
+Vertex :: struct
+{
+    pos: vec3,
+    normal: vec3,
+    uv: vec2,
+}
+
+Shadow_Data :: struct
+{
+    // Matice projection * view slunce vynásobená maticí modelu.
+    model_to_clip: mat4,
+    verts: []Vertex,
+    texture_index: texture_id,
+    sampler_index: sampler_id,
+}
+
+Vert_Output :: struct
+{
+    pos: vec4 @position,
+    uv: vec2 @io(0),
+}
+
+vert :: #vertex (vert_id: uint @vert_id, data: ^Shadow_Data @data) -> Vert_Output
+{
+    vertex := data.verts[vert_id];
+    out: Vert_Output;
+    out.pos = data.model_to_clip * vec4(vertex.pos, 1.0);
+    out.uv = vertex.uv;
+    return out;
+}
+
+// Neprůhledné objekty. Žádnou barvu nepíšeme, ale no_gfx fragment shader vyžaduje.
+frag :: #fragment ()
+{
+}
+
+// Plot vrhá stín jen tam, kde je drát.
+alpha_test_frag :: #fragment (input: Vert_Output, data: ^Shadow_Data @data)
+{
+    if texture_sample(data.texture_index, data.sampler_index, input.uv).a < 0.5 { discard; }
+}
