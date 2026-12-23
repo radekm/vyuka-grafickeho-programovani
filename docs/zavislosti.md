@@ -18,6 +18,10 @@ Grafické API, na kterém stojí celá učebnice: <https://github.com/leotmp/no_
     dvakrát, a proto se i dvakrát provedly.
   - `gpu_compiler/codegen.odin`: typy z modulu připojeného pomocí `#import` se deklarují před hlavním souborem a každý
     jen jednou. Bez toho nešlo v hlavním souboru použít strukturu z modulu jako parametr funkce.
+  - `gpu_compiler/codegen.odin`, `parser.odin` a `semantics.odin`: proměnné se v GLSL deklarují tam, kde jsou v NOSL,
+    a ne na začátku bloku. Každá proměnná bez počáteční hodnoty je díky tomu nulová (dřív jen na nejvyšší úrovni funkce)
+    a vnější proměnná stejného jména je vidět až do deklarace vnitřní. Nulují se i globální proměnné a struktury
+    s výplní nebo ukazateli. Blok `else` má vlastní proměnné, dřív patřily do okolního bloku.
 
 ### Aktualizace
 

@@ -193,7 +193,11 @@ typecheck_statement :: proc(using c: ^Checker, statement: ^Ast_Statement)
         }
         case ^Ast_Define_Var:
         {
+            if stmt.expr == nil do break
+
+            stmt.decl.is_hidden = true
             typecheck_expr(c, stmt.expr)
+            stmt.decl.is_hidden = false
             if stmt.decl.glsl_name == "" {
                 stmt.decl.glsl_name = ident_to_glsl(stmt.decl.name)
             }
@@ -242,7 +246,7 @@ typecheck_statement :: proc(using c: ^Checker, statement: ^Ast_Statement)
             if stmt.else_is_present
             {
                 old_scope := scope
-                scope = stmt.scope
+                scope = stmt.else_scope
                 defer scope = old_scope
                 resolve_scope_decls(c)
 
@@ -629,7 +633,7 @@ decl_lookup :: proc(scope: ^Ast_Scope, imports: []Ast_Import, token: Token, allo
             if !ignore_order && raw_data(decl.token.text) > raw_data(token.text) {
                 continue
             }
-            if decl.name == token.text do return decl
+            if decl.name == token.text && !decl.is_hidden do return decl
         }
 
         cur_scope = cur_scope.enclosing_scope
