@@ -158,8 +158,8 @@ codegen_ast_decls :: proc(ast: Ast, input_path: string, declared_types: ^map[str
 
                 if !has_def
                 {
-                    // No need to explicitly initialize to zero because it's a global.
-                    writefln("%v %v;", type_to_glsl(decl.type), decl.glsl_name)
+                    // GLSL doesn't zero globals.
+                    declare_var(decl, zero_init = true)
                 }
             }
         }
@@ -297,8 +297,7 @@ codegen_ast_defs :: proc(ast: Ast, input_path: string, is_module_main: bool, def
         {
             writer.proc_def = proc_def
 
-            // Declare all variables
-            define_proc_variables(proc_def)
+            define_entrypoint_params(proc_def)
 
             for statement in proc_def.statements
             {
@@ -367,6 +366,9 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
             // NOTE: In .nosl we do rq := rayquery_init(...) but in GLSL we can't set the rayquery object.
             if stmt.decl.type.primitive_kind == .Ray_Query
             {
+                writef("%v %v;", type_to_glsl(stmt.decl.type), stmt.decl.glsl_name)
+                if stmt.expr == nil do break
+
                 call, is_call := stmt.expr.derived_expr.(^Ast_Call)
                 if is_call
                 {
@@ -376,7 +378,7 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
                         text := call_ident.token.text
                         if text == "rayquery_init"
                         {
-                            writef("rayquery_init(%v, ", stmt.decl.glsl_name)
+                            writef(" rayquery_init(%v, ", stmt.decl.glsl_name)
                             codegen_expr(call.args[0])
                             write(", ")
                             codegen_expr(call.args[1])
@@ -388,9 +390,14 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
                 }
             }
 
-            write(stmt.decl.glsl_name)
-            write(" = ")
-            codegen_expr(stmt.expr)
+            // The declaration must stay at its original place. If it was moved to the start of the block, it would hide
+            // outer variables of the same name too early and it wouldn't be zeroed in each iteration of a loop.
+            writef("%v %v = ", type_to_glsl(stmt.decl.type), stmt.decl.glsl_name)
+            if stmt.expr != nil {
+                codegen_expr(stmt.expr)
+            } else {
+                codegen_zero_initialization(stmt.decl.type)
+            }
             if insert_semi do write(";")
         }
         case ^Ast_If:
@@ -401,7 +408,6 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
             writeln("{")
             if writer_scope()
             {
-                codegen_scope_decls(stmt.scope)
                 codegen_statement_list(stmt.statements)
             }
             writeln("}")
@@ -411,8 +417,6 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
                 writeln("{")
                 if writer_scope()
                 {
-                    codegen_scope_decls(stmt.else_scope)
-
                     if stmt.else_is_single
                     {
                         codegen_statement(stmt.else_single)
@@ -431,20 +435,9 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
             writeln("{")
             if writer_scope()
             {
-                codegen_scope_decls(stmt.scope)
-
                 write_begin()
                 writef("for(")
-                if stmt.define != nil
-                {
-                    if stmt.define.decl.glsl_name != "" {
-                        write(stmt.define.decl.glsl_name)
-                    } else {
-                        write(stmt.define.decl.name)
-                    }
-                    write(" = ")
-                    codegen_expr(stmt.define.expr)
-                }
+                if stmt.define != nil do codegen_statement(stmt.define, false)
                 write("; ")
                 if stmt.cond != nil do codegen_expr(stmt.cond)
                 write("; ")
@@ -463,7 +456,6 @@ codegen_statement :: proc(statement: ^Ast_Statement, insert_semi := true)
         {
             write("{\n")
             if writer_scope() {
-                codegen_scope_decls(stmt.scope)
                 codegen_statement_list(stmt.statements)
             }
             writeln("}")
@@ -1065,13 +1057,6 @@ attr_spec_to_glsl :: proc(spec: Ast_Attribute_Specifier) -> string
     return ""
 }
 
-codegen_scope_decls :: proc(scope: ^Ast_Scope)
-{
-    for decl in scope.decls {
-        writefln("%v %v;", type_to_glsl(decl.type), ident_to_glsl(decl.name))
-    }
-}
-
 codegen_zero_initialization :: proc(type: ^Ast_Type)
 {
     switch type.kind
@@ -1083,16 +1068,27 @@ codegen_zero_initialization :: proc(type: ^Ast_Type)
         {
             writef("%v(", type_to_glsl(type))
             struct_type := type.base
+            offset: u32
             for member, i in struct_type.members
             {
+                size, align := compute_type_size_and_align(member.type)
+                write_padding(align_up(offset, align) - offset)
+                offset = align_up(offset, align) + size
+
+                if i > 0 do write(", ")
                 codegen_zero_initialization(member.type)
-                if i < len(struct_type.members) - 1 {
-                    write(", ")
-                }
             }
+            struct_size, _ := compute_type_size_and_align(struct_type)
+            write_padding(struct_size - offset)
             write(")")
+
+            // Padding fields added by generate_struct_decl need a value too.
+            write_padding :: proc(size: u32)
+            {
+                for _ in 0..<size/4 do write(", 0")
+            }
         }
-        case .Pointer: writef("%v(uint64_t(0))", type_to_glsl(type))
+        case .Pointer: writef("%v(_res_null_address)", type_to_glsl(type))
         case .Array:
         {
             // The underlying type is a struct, so we need 2 sets
@@ -1107,7 +1103,7 @@ codegen_zero_initialization :: proc(type: ^Ast_Type)
             }
             write("} }")
         }
-        case .Slice: writef("%v(uint64_t(0))", type_to_glsl(type))
+        case .Slice: writef("%v(_res_null_address)", type_to_glsl(type))
         case .Proc: panic("Unreachable")
         case .Primitive:
         {
@@ -1200,47 +1196,30 @@ write_entrypoint_inputs_outputs :: proc(decl: ^Ast_Decl)
     }
 }
 
-define_proc_variables :: proc(proc_def: ^Ast_Proc_Def)
+define_entrypoint_params :: proc(proc_def: ^Ast_Proc_Def)
 {
-    is_entrypoint := proc_def.decl.is_entrypoint
+    if !proc_def.decl.is_entrypoint do return
 
-    for var_decl in proc_def.scope.decls
+    for param in proc_def.decl.type.args
     {
-        is_param := false
-        for param in proc_def.decl.type.args
+        // Support "@input"s in structs
+        if param.type.kind == .Label
         {
-            if param.name == var_decl.name
+            declare_var(param, zero_init = true)
+
+            struct_type := param.type.base
+            for member in struct_type.members
             {
-                is_param = true
-                break
-            }
-        }
-
-        if is_entrypoint && is_param
-        {
-            // Support "@input"s in structs
-            if var_decl.type.kind == .Label
-            {
-                declare_var(var_decl, zero_init = true)
-
-                struct_type := var_decl.type.base
-                for member in struct_type.members
-                {
-                    if member.attr == nil || member.attr.?.type != .IO {
-                        continue
-                    }
-
-                    set_attr_member(member, var_decl.glsl_name, true)
+                if member.attr == nil || member.attr.?.type != .IO {
+                    continue
                 }
-            }
-            else if var_decl.attr != nil
-            {
-                define_attr_var(var_decl, true)
+
+                set_attr_member(member, param.glsl_name, true)
             }
         }
-        else if !is_param  // Skip function parameters without attributes - they're already declared in the signature
+        else if param.attr != nil
         {
-            declare_var(var_decl, !var_decl.has_init)
+            define_attr_var(param, true)
         }
     }
 }
@@ -1352,6 +1331,11 @@ write_preamble :: proc(used_features: Lang_Features)
     writeln("#ifdef _res_type_compute_")
     writeln("layout(local_size_x_id = 13370, local_size_y_id = 13371, local_size_z_id = 13372) in;")
     writeln("#endif")
+
+    // Used to zero-initialize pointers. Can't be const, glslang generates invalid SPIR-V for constant structs which
+    // contain pointers.
+    writeln("uint64_t _res_null_address = 0;")
+    writeln("")
 
     writeln("layout(set = 0, binding = 0) uniform texture2D _res_textures_[];")
     writeln("layout(set = 0, binding = 0) uniform textureCube _res_textures_cube_[];")

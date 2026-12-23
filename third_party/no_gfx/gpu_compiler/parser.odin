@@ -72,7 +72,8 @@ Ast_Decl :: struct
     glsl_name: string,
     type: ^Ast_Type,
     attr: Maybe(Ast_Attribute),
-    has_init: bool,
+    // Set while the variable's own initializer is being checked, because it can't refer to the variable yet.
+    is_hidden: bool,
     is_entrypoint: bool,
     entrypoint_stage: Shader_Stage,
 
@@ -282,7 +283,7 @@ Ast_Define_Var :: struct
 {
     using base_statement: Ast_Statement,
     decl: ^Ast_Decl,
-    expr: ^Ast_Expr,
+    expr: ^Ast_Expr,  // Can be nil, the variable is then zero-initialized.
 }
 
 Ast_Stmt_Expr :: struct
@@ -740,6 +741,7 @@ parse_statement :: proc(using p: ^Parser) -> ^Ast_Statement
             old_scope := scope
             if_stmt.else_scope = new(Ast_Scope)
             if_stmt.else_scope.enclosing_scope = old_scope
+            scope = if_stmt.else_scope
             defer scope = old_scope
 
             if tokens[at].type == .If
@@ -847,8 +849,6 @@ parse_statement :: proc(using p: ^Parser) -> ^Ast_Statement
         {
             type = new(Ast_Type)
             type.kind = .Unknown
-
-            decl.has_init = true
         }
         else
         {
@@ -856,15 +856,13 @@ parse_statement :: proc(using p: ^Parser) -> ^Ast_Statement
         }
         decl.type = type
 
-        if optional_token(p, .Assign)
-        {
-            def_var := make_statement(p, Ast_Define_Var)
-            def_var.decl = decl
+        has_init := optional_token(p, .Assign)
+        def_var := make_statement(p, Ast_Define_Var)
+        def_var.decl = decl
+        if has_init {
             def_var.expr = parse_expr(p)
-            node = def_var
-
-            decl.has_init = true
         }
+        node = def_var
 
         required_token(p, .Semi)
     }
