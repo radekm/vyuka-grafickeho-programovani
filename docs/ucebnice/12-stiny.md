@@ -151,7 +151,7 @@ levé straně `.All`:
 gpu.cmd_barrier(cmd_buf, .All, .Fragment_Shader)
 ```
 
-Příznak `.Depth_Stencil` tu **nepatří**. Zpřístupnil by data jen dalšímu testu hloubky, ne čtení v shaderu. Bez příznaku
+Hazard `.Depth_Stencil` tu **nepatří**. Zpřístupnil by data jen dalšímu testu hloubky, ne čtení v shaderu. Bez hazardu
 platí bariéra pro všechny druhy zápisu i čtení. Na začátku snímku ze stejného důvodu stačí jediná bariéra
 `.All` → `.All` pro všechny textury, do kterých kreslíme.
 
@@ -313,14 +313,14 @@ Tři podrobnosti:
   vidíme zevnitř.) Do map ostatních světel se dostane, a tak na podlaze najdete i malé tmavé skvrny. To jsou stíny
   kuliček.
 
-> Na šest pohledů z jednoho bodu má GPU zvláštní druh textury, **krychlovou mapu** (*cube map*). Šest čtverců je v ní
+> Na šest pohledů z jednoho bodu má GPU zvláštní druh textury, **krychlovou texturu** (*cube map*). Šest čtverců je v ní
 > pohromadě, čte se rovnou směrem a stranu si vybere hardware, který umí i filtrovat přes hrany. Naše řešení je
 > o pár řádků delší, ale stačí mu všechno, co už známe, a slunce i lampy obslouží jedna funkce.
 
 ### Kolik to stojí
 
 Za každý snímek kreslíme scénu dvacetkrát: jednou pro slunce, 3 × 6krát pro lampy a jednou pro kameru. Map je devatenáct
-a zaberou 16 MB pro slunce a 18 MB pro lampy. Každý pixel navíc udělá pro každé světlo devět čtení. U dvanácti objektů
+a zaberou 17 MB pro slunce a 19 MB pro lampy. Každý pixel navíc udělá pro každé světlo devět čtení. U dvanácti objektů
 to nevadí, ale je jasné, proč ve hrách většina lamp stíny nevrhá. Běžné úspory:
 
 - Do mapy kreslit jen objekty, které její pohled vidí. Ostatní teď GPU ořízne až po vertex shaderu.
@@ -335,7 +335,7 @@ potřebuje to ale raytracing z nepovinné kapitoly 17.
 - Stínová mapa je hloubka scény nakreslené z pohledu světla. Bod je ve stínu, když v ní je něco bližšího než on.
 - Slunce má ortografickou projekci, lampa šest perspektivních pohledů.
 - Průchod pro stínovou mapu má jen hloubkový attachment. Před čtením patří bariéra `.All` → `.Fragment_Shader`, bez
-  příznaku `.Depth_Stencil`.
+  hazardu `.Depth_Stencil`.
 - Sampler s `compare_op` vrací výsledek porovnání, v NOSL ho čte `texture_sample_compare`.
 - Texely mapy mají jedinou hloubku, a tak by si šikmé povrchy stínily samy. Pomůže malý posun podél normály. Příliš
   velký posun stíny utrhne od objektů.
@@ -355,7 +355,7 @@ potřebuje to ale raytracing z nepovinné kapitoly 17.
 | *peter panning* | stín oddělený od objektu kvůli příliš velkému posunu |
 | porovnávací sampler | sampler, který místo obsahu textury vrací výsledek porovnání |
 | PCF | průměrování výsledků porovnání v okolí bodu |
-| krychlová mapa (*cube map*) | textura ze šesti čtverců, která se čte směrem |
+| krychlová textura (*cube map*) | textura ze šesti čtverců, která se čte směrem |
 
 ## Co si vyzkoušet
 

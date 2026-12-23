@@ -54,8 +54,8 @@ export DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:/usr/local/lib:/usr/lib"
 ```
 
 Proměnná přidá `/opt/homebrew/lib` mezi adresáře, kde macOS hledá knihovny, které program
-  načítá za běhu jen podle jména: Vulkan loader a knihovny vrstev. Poslední dvě cesty jsou výchozí hodnota, proto
-  se musí uvést znovu.
+načítá za běhu jen podle jména: Vulkan loader a knihovny vrstev. Poslední dvě cesty jsou výchozí hodnota, proto
+se musí uvést znovu.
 
 Pak otevřete nový terminál. Kontrola, že ovladač funguje:
 

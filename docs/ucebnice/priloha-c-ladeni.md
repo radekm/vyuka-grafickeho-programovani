@@ -252,7 +252,7 @@ Podezřelé pole proto na chvíli alokujte samostatně přes `gpu.mem_alloc`.
 ### Nejčastější příčiny
 
 - Struktura má v Odinu a v NOSL jiné položky, pořadí nebo zarovnání, takže se jako ukazatel přečte něco jiného. Pravidla
-  jsou v [části A.8](priloha-a-nosl.md#a8-struktury-ukazatele-a-pole).
+  jsou v [části A.3](priloha-a-nosl.md#a3-typy).
 - Do struktury se uložila adresa pro CPU (`.cpu`) místo `.gpu.ptr`.
 - Paměť se uvolnila nebo přepsala, když ji GPU ještě četlo (část C.8).
 - Index je mimo pole. Počet prvků shader sám nezná, musí ho dostat v datech.

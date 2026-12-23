@@ -63,7 +63,7 @@ Tady je počet průchodů lampami na jeden pixel, průměr přes celý obraz z p
 | 4, dlaždice | 1,3 | 3,9 | 14 |
 | *lampy, které na pixel opravdu svítí* | 0,6 | 1,5 | 4,5 |
 
-Číslo u forward renderingu předpokládá GPU, která zakryté fragmenty nevynechává.
+Číslo u forward renderingu předpokládá GPU, které zakryté fragmenty nevynechává.
 
 ## 16.2 G-buffer
 

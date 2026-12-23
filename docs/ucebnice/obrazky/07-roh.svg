@@ -22,6 +22,6 @@
 <text x="350.0" y="197.0" font-size="12" text-anchor="start" fill="#d9534f" font-family="Menlo, Consolas, monospace">(1, 0, 0)</text>
 <text x="350.0" y="219.0" font-size="12" text-anchor="start" fill="#4a9a4a" font-family="Menlo, Consolas, monospace">(0, 1, 0)</text>
 <text x="350.0" y="153.0" font-size="12" text-anchor="start" fill="#222">normály:</text>
-<text x="790.0" y="175.0" font-size="12" text-anchor="start" fill="#222">normála:</text>
-<text x="790.0" y="197.0" font-size="11" text-anchor="start" fill="#222" font-family="Menlo, Consolas, monospace">(0,58; 0,58; 0,58)</text>
+<text x="770.0" y="175.0" font-size="12" text-anchor="start" fill="#222">normála:</text>
+<text x="770.0" y="197.0" font-size="11" text-anchor="start" fill="#222" font-family="Menlo, Consolas, monospace">(0,58; 0,58; 0,58)</text>
 </svg>

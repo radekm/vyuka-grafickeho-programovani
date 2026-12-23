@@ -119,7 +119,7 @@ Druhý parametr je počet snímků v letu, ke kterému se dostaneme v části 1.
 swapchainu. Funkce má ještě dva nepovinné parametry:
 
 - `format`: v jakém formátu jsou barvy v obrázcích. Výchozí `.SDR` jsou obyčejné barvy, každá složka má 8 bitů.
-  Podrobnosti o formátech barev (sRGB, HDR) přijdou v kapitole 5.
+  sRGB vysvětlí kapitola 5, HDR kapitola 11.
 - `present_mode`: kdy se obrázek ve frontě skutečně zobrazí. Výchozí `.Auto_VSync` zapíná **vertikální
   synchronizaci** (V-Sync): obrázek se vymění jen ve chvíli, kdy monitor začíná nový snímek. Fronta pojme jen
   omezený počet obrázků, takže když program kreslí rychleji, než monitor stíhá zobrazovat, `swapchain_acquire_next`
@@ -308,7 +308,7 @@ Se semaforem se dělají dvě věci:
 - **Signalizace** nastaví semaforu novou hodnotu. Příkaz `gpu.cmd_add_signal_semaphore(cmd_buf, frame_sem, N)` říká:
   „Až GPU dokončí všechny příkazy tohoto command bufferu, nastav semaforu hodnotu N."
 - **Čekání** se zastaví, dokud semafor nedosáhne aspoň dané hodnoty. Čekat může CPU (`gpu.semaphore_wait`) nebo GPU
-  (`gpu.cmd_add_wait_semaphore`, to využijeme později).
+  (`gpu.cmd_add_wait_semaphore`). To se hodí, když pracuje víc front najednou, nám bude stačit čekání na CPU.
 
 Každý snímek dostane číslo a jeho command buffer na konci nastaví semaforu právě toto číslo. Hodnota semaforu je pak
 číslo posledního snímku, který GPU dokončilo. Proto snímky číslujeme od jedničky: hodnota 0 znamená „zatím není hotový

@@ -217,6 +217,13 @@ hash :: (x: uint) -> uint
 Operátor `~` je stejně jako v Odinu XOR. Z pixelu a pořadí vzorku vznikne počáteční číslo a každé další dostaneme
 zamícháním předchozího. Kdybychom pořadí vzorku vynechali, vyšly by všechny vzorky stejně a průměr by nic nezlepšil.
 
+### Bariéry
+
+| Kde | Bariéra | Proč |
+|---|---|---|
+| před výpočtem | `.All` → `.Compute` | pole součtů je jen jedno, předchozí snímek ho musí dopsat i dočíst |
+| po výpočtu | `.Compute` → `.Fragment_Shader` | poslední průchod součty čte |
+
 ## 17.6 Vybírat chytře
 
 Zrnění nezávisí jen na počtu vzorků, ale i na tom, jak je volíme.
@@ -239,7 +246,8 @@ a ze vzorce zase zmizí D.
 
 Ani dobrý směr obvykle nemíří na lampu. Většina cest proto skončí naprázdno. Kde lampa je, ale víme. Po každém nárazu
 tedy vybereme **náhodné místo na lampě** a vyšleme k němu stínový paprsek. Když mu nic nestojí v cestě, její světlo
-přičteme. Nahoře je režim 1, dole režim 2 bez stínových paprsků, vlevo 16 a vpravo 256 vzorků:
+přičteme. Říká se tomu *next event estimation*. Nahoře je režim 1, dole režim 2 bez stínových paprsků,
+vlevo 16 a vpravo 256 vzorků:
 
 ![Se stínovými paprsky a bez nich](obrazky/17-stinove-paprsky.png)
 
@@ -273,7 +281,7 @@ se mu *multiple importance sampling*.
 
 ## 17.7 Zrcadlo, barva, nebo sklo
 
-Čajník odráží rozptýleně i zrcadlově. Cesta se ale nesmí rozdvojit, po osmi odrazech by jich bylo 256. Proto si
+Konvice odráží rozptýleně i zrcadlově. Cesta se ale nesmí rozdvojit, po osmi odrazech by jich bylo 256. Proto si
 **náhodně vybere jednu možnost** a její příspěvek vydělí pravděpodobností výběru. Pravděpodobnost odhadujeme z
 Fresnelova jevu a barvy, takže kov volí vždycky lesk.
 
@@ -348,7 +356,8 @@ TLAS čte hotový BLAS a compute shader hotový TLAS, proto dvě bariéry s haza
 
 ### Dotaz v shaderu
 
-BVH se shaderu nepředává ukazatelem, ale číslem v tabulce, stejně jako textura. V NOSL má typ `bvh_id`:
+Hledání průsečíku, které spustí přímo náš shader, se jmenuje *ray query*. BVH se mu nepředává ukazatelem, ale
+číslem v tabulce, stejně jako textura. V NOSL má typ `bvh_id`:
 
 ```
 query := rayquery_init(desc, scene_bvh);
@@ -392,13 +401,6 @@ Filmové efekty se dnes počítají skoro výhradně path tracingem a na jeden s
 Náš program z předchozích snímků využívá jen to nejjednodušší, průměr při stojící kameře. Pokročilejší metody vzorky při
 pohybu nezahodí, ale najdou jejich nové místo v obraze.
 
-### Bariéry
-
-| Kde | Bariéra | Proč |
-|---|---|---|
-| před výpočtem | `.All` → `.Compute` | pole součtů je jen jedno, předchozí snímek ho musí dopsat i dočíst |
-| po výpočtu | `.Compute` → `.Fragment_Shader` | poslední průchod součty čte |
-
 ## Shrnutí
 
 - Raytracing se pro pixel ptá, na co narazí paprsek. Paprsek může začít kdekoliv, shader proto potřebuje celou scénu.
@@ -437,7 +439,7 @@ pohybu nezahodí, ale najdou jejich nové místo v obraze.
    kouli a sklo v jejím odrazu.
 4. Nahraďte výběr podle kosinu rovnoměrným výběrem směrů. Čím teď musíte dělit? Obraz se musí ustálit na stejném
    výsledku, porovnejte zrnění po 64 vzorcích.
-5. Vynechte v `hash` pořadí vzorku a pak zkuste vynechat souřadnici y. Co uvidíte a proč?
+5. Vynechte ve funkci `start_path` pořadí vzorku (`sample_index`) a pak zkuste vynechat souřadnici y. Co uvidíte a proč?
 6. Změňte v `build_bvh` cenu tak, aby řez dělil trojúhelníky napůl. Porovnejte režim 3 a počet snímků za sekundu.
 7. Dejte kameře **hloubku ostrosti**: počátek paprsku náhodně posuňte v malém kruhu a směr upravte tak, aby všechny
    paprsky pixelu procházely stejným bodem ve vzdálenosti, na kterou je zaostřeno.

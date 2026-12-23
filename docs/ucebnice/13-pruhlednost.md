@@ -112,7 +112,7 @@ barvy kus scény chybí. Proto ho vypínáme.
 
 Vzorec z části 13.1 násobí alfou celou barvu z shaderu. Pro sklo to není dobře. Barva skla ať se klidně zeslabí, ale
 **odlesk** slunce na čistém skle je stejně silný jako na jakémkoli jiném hladkém povrchu. Kdyby se násobil alfou, čím
-průhlednější sklo, tím slabší odlesk, a dokonale čiré by se neleskla vůbec.
+průhlednější sklo, tím slabší odlesk, a dokonale čiré by se nelesklo vůbec.
 
 Pomůže drobná úprava. Alfou vynásobíme barvu už v shaderu a GPU necháme zdroj jen přičíst:
 

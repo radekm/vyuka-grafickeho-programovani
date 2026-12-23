@@ -137,7 +137,8 @@ naopak napřímit. Musíme ji proto ve směru x **zmenšit**, na (1/2, 1): 2 · 
 
 ### Transponovaná inverze
 
-Měřítko tedy potřebujeme obrátit, ale otočení nechat, jak je. Přesně to dělá **transponovaná inverze** matice modelu:
+Měřítko tedy potřebujeme obrátit, ale otočení nechat, jak je. Přesně to dělá **transponovaná inverze** matice modelu.
+Transpozice prohodí řádky a sloupce matice, ve vzorcích se značí ᵀ:
 
 ```odin
 normal_to_world := linalg.transpose(linalg.inverse(object.model))
@@ -426,6 +427,8 @@ Bariéru a čekání na dokončení kopie si program dělá sám, protože stejn
    `specular`. Ve hrách se na to používá zvláštní textura.
 8. Nahraďte interpolovanou normálu normálou trojúhelníku:
    `normalize(cross(dfdy_fine(input.world_pos), dfdx_fine(input.world_pos)))`. Funkce `dfdx_fine` a `dfdy_fine` vrátí,
-   o kolik se hodnota změní mezi sousedními pixely vodorovně a svisle. Jak se změní koule a proč se nezmění krychle?
+   o kolik se hodnota změní mezi sousedními pixely vodorovně a svisle, a `cross` z těchto dvou směrů v povrchu udělá
+   vektor kolmý na oba ([část B.2](priloha-b-linearni-algebra.md#b2-operace-s-vektory)). Jak se změní
+   koule a proč se nezmění krychle?
 9. Spočítejte na papíře normálu bodu (1, 1) kružnice, kterou natáhnete na trojnásobek ve směru y. Ověřte skalárním
    součinem, že je kolmá na povrch.

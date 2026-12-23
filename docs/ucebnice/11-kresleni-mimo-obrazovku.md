@@ -427,4 +427,5 @@ hotový obraz.
    v bariérách?
 9. Přidejte **automatickou expozici**. Compute shader s jediným vláknem projde `.Bloom_A` a uloží průměrný jas do paměti
    `.Readback`. CPU podle něj v některém z dalších snímků expozici plynule upraví. Proč průměrovat raději logaritmus
-   jasu než jas samotný, když jedna lampa má hodnotu 667? (NOSL `log2` nemá, napadne vás náhrada?)
+   jasu než jas samotný, když jedna lampa má hodnotu 667? (NOSL `log2` nemá. Odhad ale jde získat z bitů čísla,
+   které vrátí `float_bits_to_int`: v bitech 23 až 30 je exponent zvětšený o 127.)
