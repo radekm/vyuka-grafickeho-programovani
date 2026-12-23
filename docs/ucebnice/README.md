@@ -43,5 +43,6 @@ Přílohy:
 
 - A. [Referenční příručka NOSL](priloha-a-nosl.md): typy, operátory, atributy, vestavěné funkce, co v jazyce
   chybí a čím to nahradit, chyby překladu
-- B. Tahák lineární algebry pro grafiku
+- B. [Tahák lineární algebry pro grafiku](priloha-b-linearni-algebra.md): vzorce pro vektory a matice, skládání
+  a inverze, kamera a projekce, převody mezi soustavami, roviny a paprsky, časté chyby
 - C. Ladění
