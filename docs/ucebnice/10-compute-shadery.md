@@ -1,6 +1,6 @@
 # Kapitola 10: Compute shadery
 
-Dosud GPU jen kreslila. Její tisíce vláken ale umí spočítat cokoli, co se dá rozdělit na mnoho nezávislých kousků.
+Dosud GPU jen kreslilo. Jeho tisíce vláken ale umí spočítat cokoli, co se dá rozdělit na mnoho nezávislých kousků.
 V této kapitole jim svěříme simulaci vody. Naučíme se:
 
 - napsat a spustit **compute shader**,
@@ -194,7 +194,7 @@ Pole jsou v paměti `.GPU` a CPU do nich nikdy nesáhne. I klidnou hladinu na za
 nastavené `reset`. Čerstvě alokovaná paměť by jinak obsahovala náhodná čísla.
 
 Všimněte si, že pole jsou dvě kvůli výpočtu, **ne kvůli snímkům v letu**. Data snímku máme pro každý snímek zvlášť,
-protože je CPU přepisuje, zatímco GPU ještě kreslí. Hladinu přepisuje sama GPU a na své frontě si pořadí ohlídá
+protože je CPU přepisuje, zatímco GPU ještě kreslí. Hladinu přepisuje samo GPU a na své frontě si pořadí ohlídá
 bariérami. Jedna sada tak stačí.
 
 ## 10.5 Pevný krok

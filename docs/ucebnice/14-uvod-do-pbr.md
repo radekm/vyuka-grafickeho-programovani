@@ -138,7 +138,7 @@ distribution := alpha2 / (PI * d_base * d_base);
 ```
 
 Do vzorce nevstupuje drsnost, ale její druhá mocnina `alpha`. Je to jen dohoda. Díky ní se vzhled mění s drsností zhruba
-rovnoměrně, jak je vidět na řadě koulí.
+rovnoměrně, jak je vidět na řadě koulí. S alfou z kapitoly 13 má `alpha` společné jen jméno.
 
 ![Porovnání GGX a mocniny](obrazky/14-ggx.svg)
 
@@ -400,7 +400,8 @@ v_axis := linalg.normalize((edge_c * uv_b.x - edge_b * uv_c.x) / uv_area)
 Vrchol sečte osy všech svých trojúhelníků, stejně jako se to dělá s normálami, a výsledek srovnáme, aby byl na normálu
 kolmý.
 
-Bitangentu ukládat nemusíme, je kolmá na obě zbývající osy a najde ji `cross(N, T)`. Neví se jen, na kterou stranu.
+Bitangentu ukládat nemusíme, je kolmá na obě zbývající osy a najde ji **vektorový součin** `cross(N, T)`
+([část B.2](priloha-b-linearni-algebra.md#b2-operace-s-vektory)). Neví se jen, na kterou stranu.
 Textura může být na povrchu i zrcadlově obrácená. Ukládáme proto k tangentě čtvrtou složku, 1 nebo −1:
 
 ```

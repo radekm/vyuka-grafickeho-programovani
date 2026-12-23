@@ -26,7 +26,7 @@
 <rect x="450" y="90" width="340" height="255" rx="0" fill="#1a1a1f" stroke="#444444" stroke-width="1" />
 <polygon points="620.0,128.2 501.0,306.8 739.0,306.8" fill="#cccccc" fill-opacity="0.85" stroke="none" stroke-width="1"/>
 <text x="620.0" y="80" font-size="13" font-weight="normal" text-anchor="middle" fill="#222">okno 800 × 600 pixelů</text>
-<text x="450" y="363" font-size="12" font-weight="normal" text-anchor="start" fill="#222">(0, 0)</text>
+<text x="450" y="84" font-size="12" font-weight="normal" text-anchor="start" fill="#222">(0, 0)</text>
 <text x="790" y="363" font-size="12" font-weight="normal" text-anchor="end" fill="#222">(800, 600)</text>
 <text x="620.0" y="388" font-size="13" font-weight="normal" text-anchor="middle" fill="#222" font-style="italic">−1…1 v x i y vždy pokryje celé okno</text>
 </svg>

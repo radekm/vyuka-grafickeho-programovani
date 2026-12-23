@@ -81,6 +81,9 @@ Počet vrcholů se nezadává, plyne z délky pole indexů. Ve vertex shaderu se
 vertex := obj.verts[vert_id];
 ```
 
+(V souboru je místo `vert_id` proměnná `vertex_index`. Má stejnou hodnotu, jen v režimu 2 ji shader počítá jinak,
+jak uvidíme v části 7.3.)
+
 Změnil se jen význam `@vert_id`. Dosud to bylo pořadí 0, 1, 2, 3, … Při kreslení s indexy je to **hodnota z index
 bufferu**, tedy rovnou číslo vrcholu.
 
@@ -458,7 +461,8 @@ myš posunula od minulého volání. Celý pohyb kamery je tak na jednom místě
 3. Použijte v parseru jako klíč jen polohu: před hledáním nastavte `key[1]` a `key[2]` na 0, ale při vytváření vrcholu
    použijte původní indexy. Kolik vrcholů konvice má? Najděte místo, kde je chyba vidět.
 4. Udělejte z koule s osmi dílky „diskokouli" s ostrými hranami. Kolik vrcholů bude potřeba? (Nápověda: normálu
-   trojúhelníku s rohy a, b, c dá `linalg.normalize(linalg.cross(b - a, c - a))`.)
+   trojúhelníku s rohy a, b, c dá `linalg.normalize(linalg.cross(b - a, c - a))`. Funkce `cross` počítá **vektorový
+   součin**, tedy vektor kolmý na oba zadané, viz [část B.2](priloha-b-linearni-algebra.md#b2-operace-s-vektory).)
 5. Přidejte do režimu 2 hrany trojúhelníků. Rohům s `vert_id % 3` rovným 0, 1 a 2 dejte hodnoty `(1, 0, 0)`,
    `(0, 1, 0)` a `(0, 0, 1)` a předejte je do fragment shaderu. Která složka je u které hrany nulová? Proč to nejde
    při kreslení s index bufferem?

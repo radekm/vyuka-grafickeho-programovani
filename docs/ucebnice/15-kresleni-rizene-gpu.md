@@ -7,7 +7,7 @@ trávy je vidět, a ani to vědět nepotřebuje. Naučíme se:
 - poznat, jestli je objekt v **záběru** kamery (*frustum culling*),
 - sestavit na GPU **seznam** viditelných instancí, i když ho zapisují tisíce vláken najednou,
 - kreslit vzdálené objekty jednodušší sítí (**úrovně detailu**),
-- přečíst si na CPU, co GPU spočítala.
+- přečíst si na CPU, co GPU spočítalo.
 
 Program najdete v `examples/15_gpu_driven_rendering/`. Přeložte a spusťte ho:
 
@@ -151,9 +151,10 @@ Součtu všech předchozích prvků se říká **prefixový součet** (*prefix s
 třídění, stavbě stromů nebo rozdělování paměti. Úseky jednotlivých vláken se nepřekrývají, a tak nevzniká souběh
 z kapitoly 10.
 
-Druhý průchod vypadá takto (`totals` jsou tři součty, jeden pro každou úroveň detailu):
+Druhý průchod vypadá takto:
 
 ```
+totals: [3]uint;
 for i := uint(0); i < group.chunk_count; i += 1
 {
     for lod := 0; lod < 3; lod += 1
@@ -164,6 +165,9 @@ for i := uint(0); i < group.chunk_count; i += 1
     }
 }
 ```
+
+Lokální proměnná `totals` je pole pevné velikosti, zapisuje se jako v Odinu. Jsou v ní tři součty, jeden pro každou
+úroveň detailu, a stejně jako každá proměnná bez hodnoty začíná vynulovaná.
 
 ### Proč počítat totéž dvakrát
 
@@ -266,8 +270,8 @@ Průchody na sebe navazují a výsledky čte pokaždé někdo jiný. Bariéry pr
 | před kreslením | `.Compute` → `.Vertex_Shader` | vertex shader čte `visible` |
 | před kopií | `.Compute` → `.Transfer` | kopírujeme výsledky pro CPU |
 
-Příznak `.Draw_Arguments` slíbila kapitola 9. Parametry kreslení nečte žádný shader, ale jednotka, která kreslení
-spouští, a ta má vlastní cestu k paměti. Pozor, bariéra s příznakem platí **jen** pro to, co příznak jmenuje. Seznamy
+Hazard `.Draw_Arguments` slíbila kapitola 9. Parametry kreslení nečte žádný shader, ale jednotka, která kreslení
+spouští, a ta má vlastní cestu k paměti. Pozor, bariéra s hazardem platí **jen** pro to, co hazard jmenuje. Seznamy
 proto potřebují druhou, bez něj.
 
 Dispatche různých skupin mezi sebou bariéru nemají. Zapisují do různých míst, a tak mohou běžet najednou.
@@ -284,7 +288,7 @@ zkopírujeme pole kreslení i s počty:
 gpu.cmd_mem_copy(cmd_buf, results, draws)
 ```
 
-Hned po odeslání tam ale výsledek není, GPU ještě ani nezačala. Čekat na ni nebudeme, tím bychom přišli o to, že CPU
+Hned po odeslání tam ale výsledek není, GPU ještě ani nezačalo. Čekat na něj nebudeme, tím bychom přišli o to, že CPU
 a GPU pracují současně. Přečteme si ho, až na stejnou paměť přijde řada příště. Na snímek, který ji použil naposledy,
 tou dobou už stejně čekáme na semaforu. Číslo v titulku je tak o dva snímky staré, a to vůbec nevadí.
 
@@ -336,14 +340,14 @@ seznam sestaví `append` a žádné průchody ani bariéry nejsou potřeba. Vzor
 - Instanci nahradí obalová koule. Musí zahrnout i to, o kolik vrcholy posune vertex shader.
 - Souvislý seznam vznikne ve třech průchodech: spočítat, sečíst, zapsat. Každé vlákno zapisuje do vlastního úseku.
 - Vzdálené objekty se kreslí jednodušší sítí. Úroveň detailu má vlastní seznam a vlastní kreslení.
-- Parametry kreslení potřebují bariéru s příznakem `.Draw_Arguments`, ostatní data samostatnou bariéru bez něj.
+- Parametry kreslení potřebují bariéru s hazardem `.Draw_Arguments`, ostatní data samostatnou bariéru bez něj.
 - Výsledky z paměti `.Readback` čteme se zpožděním, abychom na GPU nečekali.
 
 ## Pojmy z této kapitoly
 
 | Pojem | Význam |
 |---|---|
-| kreslení řízené GPU (*GPU-driven rendering*) | GPU sama rozhoduje, co a kolikrát se nakreslí |
+| kreslení řízené GPU (*GPU-driven rendering*) | GPU samo rozhoduje, co a kolikrát se nakreslí |
 | záběr (*view frustum*) | část prostoru, kterou kamera vidí |
 | *frustum culling* | vynechání objektů mimo záběr |
 | obalová koule (*bounding sphere*) | koule, do které se objekt celý vejde |

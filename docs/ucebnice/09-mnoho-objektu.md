@@ -50,7 +50,7 @@ zhruba půl mikrosekundy. Jenže se to sčítá:
 celý snímek 16,7 ms. S 32 tisíci příkazy je vyčerpá samotné zapisování příkazů, a to CPU ještě nepočítalo nic
 užitečného.
 
-Malé příkazy jsou drahé i pro GPU. Každý musí načíst a připravit, a když nakreslí jen 18 trojúhelníků, tisíce jejích
+Malé příkazy jsou drahé i pro GPU. Každý musí načíst a připravit, a když nakreslí jen 18 trojúhelníků, tisíce jeho
 jader nemají co dělat.
 
 > Titulek měří i validaci. Když máte nainstalované validační vrstvy, kontrolují každý příkaz a režim 3 je několikrát
@@ -259,11 +259,11 @@ hardware.
 
 Pole `Draw` zapisuje CPU před odesláním command bufferu, a tak žádnou bariéru nepotřebuje. Stejně jako u ostatních dat
 snímku ho ale máme pro každý snímek v letu zvlášť. Až bude příkazy zapisovat compute shader, budeme potřebovat bariéru
-s příznakem `.Draw_Arguments`, protože je GPU čte ještě před vertex shaderem.
+s hazardem `.Draw_Arguments`, protože je GPU čte ještě před vertex shaderem.
 
 ## 9.6 Více kreslení jedním příkazem
 
-Příkazy leží v paměti za sebou, a tak je GPU může projít sama. K tomu slouží `gpu.cmd_draw_indexed_indirect_multi`:
+Příkazy leží v paměti za sebou, a tak je GPU může projít samo. K tomu slouží `gpu.cmd_draw_indexed_indirect_multi`:
 
 ```odin
 draw_count := gpu.arena_alloc(frame_arena, u32)
@@ -357,7 +357,7 @@ v kapitole 15.
 5. Přidejte do scény konvici z kapitoly 7: novou síť, skupinu instancí a barvu. Kolik kreslicích příkazů v režimu 2
    přibude?
 6. Zapište do `draw_count` číslo 4. Co zmizí? Co by se mohlo stát, kdybyste do něj zapsali 6, a co tomu brání?
-(Nápověda: část 9.6.)
+   (Nápověda: část 9.6.)
 7. Nechte růst trávu jen tam, kde nestojí kameny. Je lepší to zařídit při vytváření instancí, nebo v shaderu?
 8. Nechte trávu uhýbat před kamerou. Přidejte do `Frame_Data` její polohu a stébla do vzdálenosti 1,5 metru odkloňte
    směrem od ní. Nezapomeňte, že bod u země má zůstat na místě.

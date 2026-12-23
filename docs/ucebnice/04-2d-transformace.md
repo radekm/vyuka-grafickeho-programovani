@@ -57,7 +57,7 @@ modelu** (anglicky *model space* nebo *local space*): souřadnice, ve kterých j
 bude ve scéně.
 
 Tělesa pak rozmístíme ve **světě** (*world space*). To je souřadnicová soustava celé scény: slunce je v počátku,
-planeta ve vzdálenosti 0,6 od něj a tak dále. Jednotky si volíme sami, tady je dráha planety dlouhá 0,6 „jednotky
+planeta ve vzdálenosti 0,6 od něj a tak dále. Jednotky si volíme sami, tady má dráha planety poloměr 0,6 „jednotky
 světa". Osa y ve světě míří **nahoru**, jak jsme zvyklí z matematiky.
 
 Nakonec musí každý vrchol skončit v **NDC**, protože právě ty čeká GPU na výstupu vertex shaderu (kapitola 2): od −1 do
