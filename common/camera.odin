@@ -43,7 +43,7 @@ camera_update :: proc(camera: ^Camera, window: ^sdl.Window, delta_time: f32) {
     rotation := rotate_y(camera.yaw) * rotate_x(camera.pitch)
     move := (rotation * [4]f32{key_axis(keys, .A, .D), 0, key_axis(keys, .W, .S), 0}).xyz
     move.y += key_axis(keys, .Q, .E)
-    camera.pos += linalg.normalize0(move) * Camera_Speed * delta_time
+    camera.pos += linalg.normalize(move) * Camera_Speed * delta_time
 }
 
 // Matice view, tedy převod ze světa do prostoru kamery.
