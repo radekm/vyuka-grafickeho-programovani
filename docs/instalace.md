@@ -102,7 +102,7 @@ Vulkan loader v tomto adresáři hledá vrstvy dřív než v Homebrew, takže po
 Jestli je chyba už opravená, zjistíte po aktualizaci Homebrew spuštěním bez této proměnné:
 
 ```sh
-env -u VK_ADD_LAYER_PATH build/05_textures
+(unset VK_ADD_LAYER_PATH; build/05_textures)
 ```
 
 Když program nespadne, smažte řádek z `~/.zshrc` i adresář `~/Vulkan-ExtensionLayer`.
