@@ -402,8 +402,8 @@ main :: proc() {
         camera_rotation := rotate_y(camera_yaw) * rotate_x(camera_pitch)
         move := (camera_rotation * [4]f32{key_axis(keys, .A, .D), 0, key_axis(keys, .W, .S), 0}).xyz
         move.y += key_axis(keys, .Q, .E)
-        // Bez normalizace by byl šikmý pohyb rychlejší. Nulový vektor nechá `normalize0` nulový.
-        camera_pos += linalg.normalize0(move) * Camera_Speed * delta_time
+        // Bez normalizace by byl šikmý pohyb rychlejší. Nulový vektor nechá `normalize` nulový.
+        camera_pos += linalg.normalize(move) * Camera_Speed * delta_time
 
         pixel_size: [2]i32
         sdl.GetWindowSizeInPixels(window, &pixel_size.x, &pixel_size.y)

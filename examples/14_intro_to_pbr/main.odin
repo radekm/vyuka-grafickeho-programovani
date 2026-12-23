@@ -276,8 +276,8 @@ main :: proc() {
             if uv_area == 0 {
                 continue
             }
-            u_axis := linalg.normalize0((edge_b * uv_c.y - edge_c * uv_b.y) / uv_area)
-            v_axis := linalg.normalize0((edge_c * uv_b.x - edge_b * uv_c.x) / uv_area)
+            u_axis := linalg.normalize((edge_b * uv_c.y - edge_c * uv_b.y) / uv_area)
+            v_axis := linalg.normalize((edge_c * uv_b.x - edge_b * uv_c.x) / uv_area)
             for vertex_index in triangle {
                 u_axes[vertex_index] += u_axis
                 v_axes[vertex_index] += v_axis
