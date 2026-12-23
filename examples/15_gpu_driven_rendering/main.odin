@@ -1,4 +1,4 @@
-// Program ke kapitole 15: velká louka, na které GPU sama vybírá, co se nakreslí. Kamera se ovládá stejně jako
+// Program ke kapitole 15: velká louka, na které GPU samo vybírá, co se nakreslí. Kamera se ovládá stejně jako
 // v kapitole 9. Klávesy 1 až 3 přepínají výběr: 1 vynechá instance mimo záběr a vzdálené kreslí jednodušší sítí, 2 jen
 // vynechá instance mimo záběr, 3 kreslí všechno. Klávesa C zmrazí výběr, takže se dá prohlédnout zvenku. Klávesa L
 // obarví úrovně detailu. Klávesa G mění množství trávy. Mezerník pozastaví vítr. Escape uvolní myš, a když je myš
@@ -572,7 +572,7 @@ main :: proc() {
         gpu.arena_free_all(frame_arena)
         draws := frame_draws[next_frame % Frames_In_Flight]
         results := frame_results[next_frame % Frames_In_Flight]
-        // GPU už dokončila snímek, který tuto paměť použil naposledy, a tak jsou v ní jeho výsledky.
+        // GPU už dokončilo snímek, který tuto paměť použil naposledy, a tak jsou v ní jeho výsledky.
         if next_frame > Frames_In_Flight {
             drawn_triangles = 0
             for draw in results.cpu {
