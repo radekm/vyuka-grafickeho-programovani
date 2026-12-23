@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d6fa8"/></marker></defs>
+<rect width="860" height="340" fill="#ffffff"/>
+<text x="215.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Skalární součin</text>
+<text x="645.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Vektorový součin</text>
+<line x1="256.2" y1="92.2" x2="256.2" y2="240.0" stroke="#999" stroke-width="1.5" stroke-dasharray="5,4"/>
+<path d="M244.2,240.0 L244.2,228.0 L256.2,228.0" fill="none" stroke="#999" stroke-width="1.2"/>
+<line x1="80.0" y1="240.0" x2="370.0" y2="240.0" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="80.0" y1="240.0" x2="256.2" y2="92.2" stroke="#d9534f" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M130,240 A50,50 0 0 0 118.3,207.9" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="144.0" y="223.0" font-size="15" text-anchor="middle" fill="#444">θ</text>
+<text x="264.2" y="86.2" font-size="17" text-anchor="start" fill="#d9534f" font-weight="bold">a</text>
+<text x="382.0" y="245.0" font-size="17" text-anchor="start" fill="#3d6fa8" font-weight="bold">b</text>
+<line x1="80.0" y1="256.0" x2="256.2" y2="256.0" stroke="#5cb85c" stroke-width="4"/>
+<text x="168.1" y="278.0" font-size="14" text-anchor="middle" fill="#4a9a4a" font-family="Menlo, Consolas, monospace">dot(a, b)</text>
+<text x="215.0" y="315.0" font-size="13" text-anchor="middle" fill="#222">Stín vektoru a na směr b, když má b délku 1</text>
+<path d="M600.0,250.0 L750.0,278.0 L830.0,216.0 L680.0,188.0 z" fill="#eaf1f8" stroke="#8aa9cc" stroke-width="1" stroke-dasharray="5,4"/>
+<line x1="600.0" y1="250.0" x2="750.0" y2="278.0" stroke="#d9534f" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="600.0" y1="250.0" x2="680.0" y2="188.0" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="600.0" y1="250.0" x2="600.0" y2="75.0" stroke="#5cb85c" stroke-width="2.5" marker-end="url(#ag)"/>
+<text x="758.0" y="290.0" font-size="17" text-anchor="start" fill="#d9534f" font-weight="bold">a</text>
+<text x="678.0" y="178.0" font-size="17" text-anchor="middle" fill="#3d6fa8" font-weight="bold">b</text>
+<text x="590.0" y="82.0" font-size="14" text-anchor="end" fill="#4a9a4a" font-family="Menlo, Consolas, monospace">cross(a, b)</text>
+<text x="722.0" y="238.0" font-size="12" text-anchor="middle" fill="#3d6fa8">plocha = délka</text>
+<text x="722.0" y="253.0" font-size="12" text-anchor="middle" fill="#3d6fa8">součinu</text>
+<path d="M650.0,259.0 Q656.0,238.0 631.0,228.0" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ak)"/>
+<text x="645.0" y="315.0" font-size="13" text-anchor="middle" fill="#222">Kolmý na a i b. Shora vede cesta od a k b proti směru hodin</text>
+</svg>

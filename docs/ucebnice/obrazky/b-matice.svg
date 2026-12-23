@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5cb85c"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77a1e"/></marker><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#999"/></marker></defs>
+<rect width="860" height="330" fill="#ffffff"/>
+<text x="430.0" y="30.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">Sloupce matice modelu</text>
+<path d="M38,69 h-10 v154 h10 M342,69 h10 v154 h-10" fill="none" stroke="#444" stroke-width="1.5"/>
+<rect x="38" y="77" width="64" height="138" rx="6" fill="#fbeaea"/>
+<text x="70.0" y="100.0" font-size="17" text-anchor="middle" fill="#d9534f" font-family="Menlo, Consolas, monospace">X<tspan font-size="11" dy="4">x</tspan></text>
+<text x="70.0" y="136.0" font-size="17" text-anchor="middle" fill="#d9534f" font-family="Menlo, Consolas, monospace">X<tspan font-size="11" dy="4">y</tspan></text>
+<text x="70.0" y="172.0" font-size="17" text-anchor="middle" fill="#d9534f" font-family="Menlo, Consolas, monospace">X<tspan font-size="11" dy="4">z</tspan></text>
+<text x="70.0" y="208.0" font-size="17" text-anchor="middle" fill="#999" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="118" y="77" width="64" height="138" rx="6" fill="#eaf6ea"/>
+<text x="150.0" y="100.0" font-size="17" text-anchor="middle" fill="#5cb85c" font-family="Menlo, Consolas, monospace">Y<tspan font-size="11" dy="4">x</tspan></text>
+<text x="150.0" y="136.0" font-size="17" text-anchor="middle" fill="#5cb85c" font-family="Menlo, Consolas, monospace">Y<tspan font-size="11" dy="4">y</tspan></text>
+<text x="150.0" y="172.0" font-size="17" text-anchor="middle" fill="#5cb85c" font-family="Menlo, Consolas, monospace">Y<tspan font-size="11" dy="4">z</tspan></text>
+<text x="150.0" y="208.0" font-size="17" text-anchor="middle" fill="#999" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="198" y="77" width="64" height="138" rx="6" fill="#eaf1f8"/>
+<text x="230.0" y="100.0" font-size="17" text-anchor="middle" fill="#3d6fa8" font-family="Menlo, Consolas, monospace">Z<tspan font-size="11" dy="4">x</tspan></text>
+<text x="230.0" y="136.0" font-size="17" text-anchor="middle" fill="#3d6fa8" font-family="Menlo, Consolas, monospace">Z<tspan font-size="11" dy="4">y</tspan></text>
+<text x="230.0" y="172.0" font-size="17" text-anchor="middle" fill="#3d6fa8" font-family="Menlo, Consolas, monospace">Z<tspan font-size="11" dy="4">z</tspan></text>
+<text x="230.0" y="208.0" font-size="17" text-anchor="middle" fill="#999" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="278" y="77" width="64" height="138" rx="6" fill="#fbf1e4"/>
+<text x="310.0" y="100.0" font-size="17" text-anchor="middle" fill="#c77a1e" font-family="Menlo, Consolas, monospace">P<tspan font-size="11" dy="4">x</tspan></text>
+<text x="310.0" y="136.0" font-size="17" text-anchor="middle" fill="#c77a1e" font-family="Menlo, Consolas, monospace">P<tspan font-size="11" dy="4">y</tspan></text>
+<text x="310.0" y="172.0" font-size="17" text-anchor="middle" fill="#c77a1e" font-family="Menlo, Consolas, monospace">P<tspan font-size="11" dy="4">z</tspan></text>
+<text x="310.0" y="208.0" font-size="17" text-anchor="middle" fill="#999" font-family="Menlo, Consolas, monospace">1</text>
+<text x="70.0" y="250.0" font-size="13" text-anchor="middle" fill="#d9534f" font-weight="bold">osa x</text>
+<text x="70.0" y="270.0" font-size="13" text-anchor="middle" fill="#777" font-family="Menlo, Consolas, monospace">m[0]</text>
+<text x="150.0" y="250.0" font-size="13" text-anchor="middle" fill="#5cb85c" font-weight="bold">osa y</text>
+<text x="150.0" y="270.0" font-size="13" text-anchor="middle" fill="#777" font-family="Menlo, Consolas, monospace">m[1]</text>
+<text x="230.0" y="250.0" font-size="13" text-anchor="middle" fill="#3d6fa8" font-weight="bold">osa z</text>
+<text x="230.0" y="270.0" font-size="13" text-anchor="middle" fill="#777" font-family="Menlo, Consolas, monospace">m[2]</text>
+<text x="310.0" y="250.0" font-size="13" text-anchor="middle" fill="#c77a1e" font-weight="bold">poloha</text>
+<text x="310.0" y="270.0" font-size="13" text-anchor="middle" fill="#777" font-family="Menlo, Consolas, monospace">m[3]</text>
+<text x="190.0" y="307.0" font-size="13" text-anchor="middle" fill="#222">Délka osy je měřítko, směr je natočení</text>
+<line x1="480.0" y1="262.0" x2="780.0" y2="262.0" stroke="#999" stroke-width="1.5" marker-end="url(#an)"/>
+<line x1="480.0" y1="262.0" x2="480.0" y2="72.0" stroke="#999" stroke-width="1.5" marker-end="url(#an)"/>
+<text x="788.0" y="266.0" font-size="13" text-anchor="start" fill="#777" font-style="italic">x</text>
+<text x="480.0" y="64.0" font-size="13" text-anchor="middle" fill="#777" font-style="italic">y</text>
+<text x="474.0" y="280.0" font-size="12" text-anchor="middle" fill="#777">svět</text>
+<path d="M598.3,248.3 L752.4,176.5 L701.7,67.7 L547.6,139.5 z" fill="#f4f4f4" stroke="#aaa" stroke-width="1.5"/>
+<line x1="480.0" y1="262.0" x2="647.0" y2="161.0" stroke="#c77a1e" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#ao)"/>
+<line x1="650.0" y1="158.0" x2="727.0" y2="122.1" stroke="#d9534f" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="650.0" y1="158.0" x2="624.6" y2="103.6" stroke="#5cb85c" stroke-width="2.5" marker-end="url(#ag)"/>
+<text x="741.0" y="122.1" font-size="16" text-anchor="middle" fill="#d9534f" font-weight="bold">X</text>
+<text x="618.6" y="93.6" font-size="16" text-anchor="middle" fill="#5cb85c" font-weight="bold">Y</text>
+<text x="567.0" y="234.0" font-size="16" text-anchor="middle" fill="#c77a1e" font-weight="bold">P</text>
+<text x="630.0" y="307.0" font-size="13" text-anchor="middle" fill="#222">Osa Z míří k nám</text>
+</svg>
