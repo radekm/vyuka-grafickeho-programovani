@@ -183,7 +183,7 @@ vec3(1.0, 2.0, 3.0) + vec3(0.5, 0.5, 0.5)  // vec3(1.5, 2.5, 3.5)
 Stejně fungují i vestavěné funkce. Například `fract(x)` vrátí desetinnou část čísla (`fract(2.3)` je `0.3`)
 a u vektoru ji vrátí pro každou složku zvlášť. Dalšími funkcemi jsou třeba `sin`, `cos`, `sqrt`, `abs`, `min`, `max`,
 `clamp` (omezení do rozsahu) nebo `mix` (lineární přechod mezi dvěma hodnotami). Postupně je poznáme a úplný seznam
-bude v příloze A.
+je v [příloze A](priloha-a-nosl.md).
 
 ### Přísné typy
 

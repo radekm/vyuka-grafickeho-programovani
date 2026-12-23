@@ -41,6 +41,7 @@ Ke každé kapitole patří program v adresáři `examples/`.
 
 Přílohy:
 
-- A. Referenční příručka NOSL
+- A. [Referenční příručka NOSL](priloha-a-nosl.md): typy, operátory, atributy, vestavěné funkce, co v jazyce
+  chybí a čím to nahradit, chyby překladu
 - B. Tahák lineární algebry pro grafiku
 - C. Ladění
