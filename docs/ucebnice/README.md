@@ -45,4 +45,5 @@ Přílohy:
   chybí a čím to nahradit, chyby překladu
 - B. [Tahák lineární algebry pro grafiku](priloha-b-linearni-algebra.md): vzorce pro vektory a matice, skládání
   a inverze, kamera a projekce, převody mezi soustavami, roviny a paprsky, časté chyby
-- C. Ladění
+- C. [Ladění](priloha-c-ladeni.md): hlášky validačních vrstev, prázdné okno, hodnoty jako barvy, kontrola ukazatelů
+  na GPU, záznam snímku, chyby v synchronizaci, měření výkonu
